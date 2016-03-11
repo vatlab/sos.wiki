@@ -281,7 +281,7 @@ files=['AB.txt', 'C D.txt']
 fname = '${files!q,}'            # AB.txt,C\D.txt or AB.txt,'C D.txt'
 numbers=[1, 2, 4, 5]
 nname = '${numbers!,}'           # 1,2,4,5
-'''
+```
 
 will produce `fname='AB.txt,C\D.txt'` and `nname='1,2,4,5'`. The latter can be useful, for example, if you would like to pass a variable to a R script (e.g. `name=c(${numbers!,})`).
 
