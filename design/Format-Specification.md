@@ -33,7 +33,7 @@ par2=default2
 
 [step1: options]
 # description 1
-var1=value1
+var3=value3
 input:
 depends:
 output:
@@ -42,7 +42,7 @@ action code
 
 
 [step2: options]
-var2=value2
+var4=value4
 input:
 depends:
 output:

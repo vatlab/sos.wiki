@@ -30,7 +30,7 @@ sos export script.sos [workflow:steps] [workflow options] [--portable] [--script
 
 This command exports steps of a SoS script into a series of scripts, and a master shell script to call them.
 
-For example, for the SoS script defined in the [tutorial](../README.md),
+For example, for the SoS script defined in the [tutorial](Quick-Start),
 
 ```python
 #!/usr/bin/env sos-runner
@@ -162,7 +162,7 @@ Similar to the execution of SoS workflows, you can specify the workflow and step
 sos export myscript1.sos mouse:-50
 ```
 
-Please refer to [execution of SoS workflows](execution.md) for more details.
+Please refer to [SoS user interface](User-Interface) for more details.
 
 ### Export portable workflows (TBD feature)
 
