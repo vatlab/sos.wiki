@@ -507,7 +507,7 @@ Here the expression `mouse_reference if workflow_name == 'mouse' else human_refe
 
 ## Workflow step
 
-Although only a *step action* is required for a SoS step, a complete SoS step can have the following form
+Although no item is required for a SoS step, a complete SoS step can have the following form
 
 ```
 [name_step: option1, option2, ...]
