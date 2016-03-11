@@ -641,20 +641,24 @@ Option `filetype` accepts one or more filetypes or a lambda function. For exampl
 ```
 [step]
 input:
-	input_files, filetype='.fastq'
+	input_files, filetype='*.fastq'
 ```
 
-passes only files with extension `.fastq`.
+passes only files with extension `*.fastq`.
 
 ```
 [step]
 input:
 	input_files,
-	filetype=['.fastq', '.fastq.gz']
+	filetype=['*.fastq', '*.fastq.gz']
 
 ```
 
-passes only files with extension `.fastq` or `.fastq.gz`. Under the hood SoS prepends `*` to file pattern and performs shell match so `filetype='txt'` matches to both `file.txt` and `file.sometxt` and `filetype='fastq*'` matches `a.fastq` and `a.fastq.gz`.
+passes only files with extension `.fastq` or `.fastq.gz`. Under the hood SoS treats the pattern as Unix shell-stype wildcard pattern (with `*`, `?`, `[seq]` and `[!seq]`, see [doc](https://docs.python.org/2/library/fnmatch.html#module-fnmatch) for details) so 
+
+* **`filetype='.txt'` does not match to `file.txt`** 
+* `filetype='*.fastq*'` matches `a.fastq`, `a.fastq.gz` and `a.fastq.zip`
+* `filetype='[!_]*.txt'` matches `file1.txt` but not `_file1.txt`
 
 If you need more refined control over the selection of files, you can use lambda functions (a bit python knowledge is required). For example,
 
