@@ -1,6 +1,5 @@
 **[Wiki Home](https://github.com/bpeng2000/SOS/wiki)**
-
-**Format Specification**
+**[Format Specification](Format-Specification)**
 - [File header](Format-Specification#file-header)
     - [shebang and file format lines](Format-Specification#shebang-and-file-format-lines)
     - [Script and workflow descriptions](Format-Specification#script-and-workflow-descriptions)
@@ -42,7 +41,7 @@
 - [Auxiliary workflow steps and makefile style dependency rules](Format-Specification#auxiliary-workflow-steps-and-makefile-style-dependency-rules)
 - [Execution of workflows](Format-Specification#execution-of-workflows)
 
-**Examples**
+**[Examples](Examples)**
 - [Input specification](Examples#input-specification)
     - [Process paired files one by one](Examples#process-paired-files-one-by-one)
     - [Arrange input files by filenames](Examples#arrange-input-files-by-filenames)
@@ -51,7 +50,7 @@
     - [Export selected workflow and steps](Examples#export-selected-workflow-and-steps)
     - [Export portable workflows (TBD feature)](Examples#export-portable-workflows-tbd-feature)
 
-**Implementation Details**
+**[Implementation Details](Implementation-Details)**
 - [Runtime signature](Implementation-Details#runtime-signature)
     - [Content of runtime signature](Implementation-Details#content-of-runtime-signature)
     - [Storage of runtime signature](Implementation-Details#storage-of-runtime-signature)
@@ -59,14 +58,14 @@
     - [Parallel execution in sequential mode](Implementation-Details#parallel-execution-in-sequential-mode)
     - [Parallel execution of SoS scripts](Implementation-Details#parallel-execution-of-sos-scripts)
 
-**Workflow Actions**
+**[Workflow Actions](Workflow-Actions)**
 - [General interface](Workflow-Actions#general-interface)
 - [Execution of scripts](Workflow-Actions#execution-of-scripts)
     - [`python` and `python3`](Workflow-Actions#python-and-python3)
     - [Other languages](Workflow-Actions#other-languages)
 - [Utility actions](Workflow-Actions#utility-actions)
 
-**Pending Problems**
+**[Pending Problems](Pending-Problems)**
 - [Data model](Pending-Problems#data-model)
     - [Unifying SoS dictionary and list?](Pending-Problems#unifying-sos-dictionary-and-list)
     - [Read only SoS variable?](Pending-Problems#read-only-sos-variable)
@@ -111,7 +110,7 @@
     - [Dynamic input and output](Pending-Problems#dynamic-input-and-output)
     - [Remove pre-input, pre-action and post-action variables?](Pending-Problems#remove-pre-input-pre-action-and-post-action-variables)
 
-**User Interface**
+**[User Interface](User-Interface)**
 - [Command `sos`](User-Interface#command-sos)
     - [subcommand `run`](User-Interface#subcommand-run)
     - [subcommand `show`](User-Interface#subcommand-show)

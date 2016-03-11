@@ -1,4 +1,8 @@
 
+**Tutorials**
+
+* [[Quick Start|Quick-Start]]
+
 **Design**
 
 * [[Format Specification|Format-Specification]]
@@ -7,7 +11,3 @@
 * [[Workflow Actions|Workflow-Actions]]
 * [[Pending Problems|Pending-Problems]]
 * [[User Interface|User-Interface]]
-
-**Tutorials**
-
-* [[Quick Start|Quick-Start]]

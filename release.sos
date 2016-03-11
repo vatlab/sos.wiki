@@ -22,7 +22,7 @@ for item in files:
     if item[0].capitalize() not in res:
        res[item[0].capitalize()] = []
        with open(sidebar, 'w') as f:
-            f.write("**[Wiki Home](https://github.com/bpeng2000/SOS/wiki)**\n\n")
+            f.write("**[Wiki Home](https://github.com/bpeng2000/SOS/wiki)**\n")
     title = ' '.join([x.capitalize() for x in item[1][:-3].split('-')])
     res[item[0].capitalize()].append('* [[{}|{}]]'.format(title, item[1][:-3]))
     # Local navigator
@@ -33,7 +33,7 @@ for item in files:
         if not line:
            break
         if line == '# Table of Contents':
-           line = '**{}**'.format(title)
+           line = '**[{}]({})**'.format(title, item[1][:-3])
         local_res.append(line.replace('#', item[1][:-3] + '#'))
     if len(local_res) > 1:
        with open(sidebar, 'a') as f:
