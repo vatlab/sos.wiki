@@ -1,4 +1,5 @@
 **[Wiki Home](https://github.com/bpeng2000/SOS/wiki)**
+
 **[Format Specification](Format-Specification)**
 - [File header](Format-Specification#file-header)
     - [shebang and file format lines](Format-Specification#shebang-and-file-format-lines)

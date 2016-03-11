@@ -22,12 +22,12 @@ for item in files:
     if item[0].capitalize() not in res:
        res[item[0].capitalize()] = []
        with open(sidebar, 'w') as f:
-            f.write("**[Wiki Home](https://github.com/bpeng2000/SOS/wiki)**\n")
+            f.write("**[Wiki Home](https://github.com/bpeng2000/SOS/wiki)**\n\n")
     title = ' '.join([x.capitalize() for x in item[1][:-3].split('-')])
     res[item[0].capitalize()].append('* [[{}|{}]]'.format(title, item[1][:-3]))
     # Local navigator
     local_res = []
-    cmd = 'python markdown_toclify.py {} --github --back_to_top'.format(os.path.join(*item))
+    cmd = 'python markdown_toclify.py {} --github'.format(os.path.join(*item))
     for line in subprocess.check_output(cmd, shell = True).decode("utf8").strip().split('\n'):
         line = line.rstrip()
         if not line:
