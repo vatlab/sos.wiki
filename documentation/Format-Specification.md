@@ -83,7 +83,9 @@ Comment blocks after a comment line with only workflow name and before any SoS s
 are considered workflow descriptions. Workflow descriptions can be put at the front
 of the script or between sections.
 
-For example
+For example, the following SoS scripts defines three workflows with script description and
+descriptions of the first two workflows in the front, and the description of the last workflow
+before `workflow3` is defined.
 
 ```python
 #fileformat=SOS1.0
@@ -112,18 +114,14 @@ For example
 [workflow2_1]
 
 # ignored comment because it does not start with workflow name
-#
+[workflow2_1]
 
-[section2_1]
-
-
-# workflow2
+# workflow3
 # description
-[workflow2_0]
+[workflow3_0]
 
 # ignored comment
-
-[workflow2_10]
+[workflow3_10]
 ```
 
 ## Literals and variables
