@@ -1,5 +1,14 @@
 **[Wiki Home](https://github.com/bpeng2000/SOS/wiki)**
 
+**Examples**
+- [Input specification](Examples#input-specification)
+    - [Process paired files one by one](Examples#process-paired-files-one-by-one)
+    - [Arrange input files by filenames](Examples#arrange-input-files-by-filenames)
+- [Command `sos export`](Examples#command-sos-export)
+    - [Export a SoS script to a series of scripts](Examples#export-a-sos-script-to-a-series-of-scripts)
+    - [Export selected workflow and steps](Examples#export-selected-workflow-and-steps)
+    - [Export portable workflows (TBD feature)](Examples#export-portable-workflows-tbd-feature)
+
 **Format Specification**
 - [File header](Format-Specification#file-header)
     - [shebang and file format lines](Format-Specification#shebang-and-file-format-lines)
@@ -11,7 +20,6 @@
     - [Expressions with SoS variables](Format-Specification#expressions-with-sos-variables)
     - [String interpolation](Format-Specification#string-interpolation)
         - [Conversion and format specification](Format-Specification#conversion-and-format-specification)
-        - [String representation of complex types](Format-Specification#string-representation-of-complex-types)
         - [Alternative sigil](Format-Specification#alternative-sigil)
         - [Nested interpolation](Format-Specification#nested-interpolation)
 - [Global variables](Format-Specification#global-variables)
@@ -20,7 +28,6 @@
     - [Define a single workflow](Format-Specification#define-a-single-workflow)
     - [Define multiple workflows](Format-Specification#define-multiple-workflows)
     - [Shared steps between workflows](Format-Specification#shared-steps-between-workflows)
-    - [Execution of a subset of steps](Format-Specification#execution-of-a-subset-of-steps)
 - [Workflow step](Format-Specification#workflow-step)
     - [step options](Format-Specification#step-options)
     - [Description of step](Format-Specification#description-of-step)
@@ -42,22 +49,6 @@
 - [Auxiliary workflow steps and makefile style dependency rules](Format-Specification#auxiliary-workflow-steps-and-makefile-style-dependency-rules)
 - [Execution of workflows](Format-Specification#execution-of-workflows)
 
-**Examples**
-- [Input specification](Examples#input-specification)
-    - [Process paired files one by one](Examples#process-paired-files-one-by-one)
-    - [Arrange input files by filenames](Examples#arrange-input-files-by-filenames)
-- [Command `sos export`](Examples#command-sos-export)
-    - [Export a SoS script to a series of scripts](Examples#export-a-sos-script-to-a-series-of-scripts)
-    - [Export selected workflow and steps](Examples#export-selected-workflow-and-steps)
-    - [Export portable workflows (TBD feature)](Examples#export-portable-workflows-tbd-feature)
-
-**Workflow Actions**
-- [General interface](Workflow-Actions#general-interface)
-- [Execution of scripts](Workflow-Actions#execution-of-scripts)
-    - [`python` and `python3`](Workflow-Actions#python-and-python3)
-    - [Other languages](Workflow-Actions#other-languages)
-- [Utility actions](Workflow-Actions#utility-actions)
-
 **User Interface**
 - [Command `sos`](User-Interface#command-sos)
     - [subcommand `run`](User-Interface#subcommand-run)
@@ -65,4 +56,11 @@
     - [subcommand `export`](User-Interface#subcommand-export)
     - [TBD Features](User-Interface#tbd-features)
 - [Command `sos-runner`](User-Interface#command-sos-runner)
+
+**Workflow Actions**
+- [General interface](Workflow-Actions#general-interface)
+- [Execution of scripts](Workflow-Actions#execution-of-scripts)
+    - [`python` and `python3`](Workflow-Actions#python-and-python3)
+    - [Other languages](Workflow-Actions#other-languages)
+- [Utility actions](Workflow-Actions#utility-actions)
 
