@@ -11,8 +11,6 @@ for mdfile in glob.glob('*/[!_]*.md'):
     item = os.path.split(mdfile)
     # item[0] is subdir name
     # item[1] is the MD file name: file.md
-    if item[1] == "_Sidebar.md":
-       continue
     # Global navigator
     sidebar = '{}/_Sidebar.md'.format(item[0])
     if item[0].capitalize() not in res:
