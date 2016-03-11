@@ -1010,7 +1010,7 @@ The following figure summarizes the effect of `input`
 and `output` directives and input options `group_by` and `for_each` on the flow
 of input and output files and related variables.
 
-![step options](../media/step_options.jpg "step options")
+![step options](step_options.jpg "step options")
 
 ### step actions
 
@@ -1124,4 +1124,4 @@ following figure illustrates the impact input/output directive on the execution 
 unknown `input` (no `input` at present step and no `output` at previous step) can only be executed after all its previous steps
 are completed can become bottlenecks of the workflow.
 
-![workflow execution](../media/workflow.jpg "workflow execution modes")
+![workflow execution](workflow.jpg "workflow execution modes")
