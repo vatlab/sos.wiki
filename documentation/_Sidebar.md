@@ -50,9 +50,6 @@
 - [Command `sos-runner`](User-Interface#command-sos-runner)
 
 **Workflow Actions**
-- [General interface](Workflow-Actions#general-interface)
-- [Execution of scripts](Workflow-Actions#execution-of-scripts)
-    - [`python` and `python3`](Workflow-Actions#python-and-python3)
-    - [Other languages](Workflow-Actions#other-languages)
-- [Utility actions](Workflow-Actions#utility-actions)
+    - [Execute external scripts](Workflow-Actions#execute-external-scripts)
+    - [Utility actions](Workflow-Actions#utility-actions)
 
