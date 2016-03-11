@@ -636,17 +636,15 @@ run('echo ${input}')
 
 Emission options are appended to input file list as comma separated lists. A python parameter syntax is required.
 
-Option `filetype` accepts one or more filetypes (file extension with `.`) or a lambda function. For example,
+Option `filetype` accepts one or more filetypes or a lambda function. For example,
 
 ```
 [step]
 input:
 	input_files, filetype='.fastq'
-
 ```
 
 passes only files with extension `.fastq`.
-
 
 ```
 [step]
@@ -656,9 +654,7 @@ input:
 
 ```
 
-passes only files with extension `.fastq` or `.fastq.gz`.
-
-
+passes only files with extension `.fastq` or `.fastq.gz`. Under the hood SoS prepends `*` to file pattern and performs shell match so `filetype='txt'` matches to both `file.txt` and file.sometxt` and `filetype='fastq*` matches `a.fastq`, `a.fastq.gz`.
 
 ```
 [step]
