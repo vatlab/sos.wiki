@@ -209,10 +209,10 @@ Here the value of variable `resource_path` and expression `sample_names[0]` are 
 Depending on the return type of the expression
 
 * String representations (`repr(obj)`) are returned for objects in simple Python types (e.g. string, True, False, None, numeric numbers) 
-* For objects with an iterator interface (e.g. Python `list`, `tuple`, `dict`, `set`), SoS join the string representation of each item by a space. For example, 
+* For objects with an iterator interface (e.g. Python `list`, `tuple`, `dict`, `set`), SoS join the string representation of each item by a space or comma as specified by formatter `!,` (see later). For example, 
 
-  * list of strings will be automatically converted to a string by joining strings with a space. (e.g. `${sample_names}` will be expanded to `sample1 sample2` if `sample_names=['sample1', 'sample2']`), 
-  * dictionary of strings will be automatically converted to a string by joining dictionary keys with no guarantee on the order of values (e.g. `${names}` will be expanded to `A B` or `B A` if `names={'A':'sample1', 'B':'sample2'}`).
+  * list of strings will be automatically converted to a string by joining strings with a space or comma. (e.g. `${sample_names}` will be expanded to `sample1 sample2` if `sample_names=['sample1', 'sample2']`), 
+  * dictionary of strings will be automatically converted to a string by joining dictionary keys with no guarantee on the order of values (e.g. `${names!,}` will be expanded to `A,B` or `B,A` if `names={'A':'sample1', 'B':'sample2'}`).
 
 You can continue to use Python string functions such as
 
@@ -274,8 +274,16 @@ run('cat ${input!q}`)
 works because the command would be translated to shell-recognizable format such as `cat 'result/Bon Jovi.txt'`
 or `cat result/Bon\ Jovi.txt`.
 
-The conversion also works for list of filenames so `cat ${input!q}` would be translated to `cat AB.txt C\D.txt` or
-`cat AB.txt 'C D.txt'` if `input=['AB.txt', 'C D.txt']`, which is easier than quoting filenames manually.
+SoS also supports a `,` conversion flag that can be appended to `!r`, `!q`, `!s` or just `!`. This tells SoS to join items of sequences by comma instead of a space. For example
+
+```python
+files=['AB.txt', 'C D.txt']
+fname = '${files!q,}'            # AB.txt,C\D.txt or AB.txt,'C D.txt'
+numbers=[1, 2, 4, 5]
+nname = '${numbers!,}'           # 1,2,4,5
+'''
+
+will produce `fname='AB.txt,C\D.txt'` and `nname='1,2,4,5'`. The latter can be useful, for example, if you would like to pass a variable to a R script (e.g. `name=c(${numbers!,})`).
 
 #### Alternative sigil
 
