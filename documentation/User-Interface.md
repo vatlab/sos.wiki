@@ -68,6 +68,34 @@ sos show script [workflow:steps] [-d] [-h]
 
 Display details of `workflow` defined in `script`, including command line options defined by the `[parameters]` section of `script`.
 
+### subcommand `analyze` (or `summarize`)
+
+SoS saves runtime information during the execution of SoS script. Such information includes the start and end time of each step, CPU and memory usage, and the size of the current working directory. Users can learn the details of a previous run by running command
+
+```bash
+sos analyze
+```
+
+from the directory where the script was excuted. If the script has been executed multiple times, you can use option `-l` (list) to list all available runtime IDs,
+
+```bash
+sos analyze -l 
+```
+
+and use command
+
+```bash
+sos analyze ID
+```
+
+to display details of that particular run.
+
+Other options include
+
+* `-s`: summarize runtime information of all previous runs.
+* `-o`: write a report to specified file
+  
+
 ### subcommand `export`
 
 ```bash
