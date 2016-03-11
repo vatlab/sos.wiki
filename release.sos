@@ -17,14 +17,13 @@ for item in files:
     # item[1] is the MD file name: file.md
     # Global navigator
     sidebar = '{}/_Sidebar.md'.format(item[0])
-    if item[0] not in res:
+    if item[0].capitalize() not in res:
        res[item[0].capitalize()] = []
        with open(sidebar, 'w') as f:
             f.write("**[Wiki Home](https://github.com/bpeng2000/SOS/wiki)**\n")
     title = ' '.join([x.capitalize() for x in item[1][:-3].split('-')])
     res[item[0].capitalize()].append('* [[{}|{}]]'.format(title, item[1][:-3]))
     # Local navigator
-    filepath = '{}/{}'.format(item[0], item[1])
     local_res = []
     cmd = 'python markdown_toclify.py {} --github --back_to_top'.format(os.path.join(*item))
     for line in subprocess.check_output(cmd, shell = True).decode("utf8").strip().split('\n'):
@@ -46,11 +45,11 @@ with open('_Sidebar.md', 'w') as f:
             f.write(item + '\n')
 ''')
 
-[2]
-# Commit and push changes
-# It is perhaps Ok to do it this way for wiki
-# because we do not need a log message that always makes sense
-run('''
-git commit -am "Update wiki"
-git push
-''')
+# [2]
+# # Commit and push changes
+# # It is perhaps Ok to do it this way for wiki
+# # because we do not need a log message that always makes sense
+# run('''
+# git commit -am "Update wiki"
+# git push
+# ''')
