@@ -209,11 +209,8 @@ Here the value of variable `resource_path` and expression `sample_names[0]` are 
 Depending on the return type of the expression
 
 * String values will be returned directly.
-* List of strings will be automatically converted to a string by joining strings with a space.
-  That is to say `${sample_names}` will be expanded to `sample1 sample2` if `sample_names=['sample1', 'sample2']`.
-* Dictionary of strings will be automatically converted to a string by joining dictionary keys with a space,
-  with no guarantee on the order of values. For example, `${names}` will be expanded to `A B` or
- `B A` if `names={'A':'sample1', 'B':'sample2'}`.
+* For objects with an iterator interface (e.g. Python `list`, `tuple`, `dict`, `set`), SoS join the string representation of each item by a space. For example, list of strings will be automatically converted to a string by joining strings with a space. (e.g. `${sample_names}` will be expanded to `sample1 sample2` if `sample_names=['sample1', 'sample2']`), dictionary of strings will be automatically converted to a string by joining dictionary keys with no guarantee on the order of values (e.g. `${names}` will be expanded to `A B` or `B A` if `names={'A':'sample1', 'B':'sample2'}`).
+* For all other non-iterable objects (e.g. True, False, None, numeric numbers), their string representation will be returned (`repr(obj)`).
 
 You can continue to use Python string functions such as
 
@@ -277,20 +274,6 @@ or `cat result/Bon\ Jovi.txt`.
 
 The conversion also works for list of filenames so `cat ${input!q}` would be translated to `cat AB.txt C\D.txt` or
 `cat AB.txt 'C D.txt'` if `input=['AB.txt', 'C D.txt']`, which is easier than quoting filenames manually.
-
-#### String representation of complex types
-
-Expressions that do not return simple types such as integer and string can also be used in string interpolation but their string representation can be more complicated. Basically,
-
-* For objects with an iterator interface (e.g. Python `list`, `tuple`, `dict`, `set`), SoS join the string representation of each item by a space.
-  For dictinaries, their keys instead of values are returned.
-* For all other non-iterable objects (e.g. True, False, None, numeric numbers), their string
-  representation will be returned (`repr(obj)`).
-
-That is to say, `'${set(1, 4, tuple('b', 1/3.), 3)}` could be `4 3 b 0.3333333333333333 1` where
-string representations of items in a Python set object is joint in no particular order.
-
-Format specifier will be applied to each item of an object if the object is an iteratable object such as list and dictionary.
 
 #### Alternative sigil
 
