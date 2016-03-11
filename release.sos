@@ -15,12 +15,14 @@ res = {}
 for item in files:
     # item[0] is subdir name
     # item[1] is the MD file name: file.md
+    if item[1] == "_Sidebar.md":
+       continue
     # Global navigator
     sidebar = '{}/_Sidebar.md'.format(item[0])
     if item[0].capitalize() not in res:
        res[item[0].capitalize()] = []
        with open(sidebar, 'w') as f:
-            f.write("**[Wiki Home](https://github.com/bpeng2000/SOS/wiki)**\n")
+            f.write("**[Wiki Home](https://github.com/bpeng2000/SOS/wiki)**\n\n")
     title = ' '.join([x.capitalize() for x in item[1][:-3].split('-')])
     res[item[0].capitalize()].append('* [[{}|{}]]'.format(title, item[1][:-3]))
     # Local navigator
