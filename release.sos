@@ -5,9 +5,9 @@ subdirs = ["design", "documentation", "tutorials"]
 
 [1]
 # Sidebar for wiki
-# FIXME: for python 3 only
-# files = sum([[os.path.split(x) for x in glob.glob('{}/*.md'.format(y))] for y in subdirs], [])
-python('''
+files = sum([[os.path.split(x) for x in glob.glob('{}/*.md'.format(y))] for y in subdirs], [])
+
+python3('''
 import os, subprocess
 import glob
 files = sum([[os.path.split(x) for x in glob.glob('{}/*.md'.format(y))] for y in ["design", "documentation", "tutorials"]], [])
