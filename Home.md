@@ -8,7 +8,7 @@ Compared to maintaining multiple scripts or using more specifilized workflow sys
 
 If you are afraid of being tied to a new workflow tool, rest assured that SoS allows you to **[export SoS scripts](doc/commandline.md#subcommand-export)** to a series of scripts called by a master bash (or windows .bat) script. This would allow you to execute your workflow in an environement without SoS installed.
 
-Please refer to the [tutorial](Quick-Start) for a quick start on SoS and the rest of the wiki for more details.
+Please refer to this **[tutorial](Quick-Start)** for a quick start on SoS and the rest of the wiki for more details.
 
 ## Unique features and limitations
 
