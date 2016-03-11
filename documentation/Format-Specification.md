@@ -887,10 +887,7 @@ steps have been completed.
 
 Output files of a step can be specified by item `output`. Whereas `input` is a directive to overide or
 change SoS provided variable `step_input` to produce one or more variable `input`, the `output` is a
-directive to specify `step_output` which should be `[]` if no output is generated (or of interest), or output of the step, which
-should be the collection of all output files if step action is executed multiple times. **duplicated output files will
-be automatically discarded**.
-
+directive to specify `step_output` which should be `[]` if no output is generated (or of interest). For example,
 
 ```python
 [10]
@@ -905,7 +902,7 @@ output:
 
 ```
 
-The `output` and `input` directives are usually independently specified. However, if the output is derived from
+The `output` and `input` directives are usually specified independently. However, if the output is derived from
 groups of input files, it can be easier for `output` to be derived from `input` files. For example, the following
 step accepts one or more bam files and index them using command `samtools index`. The input files are passed one
 by one so generate multiple `output` files (`'${input}.bai'`). The output of this step is then the collection of
@@ -934,7 +931,7 @@ is equivalent to
 ```python
 output: [x + '.bai' for x in bamfiles]
 ```
-for this particular example.
+for this particular example. 
 
 ### Output options
 
@@ -946,7 +943,7 @@ Similar to the cases with [dynamic input files](#dynamically-determined-input-fi
 output of some steps could also not be determined beforehand. For example, with
 
 ```python
-output: glob.glob('results/*.bam')
+output: 'results/*.bam'
 ```
 
 SoS might think this step does not produce any output if there is currently no `*.bam` file under directory
