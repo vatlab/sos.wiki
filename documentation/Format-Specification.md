@@ -896,7 +896,7 @@ if you would like your workflow to automatically scan an input directory and pro
 files that cannot be determined beforehand, you can specify input files as follows,
 
 ```python
-input: glob.glob('input/*.fasta')
+input: 'input/*.fasta'
 ```
 
 The problem is that no file or a wrong set files might exist during the plannng stage so SoS might skip this step or start the step
@@ -904,7 +904,7 @@ with a wrong set of files. To address this problem, you can declare the input of
 `dynamic=True` to it,
 
 ```python
-input: glob.glob('input/*.fasta'), dynamic=True
+input: 'input/*.fasta', dynamic=True
 ```
 
 This tells SoS that the input of this step can only be determined at runtime and will execute the step only after all its previous
@@ -1031,14 +1031,42 @@ basename = [os.path.basename(x) for x in input]
 run('command1 with ${basename}')
 ```
 
-and use
+use condition
+
+```python
+if action1() != 0:
+    action2()
+```
+ 
+or loop
 
 ```python
 for k, v in locals().items:
     print('{}={!r}'.format(k,v))
 ```
 
-to print out all SoS variables.
+to print out all SoS variables or perform some actions repeatedly. **SoS interpret action statements one by one using modified python syntax** (interpolation and raw string rules) so whereas
+
+```python
+a = '${b + c}'
+run(' command with ${a} ')
+```
+
+works, 
+
+```python
+for _method in ('m1', 'm2'):
+    run(' command with ${_method} ')
+```
+
+will not because Python does not perform string interpolation within the loop. You can instead do
+
+```python
+for _method in ('m1', 'm2'):
+    run(' command with {}'.format(_method))
+```
+
+though.
 
 Please refer to [step actions](actions.md) for SoS defined functions.
 

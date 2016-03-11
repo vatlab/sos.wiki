@@ -45,13 +45,6 @@ Pros:
 Cons:
 * It sometimes make sense to adjust existing variables. For example the `bam_files` in the option `skip` example.
 
-### Frequency of variable interpolation
-
-It seems that strings with variable interpolation should keep its original version in case that it will be
-re-visited later. Therefore, all variable definitions and actions will keep their original version and
-be evalulated when they are used.
-
-
 ## File format
 
 ### Implementation of input and output alias
@@ -76,7 +69,9 @@ Cons:
 ```python
 [step_index]
 name = step_input
-name = step_output
+name1 = step_output
+stuff = step_output[0]
+other = step_output[1:]
 ```
 
 Pros:
@@ -87,8 +82,9 @@ Pros:
 
 Cons:
 
-* If name a specific output file, the variable can be a string instead of list of string.
-* Users need to know `step_index` and `step_output`, and it is currently unclear where to put these statements.
+* The variable can be a string instead of list of string depending on how it is assigned.
+* Users need to know `step_index` and `step_output`, which is more or less internal
+* it is currently unclear where to put these statements because statements after directive is step action, and statement before directives are evaluated without output information.
 
 ```python
 input: alias=name
@@ -102,8 +98,7 @@ Pros:
 Cons:
 
 * Cannot define multiple variables for difficult outputs.
-
-
+* Conceptually speaking input can have nothing to do with `step_input` and `name` should be filtered even `group_by` input files. 
 
 ### Default input of step?
 
@@ -122,19 +117,33 @@ pro:
 
 cons:
 
-* Difficult to differentiate between 'No input' and 'None input' because SoS will have to look at its previous step
-  to determine the current status.
-
-
+* Input can change with change of location of step within a workflow. Things can get worse if users do not arrange steps in order, or use steps shared by multiple workflows etc.
 
 ### design of `for_each`
 
-I am not sure the current design is intuitive. It requires the variables to be defined before and uses a derived variable (`_name` for variable `name`), but the usual `for_each` loop does not fit into the existing parameter structure.
+The regular for loop is allowed in step action but it is difficult to run them in parallel because step action can be very complicated. The `for_each` parameter is designed to repeat the action with different values in parallel.
+
+That is to say
+
+'''python
+input: for_each='method'
+
+run('command1 ${_method}')
+'''
+
+is more or less equivalent to 
+
+'''python
+for _method in method:
+    run('command1 {}'.format(_method))
+'''
+
+String interpolation cannot be used because SoS does not understand the loop.
+
+I am not sure the current design is intuitive though. It requires the variables to be defined before and uses a derived variable (`_name` for variable `name`), but the usual `for_each` loop does not fit into the existing parameter structure.
 
 Another concern is that we are using `input` for both regular and looped cases. It might
 make sense to use `_input` for the latter.
-
-We should perhaps remove this feature and use python for loop explicitly.
 
 ### Enforce naming convention?
 
@@ -147,31 +156,9 @@ make the script a bit more readable. For example
 
 By 'enforce', I mean SoS can give warning even error if a variable's usage does not match its name convention.
 
+I tent to think we should let users use the style they prefer.
+
 ## Workflow features
-
-### Allow failed execution?
-
-Sometimes a command might fail because of certain properties of input data and that is acceptable to the workflow. An alternative command also might be run only if a step fails. How to accommodate this scenario?
-
-### Complete python code as action?
-
-Right now we only allow `func()` as action. Should we allow syntax such as
-
-```python
-if run('command1') != 0:
-    run('command2')
-```
-
-to allow failed execution? We could even use this to replace the `for_each` feature with something like
-
-'''python
-for _method in method:
-    run('command1 {}'.format(_method))
-'''
-
-The problem with this design is that functions such as `run` could be very complicated (e.g.
-submit jobs to the cluster) so it is difficult to check the return value.
-
 
 ### Runtime control
 
@@ -180,7 +167,6 @@ Limiting the files that the directory the step action can write to?
 ### Resource control
 
 Limiting or monitoring the RAM and CPU (cores) the step uses?
-
 
 ### Nested workflow
 
@@ -191,7 +177,6 @@ run('sos-runner anotherworkflow ${input}'
 ```
 
 to execute another workflow.
-
 
 ### Portability of runtime signatures
 
@@ -226,23 +211,6 @@ Libraries would be python modules with defined SoS actions, but how to maintain 
 
 
 ## Actions
-
-### Runtime signature of actions
-
-In the present VST implementation, actions take care of runtime signatures and a step collects output files from one or more actions.
-When an action needs to be executed multiple times with different outputs (`group_by` option), runtime signatures are saved for
-each execution.
-
-SoS currently adopts a step-wise output specification so it does not care how many times an action is executed or how many actions are
-executed, and thus loses the fine control of action-level runtime signature.
-
-### Multiple actions, conditional actions?
-
-The VST implementation allows the execution of one actions, and a sequence of actions in the form of SequentialAction.
-I am not sure if and how SoS allows for multiple actions.
-
-It is even possible to introduce if/else and for loop in SoS actions, but it is unclear what would be the best
-way to implement it.
 
 
 ### Session info?
@@ -653,3 +621,34 @@ features, e.g. change of `step_intput` and `step_output`. I do not really
 miss them because they can be achieved by section options such as `input_alias=` and `output_alias=`.
 
 Decision: remove these concepts to make SoS cleaner.
+
+
+### Allow failed execution?
+
+Sometimes a command might fail because of certain properties of input data and that is acceptable to the workflow. An alternative command also might be run only if a step fails. Currently this can be achieved by
+
+```python
+if action1() != 0:
+   action2()
+```
+
+### Runtime signature of actions
+
+In the present VST implementation, actions take care of runtime signatures and a step collects output files from one or more actions.
+When an action needs to be executed multiple times with different outputs (`group_by` option), runtime signatures are saved for
+each execution.
+
+SoS currently adopts a step-wise output specification so it does not care how many times an action is executed or how many actions are
+executed, and thus loses the fine control of action-level runtime signature.
+
+Solution: SoS takes a mult-signature approach. If `output` is defined for each input, each repeat of the action will have its own signature.
+
+### Multiple actions, conditional actions?
+
+The VST implementation allows the execution of one actions, and a sequence of actions in the form of SequentialAction.
+I am not sure if and how SoS allows for multiple actions.
+
+It is even possible to introduce if/else and for loop in SoS actions, but it is unclear what would be the best
+way to implement it.
+
+Decision: allow arbitrary statement in step action.
