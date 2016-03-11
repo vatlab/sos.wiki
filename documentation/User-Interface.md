@@ -28,7 +28,7 @@ sos run script [workflow[:steps]] [workflow-options] [-h] [-j NUM_JOBS]
 
 Execute specified `steps` of `workflow` defined in `script` with specified `workflow-options`.
 
-* `script` is a SoS script in [this format](sos_format_v1.md)
+* `script` is a SoS script in [[Format Specification|Format-Specification]]
 * `workflow` is one of the workflows defined in `script`. If left unspecified, the default (unnamed or with name `default`) workflow or the only workflow defined in `script` will be executed.
 * `steps` should be prefixed with `:` and can be a comma separated list of `n` (number, specific step), `-n` (up to and include step `n`), `n-` (from step `n`). This option effectively add option `skip` to unspecified steps.
 * `workflow-options`: Options defined in the `[default]` section of `script`. variables with a text default value accepts a string input. variables with a list default value (e.g. `names=${[]}`)  accepts a list of strings.
