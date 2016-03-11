@@ -656,7 +656,7 @@ input:
 
 passes only files with extension `.fastq` or `.fastq.gz`. Under the hood SoS treats the pattern as Unix shell-stype wildcard pattern (with `*`, `?`, `[seq]` and `[!seq]`, see [doc](https://docs.python.org/2/library/fnmatch.html#module-fnmatch) for details) so 
 
-* **`filetype='.txt'` does not match to `file.txt`** 
+* **`filetype='.txt'` does not match `file.txt`** 
 * `filetype='*.fastq*'` matches `a.fastq`, `a.fastq.gz` and `a.fastq.zip`
 * `filetype='[!_]*.txt'` matches `file1.txt` but not `_file1.txt`
 
