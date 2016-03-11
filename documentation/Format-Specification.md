@@ -505,23 +505,6 @@ run('''... ${reference}... ''')
 
 Here the expression `mouse_reference if workflow_name == 'mouse' else human_reference` returns `mouse_reference` if the workflow `mouse` is executed, and `human_reference` otherwise.
 
-### Execution of a subset of steps
-
-Although workflows are usually executed in their entirety, there are cases where you might want to execute only a subset of steps. For example, you can execute step 10 of the pipeline mouse using command
-
-```bash
-sos run myscript.sos mouse:0
-```
-
-Similarly, you can execute step 10 of the default workflow, up to step 20 of workflow `mouse`, steps 10 and 20 of workflow `mouse`, and step 20 and later of workflow `mouse`, respectively, using the following comands
-
-```bash
-sos run myscript.sos :10
-sos run myscript.sos mouse:-20
-sos run myscript.sos mouse:10,20
-sos run myscript.sos mouse:20-
-```
-
 ## Workflow step
 
 Although only a *step action* is required for a SoS step, a complete SoS step can have the following form
