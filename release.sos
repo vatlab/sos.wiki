@@ -1,16 +1,18 @@
 #!/usr/bin/env sos-runner
 #fileformat=SOS1.0
 [parameters]
-subdirs = ['design']
+subdirs = ["design"]
 
 [1]
 # Sidebar for wiki
-input: sum([[(y, x) for x in glob.glob('{}/*.md'.format(y))] for y in subdirs], [])
+# files = sum([[os.path.split(x) for x in glob.glob('{}/*.md'.format(y))] for y in subdirs], [])
 
 python('''
 import os, subprocess
+import glob
+files = sum([[os.path.split(x) for x in glob.glob('{}/*.md'.format(y))] for y in ["design"]], [])
 res = {}
-for item in ${input}:
+for item in files:
     # item[0] is subdir name
     # item[1] is the MD file name: file.md
     # Global navigator
@@ -24,8 +26,8 @@ for item in ${input}:
     # Local navigator
     filepath = '{}/{}'.format(item[0], item[1])
     local_res = []
-    cmd = 'python markdown_toclify.py {} --github --back_to_top'.format(os.path.join(item))
-    for line in subprocess.check_output(cmd, shell = True).strip().split('\n'):
+    cmd = 'python markdown_toclify.py {} --github --back_to_top'.format(os.path.join(*item))
+    for line in subprocess.check_output(cmd, shell = True).decode("utf8").strip().split('\n'):
         line = line.rstrip()
         if not line:
            break
