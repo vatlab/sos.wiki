@@ -44,6 +44,7 @@
 - [Command `sos`](User-Interface#command-sos)
     - [subcommand `run`](User-Interface#subcommand-run)
     - [subcommand `show`](User-Interface#subcommand-show)
+    - [subcommand `analyze` (or `summarize`)](User-Interface#subcommand-analyze-or-summarize)
     - [subcommand `export`](User-Interface#subcommand-export)
     - [TBD Features](User-Interface#tbd-features)
 - [Command `sos-runner`](User-Interface#command-sos-runner)
