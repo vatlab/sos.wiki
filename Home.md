@@ -1,35 +1,17 @@
 **Script of Scripts (SoS)** is a lightweight workflow system that helps you oraganize your commands and scripts in different languages into readable workflows that can be easily understood and modified by others. It is an easy-to-use alternative to specialized workflow systems such as [CWL](http://common-workflow-language.github.io/draft-3/) which makes it an ideal tool for the creation and maintainance of workflows that need to be frequently updated and shared with others.
 
-Compared to maintaining multiple scripts or using more specifilized workflow systems such as [YAWL](http://www.yawlfoundation.org/), [CWL](http://common-workflow-language.github.io/), and [Galaxy](https://galaxyproject.org/),
+Compared to maintaining multiple scripts, or using more specifilized workflow systems such as [YAWL](http://www.yawlfoundation.org/), [CWL](http://common-workflow-language.github.io/), and [Galaxy](https://galaxyproject.org/), or make-file style workflow system such as [snakemake](https://bitbucket.org/johanneskoester/snakemake), 
 
 * **SoS offers a way to organize your scripts in a single file**, which makes it easy to execute and maintain. You can include small and freqently changed commands and scripts in SoS and keep large and stable scripts as separate scripts.
-* **SoS scripts are human readable and writable**. In comparison, it would take a lot of time and practice to learn its syntax write a [CWL](http://common-workflow-language.github.io/) workflow (see [this CWL tutorial](https://github.com/common-workflow-language/workflows/wiki/Tutorial-DRAFT2) for an example).
+* **SoS scripts are human readable and writable**. The workflow steps are logically arranged and the scripts and commands are kept mostly in their original form so it is easy for others to read a SoS workflow and modify it if needed. In comparison, it would take a lot of time and practice to learn its syntax and write a [CWL](http://common-workflow-language.github.io/) workflow (see [this CWL tutorial](https://github.com/common-workflow-language/workflows/wiki/Tutorial-DRAFT2) for an example).
+* **SoS is input driven instead of output driven**. SoS will execute all steps in a workflow even if some steps do not produce any output (but can for example check input files and stop the execution if an error occurs). 
 * **SoS helps you execute your scripts with advanced workflow features**. The workflow features of SoS is easy to use yet very powerful in helping you execute your pipelines efficiently not only locally, but also on cluster and cloud systems.
 
 If you are afraid of being tied to a new workflow tool, rest assured that SoS allows you to **[export SoS scripts](doc/commandline.md#subcommand-export)** to a series of scripts called by a master python script. This would allow you to execute your workflow in an environment without SoS installed.
 
 Please refer to this **[tutorial](Quick-Start)** for a quick start on SoS and the rest of the wiki for more details.
 
-## Unique features and limitations
-
-The biggest difference between SoS and GNU make style workflow systems such as
-[snakemake](https://bitbucket.org/johanneskoester/snakemake) is that **SoS is
-input driven instead of output driven**. SoS will execute all steps in a
-workflow even if some steps do not produce any output (but can for example
-check input files and stop the execution if an error occurs). It can also
-execute steps conditionally, repeatedly, or generate different outputs with
-different input files. In contrast, make-style systems focus on output files
-and ignore steps that are irrelevant to the final outcome.
-
-Compared to XML or system-specific workflow lanaguges such as
-[CWL](http://common-workflow-language.github.io/), **SoS emphasizes greatly
-on readability**. The workflow steps are logically arranged (although actual
-execution order might differ) and contain explicit commands and scripts.
-Most comments are significant and provide usable information in output such
-as `sos show script`. This makes it easy for readers to read the workflow
-and modify it if needed. This can be very useful for fields such as
-bioinformatics where workflows need to be frequently updated to accommodate
-new tools, reference genomes, and annotations.
+## Limitations
 
 SoS is essentially a tool to compose and execute commands and scripts. It
 uses workflow variables (and their derived forms) and string substitution
