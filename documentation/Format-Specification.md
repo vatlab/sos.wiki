@@ -535,7 +535,7 @@ step_action
 * **`sigil`**: alternative sigil of the step, which should be a string with space. E.g. `sigil='[ ]'` allows the use of expressions such as
   `[input]` in this step.
 * **`target`**: target filename that will trigger an [auxillary step](sos_format_v1.md#auxiliary-workflow-steps-and-makefile-style-dependency-rules).
-* **`input_alias`**: this option creates a variable with all input files of the step that allows them to be referred by later steps. The value of this option should be a quoted string (e.g. input_alias='raw_reads').
+* **`input_alias`**: this option creates a variable with all input files of the step that allows them to be referred by later steps. The value of this option should be a quoted string (e.g. input_alias='raw_reads'). **TBD: should this be defined before or after the `input` directive? This makes a huge difference because `input` can filter even override what are passed to the step.**
 * **`output_alias`**: this option creates a variable with all output files of ths step that allows them to be referred by later steps. The value of this option should be a quoted string (e.g. outpu_alias='aligned').
 
 ### Description of step
