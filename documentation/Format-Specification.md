@@ -535,7 +535,7 @@ step_action
 * **`sigil`**: alternative sigil of the step, which should be a string with space. E.g. `sigil='[ ]'` allows the use of expressions such as
   `[input]` in this step.
 * **`target`**: target filename that will trigger an [auxillary step](sos_format_v1.md#auxiliary-workflow-steps-and-makefile-style-dependency-rules).
-* **`input_alias`**: this option creates a variable with all input files of the step that allows them to be referred by later steps. The value of this option should be a quoted string (e.g. input_alias='raw_reads'). **TBD: should this be defined before or after the `input` directive? This makes a huge difference because `input` can filter even override what are passed to the step.**
+* **`input_alias`**: this option creates a variable with all input files of the step that allows them to be referred by later steps. The value of this option should be a quoted string (e.g. input_alias='raw_reads'). **TBD: should this variable be defined before or after the `input` directive? This makes a huge difference because `input` can filter even override what are passed to the step.**
 * **`output_alias`**: this option creates a variable with all output files of ths step that allows them to be referred by later steps. The value of this option should be a quoted string (e.g. outpu_alias='aligned').
 
 ### Description of step
@@ -549,7 +549,7 @@ are evalulated before step directives are interpreted. Variables defined after d
 
 * Before entering the step:
   * **`step_index`** (string) is defined automatically as the index of the current step
-  * **`step_input (TBD)`** (list of strings): input from the last completed step, or `[]` for the first step.
+  * **`step_input`** (list of strings): output from the last completed step, or `[]` for the first step.
 
 * Before step directives are interpreted:
   * **step variables** are interpreted in preparation for the step. It is possible to redefine `step_input` here.
@@ -560,10 +560,10 @@ are evalulated before step directives are interpreted. Variables defined after d
   * **loop variables** (string): value of loop variables if `for_each` option is defined
 
 * The `output` directive generates the following (temporary) variable:
-  * **`step_output (TBD)`** (list of strings): output from the step
+  * **`step_output`** (list of strings): output from the step
 
 * The `depends` directive generates the following (temporary) variable:
-  * **`step_dependents (TBD)`** (list of strings): dependent files
+  * **`step_depends`** (list of strings): dependent files
 
 * **variables defined in step action** will be evaluated, possibley repeatedly with the execution of action step.
 
@@ -580,7 +580,7 @@ Examples of input specification are as follows:
 input: []
 
 input:
-	'file1.fasta', 'file2.fasta'
+    'file1.fasta', 'file2.fasta'
 
 input:
     'file*.fasta', 'filename with space.fasta'
@@ -599,15 +599,20 @@ input:
     aligned_reads[2:]
 
 input:
-    glob.glob('data/*.fastq')
+    'data/*.fastq'
 
+input:
+    '*/GXT*.fastq'
+
+input:
+    func(parameter)
 ```
 
 It is worth noting that
 
 * The first examples shows that the step does not need any input file (so it does not depend on any other step).
 * It does not matter if `aligned_reads` and `reference_genome` are strings or lists of strings because SoS will flatten nested lists to a single list of filenames.
-* The use of functions such as `glob.glob` to determine input files can be very useful for workflows that, for example, regularly scan a directory and process unprocessed files. However, because the value of this step depends on availability of files, the output of `sos show script` and the executation path will be unpredictable, and even wrong if there is no available file during the execution of `sos show script`.
+* `input` directive tries to expand filenames with wildcard characters (`*` and `?`). This can be very useful for workflows that, for example, regularly scan a directory and process unprocessed files. However, because the value of this step depends on availability of files, the output of `sos show script` and the execution path will be unpredictable, and even wrong if there is no available file during the execution of `sos show script`. Option `dynamic` is usually required for such input files. **TBD: SoS can figure this out automatically in simple cases (e.g. string with wildcard character)**.
 
 ### Input options
 
