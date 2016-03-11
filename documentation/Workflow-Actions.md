@@ -55,7 +55,7 @@ It is important to note that SoS prepares (string interpolation etc) scripts and
 [10]
 for filename in input:
     with open(filename) as data:
-        result = ${input!r} + '.res'
+        result = filename + '.res'
         ....
 ```
 
