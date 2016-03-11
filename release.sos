@@ -43,3 +43,12 @@ with open('_Sidebar.md', 'w') as f:
         for item in res[key]:
             f.write(item + '\n')
 ''')
+
+[2]
+# Commit and push changes
+# It is perhaps Ok to do it this way for wiki
+# because we do not need a log message that always makes sense
+run('''
+git commit -am "Update wiki"
+git push
+''')
