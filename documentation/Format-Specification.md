@@ -208,13 +208,11 @@ all_names = 'Samples ${sample_names}'
 Here the value of variable `resource_path` and expression `sample_names[0]` are replaced with their values when they are quoted between `${` and `}` in a string literal.
 Depending on the return type of the expression
 
-* String values will be returned directly.
+* String representations (`repr(obj)`) are returned for objects in simple Python types (e.g. string, True, False, None, numeric numbers) 
 * For objects with an iterator interface (e.g. Python `list`, `tuple`, `dict`, `set`), SoS join the string representation of each item by a space. For example, 
 
   * list of strings will be automatically converted to a string by joining strings with a space. (e.g. `${sample_names}` will be expanded to `sample1 sample2` if `sample_names=['sample1', 'sample2']`), 
   * dictionary of strings will be automatically converted to a string by joining dictionary keys with no guarantee on the order of values (e.g. `${names}` will be expanded to `A B` or `B A` if `names={'A':'sample1', 'B':'sample2'}`).
-
-* For all other non-iterable objects (e.g. True, False, None, numeric numbers), their string representation will be returned (`repr(obj)`).
 
 You can continue to use Python string functions such as
 
