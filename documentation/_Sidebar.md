@@ -1,14 +1,5 @@
 **[Wiki Home](https://github.com/bpeng2000/SOS/wiki)**
 
-**Examples**
-- [Input specification](Examples#input-specification)
-    - [Process paired files one by one](Examples#process-paired-files-one-by-one)
-    - [Arrange input files by filenames](Examples#arrange-input-files-by-filenames)
-- [Command `sos export`](Examples#command-sos-export)
-    - [Export a SoS script to a series of scripts](Examples#export-a-sos-script-to-a-series-of-scripts)
-    - [Export selected workflow and steps](Examples#export-selected-workflow-and-steps)
-    - [Export portable workflows (TBD feature)](Examples#export-portable-workflows-tbd-feature)
-
 **Format Specification**
 - [File header](Format-Specification#file-header)
     - [shebang and file format lines](Format-Specification#shebang-and-file-format-lines)
