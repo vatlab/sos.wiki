@@ -7,7 +7,7 @@ subdirs = ["design", "documentation", "tutorials"]
 # Sidebar for wiki
 files = sum([[os.path.split(x) for x in glob.glob('{}/*.md'.format(y))] for y in subdirs], [])
 
-python3('''
+python('''
 import os, subprocess
 import glob
 files = sum([[os.path.split(x) for x in glob.glob('{}/*.md'.format(y))] for y in ["design", "documentation", "tutorials"]], [])
