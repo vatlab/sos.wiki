@@ -612,7 +612,7 @@ It is worth noting that
 
 * The first examples shows that the step does not need any input file (so it does not depend on any other step).
 * It does not matter if `aligned_reads` and `reference_genome` are strings or lists of strings because SoS will flatten nested lists to a single list of filenames.
-* `input` directive tries to expand filenames with wildcard characters (`*` and `?`). This can be very useful for workflows that, for example, regularly scan a directory and process unprocessed files. However, because the value of this step depends on availability of files, the output of `sos show script` and the execution path will be unpredictable, and even wrong if there is no available file during the execution of `sos show script`. Option `dynamic` is usually required for such input files. **TBD: SoS can figure this out automatically in simple cases (e.g. string with wildcard character)**.
+* `input` directive tries to expand filenames with wildcard characters (`*` and `?`). This can be very useful for workflows that, for example, regularly scan a directory and process unprocessed files. However, because the value of this step depends on availability of files, the output of `sos show script` and the execution path will be unpredictable, and even wrong if there is no available file during the execution of `sos show script`. Option `dynamic` is required for such input files if they are meant to be determined at runtime. 
 
 ### Input options
 
@@ -954,7 +954,7 @@ SoS might think this step does not produce any output if there is currently no `
 declare the output of this step as `**dynamic**` by adding option `dynamic=True` to the output files,
 
 ```python
-output: glob.glob('results/*.bam'), dynamic=True
+output: 'results/*.bam', dynamic=True
 ```
 
 This effectively makes the output of this step (`step_output`) and any step that depends on it dynamic
