@@ -926,12 +926,12 @@ Note that label and loop variables (options `labels` and `for_each`) can also be
 output: '${input}.bai'
 ```
 
-is equivalent to
+is equivalent, but preferred to
 
 ```python
 output: [x + '.bai' for x in bamfiles]
 ```
-for this particular example. 
+for this particular example.
 
 ### Output options
 
