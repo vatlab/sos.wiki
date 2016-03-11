@@ -654,7 +654,9 @@ input:
 
 ```
 
-passes only files with extension `.fastq` or `.fastq.gz`. Under the hood SoS prepends `*` to file pattern and performs shell match so `filetype='txt'` matches to both `file.txt` and file.sometxt` and `filetype='fastq*` matches `a.fastq`, `a.fastq.gz`.
+passes only files with extension `.fastq` or `.fastq.gz`. Under the hood SoS prepends `*` to file pattern and performs shell match so `filetype='txt'` matches to both `file.txt` and `file.sometxt` and `filetype='fastq*'` matches `a.fastq` and `a.fastq.gz`.
+
+If you need more refined control over the selection of files, you can use lambda functions (a bit python knowledge is required). For example,
 
 ```
 [step]
@@ -664,8 +666,7 @@ input:
 
 ```
 
-passes only files with the first line starting with string `##fileformat=VCF4.1``. Here the value of the parameter is a lambda function that will be passed to each input filename.
-
+passes only files with the first line starting with string `##fileformat=VCF4.1``. 
 
 #### Passing files in groups (option `group_by`)
 
