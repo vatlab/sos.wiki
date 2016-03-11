@@ -66,7 +66,7 @@ Export `steps` of `workflow` defined in `script` to `script_dir`. This command w
 
 ### TBD Features
 * subcommand **`convert`**:
-  It miight be useful to convert SoS scripts to other workflow language, at least partially. A complete translation is unlikely to be possible so SoS might simply export the SoS script to shell scripts (`sos export`) and create a pipeline for the master shell script.
+  It might be useful to convert SoS scripts to other workflow language, at least partially. A complete translation is unlikely to be possible so SoS might simply export the SoS script to shell scripts (`sos export`) and create a pipeline for the master shell script.
 
 * subcommand **`admin`**:
   Reserved for miscellaneous adminstrative actions such as the setting of user options.

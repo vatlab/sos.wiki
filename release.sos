@@ -1,7 +1,7 @@
 #!/usr/bin/env sos-runner
 #fileformat=SOS1.0
 [parameters]
-subdirs = ["design", "tutorials"]
+subdirs = ["design", "documentation", "tutorials"]
 
 [1]
 # Sidebar for wiki
@@ -10,7 +10,7 @@ subdirs = ["design", "tutorials"]
 python('''
 import os, subprocess
 import glob
-files = sum([[os.path.split(x) for x in glob.glob('{}/*.md'.format(y))] for y in ["design", "tutorials"]], [])
+files = sum([[os.path.split(x) for x in glob.glob('{}/*.md'.format(y))] for y in ["design", "documentation", "tutorials"]], [])
 res = {}
 for item in files:
     # item[0] is subdir name

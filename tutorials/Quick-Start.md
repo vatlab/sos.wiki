@@ -78,7 +78,7 @@ myanalysis.sos
 
 if you give `myanalyis.sos` executable permission (`chmod +x myanalysis.sos`).
 
-## Make the script work for other input files
+# Make the script work for other input files
 After a while, before you almost forgot about this analysis, you needed to analyze another pair of samples. You could copy ``myanalysis.sos`` to ``myanalysis2.sos``, change filenames and run it, but an easier way is to change your SoS file to accommodate other input files. This can be done by
 defining a command line argument and passing files name to a **SoS variable**:
 
@@ -132,7 +132,7 @@ sos run myanalysis.sos --fasta_files control1.fasta control2.fasta
 `${fasta_files[0]}` and `${fasta_files[1]}` in command `STAR --genomeDir
 ...` are replaced with their values before the commands are executed.
 
-## Ignore steps that do not need to be rerun
+# Ignore steps that do not need to be rerun
 
 Although the SoS script now accepts command line arguments, it is still no more than a compilation of scripts and you immediately realized that it is a waste of time to execute the first command each time. To solve this problem, you can convert the SoS script to a real workflow by telling SoS the input and output of each step:
 
@@ -200,7 +200,7 @@ sos run myanalysis.sos --input control1.fasta control2.fasta
 
 SoS will ignore step 1 if this step has been run with output `STAR_index/chrName.txt`. The same happens to step 2 and 3 so all steps will be ignored if you run the script repeatedly with the same input and processing scripts. SoS uses **runtime signature** for each step and will re-run the step if and only if the content or filename of input, output files or the processing scripts are changed.
 
-## Execute steps in parallel
+# Execute steps in parallel
 SoS allows execution of workflows in parallel. Although the three steps of this example have to be
 executed sequentially, the second step runs the `STAR` command twice on two input files, and can
 be executed in parallel. You can tell this to SoS by modifying the script as follows
