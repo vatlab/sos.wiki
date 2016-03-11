@@ -493,7 +493,8 @@ or
 In the last case, step defined by `[*_30,fly_40]` will be expanded to ``mouse_30``, ``human_30``, ``fly_30``, and ``fly_50`` and will be executed twice for the `fly` workflow. Note that
 workflow steps can use variable `workflow_name` to act (slightly) differently for different workflows. For example,
 
-```[mouse_20,human_20]
+```python
+[mouse_20,human_20]
 reference = mouse_reference if workflow_name == 'mouse' else human_reference
 
 input: fasta_files
