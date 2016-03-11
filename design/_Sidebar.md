@@ -1,6 +1,6 @@
 **[Wiki Home](https://github.com/bpeng2000/SOS/wiki)**
 
-**[Implementation Details](Implementation-Details)**
+**Implementation Details**
 - [Runtime signature](Implementation-Details#runtime-signature)
     - [Content of runtime signature](Implementation-Details#content-of-runtime-signature)
     - [Storage of runtime signature](Implementation-Details#storage-of-runtime-signature)
@@ -8,7 +8,7 @@
     - [Parallel execution in sequential mode](Implementation-Details#parallel-execution-in-sequential-mode)
     - [Parallel execution of SoS scripts](Implementation-Details#parallel-execution-of-sos-scripts)
 
-**[Pending Problems](Pending-Problems)**
+**Pending Problems**
 - [Data model](Pending-Problems#data-model)
     - [Unifying SoS dictionary and list?](Pending-Problems#unifying-sos-dictionary-and-list)
     - [Read only SoS variable?](Pending-Problems#read-only-sos-variable)

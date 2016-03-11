@@ -33,7 +33,8 @@ for item in files:
         if not line:
            break
         if line == '# Table of Contents':
-           line = '**[{}]({})**'.format(title, item[1][:-3])
+           # line = '**[{}]({})**'.format(title, item[1][:-3])
+           line = '**{}**'.format(title)
         local_res.append(line.replace('#', item[1][:-3] + '#'))
     if len(local_res) > 1:
        with open(sidebar, 'a') as f:

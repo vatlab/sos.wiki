@@ -1,6 +1,6 @@
 **[Wiki Home](https://github.com/bpeng2000/SOS/wiki)**
 
-**[Quick Start](Quick-Start)**
+**Quick Start**
 - [Organize your scripts as a SoS script](Quick-Start#organize-your-scripts-as-a-sos-script)
 - [Make the script work for other input files](Quick-Start#make-the-script-work-for-other-input-files)
 - [Ignore steps that do not need to be rerun](Quick-Start#ignore-steps-that-do-not-need-to-be-rerun)
