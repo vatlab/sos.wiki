@@ -829,7 +829,7 @@ This tells SoS that the input of this step can only be determined at runtime and
 steps have been completed.
 
 
-### Output parameter
+### `output` parameter
 
 Output files of a step can be specified by item `output`. Whereas `input` is a directive to overide or
 change SoS provided variable `step_input` to produce one or more variable `input`, the `output` is a
