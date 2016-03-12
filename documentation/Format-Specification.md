@@ -5,11 +5,11 @@ The SoS syntax obeys the following grammar, given in extended Backus-Naur form (
 ```
 SoS            = {comment}, [statement], [parameter_step], {step};
 comment        = "#", text, NEWLINE
-parameter_step = "[parameters]" NEWLINE {[comment], assignment}
-assignment     = lhs, "=", expression, NEWLINE
+parameter_step = "[parameters]", NEWLINE, {[comment], assignment}
+assignment     = name, "=", expression, NEWLINE
 ```
 
-That is to say, a SoS script contains **comments**, **statements**, an optional **parameter step** with multiple assignments, and one or more SoS **steps**. Here `expression` and `statement` are arbitrary [Python](http://www.python.org) expression and statements with added SoS features.
+That is to say, a SoS script contains **comments**, **statements**, an optional **parameter step** with multiple assignment statements, and one or more SoS **steps**. Here `name`, `expression` and `statement` are arbitrary [Python](http://www.python.org) names, expression and statements with added SoS features.
 
 ```
 step           = step_header, 
@@ -18,12 +18,12 @@ step           = step_header,
                  [input], [output], [depends],
                  {statement}
 step_header    = "[", names, [":", {options}], "]", NEWLINE
-input          = "input", ":", {values} [",", {options}], NEWLINE
-output         = "output", ":", {values} [",", {options}], NEWLINE
-depends        = "depends", ":", {values} [",", {options}], NEWLINE
-names          = name, [",", name]
-values         = expression, [",", expression]
-options        = option, ["," option]
+input          = "input", ":", {expressions} [",", {options}], NEWLINE
+output         = "output", ":", {expressions} [",", {options}], NEWLINE
+depends        = "depends", ":", {expressions} [",", {options}], NEWLINE
+names          = name, {",", name}
+expressions    = expression, {",", expression}
+options        = option, {"," option}
 option         = name "=", expression
 ```
 
@@ -38,25 +38,28 @@ SoS makes two modifications to standard Python syntax.
 * **String literals quoted by single triple quotes (`''' '''`) are considered to be raw strings**.
 * **String literals are format string that will be interpolated using SoS defined sigil**. 
 
-That is to say, whereas the following string literal in regular python
+### Raw multi-line strings
+
+Whereas the following string literal in regular python
 
 ```python
-'''string = 'A string with \n'
-print(string)
-'''
+'''A multiline string with \n
+and newline'''
 ```
 
 would be treated as 
 
 ```
-string = 'A string with \n'\nprint(string)\n
+A multiline string with \n\nand newline
 ```
 
 SoS will treat it as 
 
 ```
-string = 'A string with \\n'\nprint(string)\n
+A multiline string with \\n\nand newline
 ```
+
+so that it can be sent to the underlying interpreters as it is. Basically, SoS does not require the raw string prefix `r` for multiple line strings quoted by triple single quotation marks.
 
 ### String interpolation
 
