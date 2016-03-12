@@ -44,8 +44,8 @@
 - [Execution of workflows](Format-Specification#execution-of-workflows)
 
 **Workflow Actions**
-    - [Execute external scripts](Workflow-Actions#execute-external-scripts)
-    - [Utility actions](Workflow-Actions#utility-actions)
+- [Execute external scripts](Workflow-Actions#execute-external-scripts)
+- [Utility actions](Workflow-Actions#utility-actions)
 
 **User Interface**
 - [Command `sos`](User-Interface#command-sos)
