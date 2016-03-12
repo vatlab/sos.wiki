@@ -350,6 +350,8 @@ is not.
 
 ## Command line options
 
+### Command line arguments with default values
+
 SoS looks for a `[parameters]` section for command line options and their default arguments. The format of each variable is
 
 ```
@@ -391,6 +393,34 @@ sos run myscript.sos --gatk_path /path/to/gatk --sample_names A1 A2 A3
 
 A list will be passed to `sample_names` even if only a single value is provided (e.g. `sample_names=['A1']` for `--sample_name A1`).
 Attempts to pass more than one values (a list) to `gatk_path` (e.g. `--gatk_path /path1 /path2`) will trigger an error.
+
+### Required command line arguments
+
+In cases where there is no suitable default values and/or command line arguments are mandatary, you can list the type of arguments (e.g. `int`, `bool`, `str`, `list` (of strings only)) in place of default values. For example, if an integer parameter `cutoff` is required, you can define it as
+
+```python
+# cutoff value
+cutoff = int
+```
+
+This will force the users to provide an integer to this parameter. You can do the same for lists but SoS assumes that you need a list of strings. For example, the following definition
+
+```python
+# input bam files
+bam_files = list
+```
+
+request a list of strings from command line. SoS will return a list even if only one value is provided.
+
+### bool input values
+
+If you request a boolean parameter through default value (`True` or `False`) or type (`bool`), you can specify the parameter using values `yes`, `true`, `t`, `1` (case insensitive) for `True` and `no`, `false`, `f`, `0` for `False` from command line. That is to say, you can set parameter `scale` defined as follows
+
+```python
+scale = False
+```
+
+to `True` by passing `--scale false` or `--scale no`.
 
 ## Workflow definitions
 
