@@ -144,9 +144,9 @@ for a in [a, b, c]:
 '''
 ```
 
-### List literal
+### Other literals
 
-SoS list literals have format
+All other literals follows standard Python syntax so please read some python tutorials (e.g. [the official tutorial](https://docs.python.org/2/tutorial/introduction.html#using-python-as-a-calculator) if you would like to learn more about them. The most frequently used literals in SoS is list of strings, which has format
 
 ```python
 ['a', 'b']
