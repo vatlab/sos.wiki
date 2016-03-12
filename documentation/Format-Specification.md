@@ -29,128 +29,6 @@ option         = name "=", expression
 
 A SoS step consists of a header with one or more names, optional options. The body of a SoS step consists of optional commands, assignments, input, output, or depends parameters, followed by arbitrary python statements.
 
-Although most items are optional, a typical SoS script has the following format:
-
-```python
-#!/usr/bin/env sos-runner
-#fileformat=SOS1.0
-#
-# Other overall comments such as
-#    License
-#    change log
-#
-
-# Description of the workflows defined in
-# script
-
-# workflow1
-# Description of workflow1
-
-# workflow2
-# Description of workflow2
-#
-
-Python statements
-
-[parameters]
-# comment 1
-par1=default1
-
-# comment 2
-par2=default2
-
-[step1: options]
-# description 1
-var3=value3
-input:
-depends:
-output:
-
-Python statements
-
-[step2: options]
-var4=value4
-input:
-depends:
-output:
-
-Python statements
-```
-
-## File header
-### shebang and file format lines
-
-A SoS script usually starts with lines
-
-```python
-#!/usr/bin/env sos-runner
-#fileformat=SOS1.0
-```
-
-The first line allows the script to be executed by command `sos-runner` if it is executed as
-an executable script. The second line tells SoS the format of the script. The `#fileformat`
-line does not have to be the first or second line but should be in the first comment block.
-SOS format 1.0 is assumed if no format line is present.
-
-Other lines in the first comment block are ignored. If you are a vi/vim user, it can be a good
-idea to add
-
-```python
-# vim: set filetype=python: set expandtab : ts=4:
-```
-
-so that vim can highlight your script as a Python script.
-
-### Script and workflow descriptions
-
-Comment blocks after the shabang and format lines and before any workflow description and
-SoS statement are considered description of the entire SoS script.
-
-Comment blocks after a comment line with only workflow name and before any SoS statement
-are considered workflow descriptions. Workflow descriptions can be put at the front
-of the script or between sections.
-
-For example, the following SoS scripts defines three workflows with script description and
-descriptions of the first two workflows in the front, and the description of the last workflow
-before `workflow3` is defined.
-
-```python
-#fileformat=SOS1.0
-
-# overall description
-# ...
-
-# overall description
-# ...
-
-# workflow1
-# description of workflow 1
-# ...
-# ...
-
-# still belong to workflow 1
-# ...
-
-# workflow2
-# description of workflow 2
-# ...
-
-# still description of workflow 2
-
-[workflow1_1]
-[workflow2_1]
-
-# ignored comment because it does not start with workflow name
-[workflow2_1]
-
-# workflow3
-# description
-[workflow3_0]
-
-# ignored comment
-[workflow3_10]
-```
-
 ## Python expressions and statements
 
 SoS uses [Python](http://www.python.org) expressions and statements. If you are unfamiliar with Python, you can learn some basics of Python, usually in less than half a day, by reading some Python tutorials (e.g. [the official python tutorial](https://docs.python.org/2/tutorial/)). This [short introduction](https://docs.python.org/2/tutorial/introduction.html) is good enough for you to use SoS.
@@ -305,10 +183,133 @@ not interpolate `[1]` in `"[['a', 'b', 'c'][1]]"` because `['a', 'b', 'c']1` is 
 It will instead keep `[1]`, evaluate `['a', 'b', 'c'][1]` and return `b` as the final result. It is
 of course much better to change to a different sigil than confusing yourself with such expressions.
 
-## Global variables
+## File structure
 
-Before the definition of any section (in the format of `[section_name: options]`, you can define arbitary number of global variables.
-These are usually constant string variables such as version and date of the script and pathes to various resources.
+Although most items are optional, a typical SoS script has the following format:
+
+```python
+#!/usr/bin/env sos-runner
+#fileformat=SOS1.0
+#
+# Other overall comments such as
+#    License
+#    change log
+#
+
+# Description of the workflows defined in
+# script
+
+# workflow1
+# Description of workflow1
+
+# workflow2
+# Description of workflow2
+#
+
+Python statements
+
+[parameters]
+# comment 1
+par1=default1
+
+# comment 2
+par2=default2
+
+[step1: options]
+# description 1
+var3=value3
+input:
+depends:
+output:
+
+Python statements
+
+[step2: options]
+var4=value4
+input:
+depends:
+output:
+
+Python statements
+```
+
+### shebang and file format lines
+
+A SoS script usually starts with lines
+
+```python
+#!/usr/bin/env sos-runner
+#fileformat=SOS1.0
+```
+
+The first line allows the script to be executed by command `sos-runner` if it is executed as
+an executable script. The second line tells SoS the format of the script. The `#fileformat`
+line does not have to be the first or second line but should be in the first comment block.
+SOS format 1.0 is assumed if no format line is present.
+
+Other lines in the first comment block are ignored. If you are a vi/vim user, it can be a good
+idea to add
+
+```python
+# vim: set filetype=python: set expandtab : ts=4:
+```
+
+so that vim can highlight your script as a Python script.
+
+### Script and workflow descriptions
+
+Comment blocks after the shabang and format lines and before any workflow description and
+SoS statement are considered description of the entire SoS script.
+
+Comment blocks after a comment line with only workflow name and before any SoS statement
+are considered workflow descriptions. Workflow descriptions can be put at the front
+of the script or between sections.
+
+For example, the following SoS scripts defines three workflows with script description and
+descriptions of the first two workflows in the front, and the description of the last workflow
+before `workflow3` is defined.
+
+```python
+#fileformat=SOS1.0
+
+# overall description
+# ...
+
+# overall description
+# ...
+
+# workflow1
+# description of workflow 1
+# ...
+# ...
+
+# still belong to workflow 1
+# ...
+
+# workflow2
+# description of workflow 2
+# ...
+
+# still description of workflow 2
+
+[workflow1_1]
+[workflow2_1]
+
+# ignored comment because it does not start with workflow name
+[workflow2_1]
+
+# workflow3
+# description
+[workflow3_0]
+
+# ignored comment
+[workflow3_10]
+```
+
+## Global section
+
+You can execute any Python statements before the definition of any section (in the format of `[section_name: options]`.
+These are usually constant string variables such as version and date of the script, paths to various resources, and utility functions that will be used by later steps.
 
 In addition to user-defined global variables, SoS defines the following variables before any variables are defined
 
