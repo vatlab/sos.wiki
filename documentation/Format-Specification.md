@@ -1,3 +1,30 @@
+== Grammar
+
+The SoS syntax obeys the following grammar, given in extended Backus-Naur form (EBNF)
+
+```
+SoS            = {comment}, [statement], [parameter_step], {step};
+comment        = "#", text, NEWLINE
+parameter_step = "[parameters]" NEWLINE {[comment], assignment}
+assignment     = lhs, "=", expression, NEWLINE
+```
+
+That is to say, a SoS script contains **comments**, **statements**, an optional **parameter step** with multiple assignments, and one or more SoS **steps**. Here `expression` and `statement` are arbitrary [Python](http://www.python.org) expression and statements with added SoS features.
+
+```
+step           = step_header, {comment}, {assignment}, [input], [output], [depends], {statement}
+step_header    = "[", names, [":", {options}], "]", NEWLINE
+input          = "input", ":", {values} [",", {options}], NEWLINE
+output         = "output", ":", {values} [",", {options}], NEWLINE
+depends        = "depends", ":", {values} [",", {options}], NEWLINE
+names          = name, [",", name]
+values         = expression, [",", expression]
+options        = option, ["," option]
+option         = name "=", expression
+```
+
+A SoS step consists of a header with one or more names, optional options. The body of a SoS step consists of optional commands, assignments, input, output, or depends parameters, followed by arbitrary python statements.
+
 Although most items are optional, a typical SoS script has the following format:
 
 ```python
@@ -19,10 +46,7 @@ Although most items are optional, a typical SoS script has the following format:
 # Description of workflow2
 #
 
-# global variables
-var1=value1
-var2=value2
-...
+Python statements
 
 [parameters]
 # comment 1
@@ -38,8 +62,7 @@ input:
 depends:
 output:
 
-action code
-
+Python statements
 
 [step2: options]
 var4=value4
@@ -47,7 +70,7 @@ input:
 depends:
 output:
 
-action code
+Python statements
 ```
 
 ## File header
@@ -124,76 +147,34 @@ before `workflow3` is defined.
 [workflow3_10]
 ```
 
-## Literals and variables
+## Python expressions and statements
 
-SoS uses [Python](http://www.python.org) syntax for literals and variables with some minor modifications.
-Although **any types of Python objects can be used in SoS**, the most commonly used ones are strings and lists.
+SoS uses [Python](http://www.python.org) expressions and statements. If you are unfamiliar with Python, you can learn some basics of Python, usually in less than half a day, by reading some Python tutorials (e.g. [the official python tutorial](https://docs.python.org/2/tutorial/)). This [short introduction](https://docs.python.org/2/tutorial/introduction.html) is good enough for you to use SoS.
 
-### String literal
+SoS makes two modifications to standard Python syntax.
 
-* Strings are quoted text. You can use `' '`, `" "`, `''' '''`, and `""" """` to quote your text. Different quotation styles allows you to quote string with another string quotation character (e.g. `"Letter 'a'"`).
-* Backslash can be used to enter special characters (e.g. '\n'). Instead of using python raw string prefix (e.g. `r'raw \n'`), **SoS automatically treats string quoted by `''' '''` as raw strings**. If you are uncertain what this means, always use single triple quotation marks to quote scripts and commands.
+* **String literals quoted by single triple quotes (`''' '''`) are considered to be raw strings**.
+* **String literals are format string that will be interpolated using SoS defined sigil**. 
 
-Multi-line string literal should be quoted by triple quotes, for example,
+That is to say, whereas the following string literal in regular python
 
 ```python
-script = '''
-# a complete script
-for a in [a, b, c]:
-   process s
+'''string = 'A string with \n'
+print(string)
 '''
 ```
 
-### Other literals
-
-All other literals follow standard Python syntax so please read some python tutorials (e.g. [the official tutorial](https://docs.python.org/2/tutorial/introduction.html#using-python-as-a-calculator) if you would like to learn more about them. The most frequently used literals in SoS is list of strings, which has format
+would be treated as 
 
 ```python
-['a', 'b']
+string = 'A string with \n'\nprint(string)\n
 ```
 
-where comma separated strings are enclosed by `[` and `]`. Items in a list can be accessed by their indexes (starting from 0) or slices.
-
-### SoS variables
-
-SoS variables are case-sensitive python variables associated with the execution of SoS scripts. They can be of any Python types and be defined almost anywhere in a SoS script.
-
-For example
+SoS will treat it as 
 
 ```python
-resource_path = '/path/to/resource'
-sample_names = ['sample1', 'sample2']
+string = 'A string with \\n'\nprint(string)\n
 ```
-
-defines two variables `resource_path` (a string) and `sample_names` (a list).
-
-Variable assignment can expand several lines as long as there is no syntax error and no ambiguity. For example,
-
-```python
-name_map = {
-'A': 'aaa',
-'B': 'bbb'
-}
-```
-
-is allowed.
-
-### Expressions with SoS variables
-
-Any python expressions involving any SoS variables and defined functions can be used in SoS scripts. For example
-
-* `input[0]` gets the first input file
-* `bamfiles[1:]` returns all but the first item in list `bamfiles`
-* `os.path.basename(input[0])` get the base name of input file
-* `[x for x in input if '_R1_' in x]` returns all files with `_R1_` in its names
-* `{x:os.path.basename(x) for x in input_files}` returns a dictionary with filenames as keys and basename of filenames as values.
-* `output_dir + '/' + input[0] + '.bai'` return a file under `output_dir` with `.bai` appended to filename.
-* `os.path.getsize(input[0])` return size of specified file
-* `os.path.getsize(input[0]) > 0` return `True`
-* `os.environ['MY_VAR']` return the value of environment `MY_VAR`.
-* `glob.glob('*.txt')` return a list of files with extension `.txt` under the current directory.
-
-Note that SoS makes available modules `glob`, `os`, `sys`, and more modules can be imported with workflow action.
 
 ### String interpolation
 
