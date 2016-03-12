@@ -38,6 +38,8 @@ SoS makes two modifications to standard Python syntax.
 * **String literals quoted by single triple quotes (`''' '''`) are considered to be raw strings**.
 * **String literals are format string that will be interpolated using SoS defined sigil**. 
 
+These changes are made to make the inclusion of scripts easier in a SoS script. If you would like to execute a large piece of Python code in SoS and are concerned with changed syntax, you can enclose it in ```python(''' YOUR CODE ''')``` so that they can be executed by a standard python interpreter.
+
 ### Raw multi-line strings
 
 Whereas the following string literal in regular python
