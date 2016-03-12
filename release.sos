@@ -53,6 +53,6 @@ with open('_Sidebar.md', 'w') as f:
 [2]
 # Commit and push changes
 run('''
-git commit -am "Update _Sidebar.md of the SoS wiki"
+git commit . -m "Update _Sidebar.md of the SoS wiki"
 git push
 ''')
