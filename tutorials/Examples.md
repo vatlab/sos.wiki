@@ -65,6 +65,7 @@ with open('_Sidebar.md', 'w') as f:
 [3]
 # Commit and push changes
 run('''
+git merge --ff-only
 git commit _Sidebar.md */_Sidebar.md -m 'Update _Sidebar.md of the SoS wiki'
 git push
 ''')
