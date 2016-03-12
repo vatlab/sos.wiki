@@ -170,13 +170,13 @@ print(string)
 
 would be treated as 
 
-```python
+```
 string = 'A string with \n'\nprint(string)\n
 ```
 
 SoS will treat it as 
 
-```python
+```
 string = 'A string with \\n'\nprint(string)\n
 ```
 
