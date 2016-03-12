@@ -3,7 +3,6 @@
 #fileformat=SOS1.0
 #
 # Author: Gao Wang
-#
 
 # This script parses all .md files from the SoS wiki and generate directory
 # level and summary _Sidebar.md. It then commit and push the changes to the
@@ -53,6 +52,7 @@ with open('_Sidebar.md', 'w') as f:
 [2]
 # Commit and push changes
 run('''
-git commit . -m "Update _Sidebar.md of the SoS wiki"
+git pull -m 'Merge changes'
+git commit . -m 'Update _Sidebar.md of the SoS wiki'
 git push
 ''')

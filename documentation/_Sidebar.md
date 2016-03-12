@@ -43,10 +43,6 @@
 - [Auxiliary workflow steps and makefile style dependency rules](Format-Specification#auxiliary-workflow-steps-and-makefile-style-dependency-rules)
 - [Execution of workflows](Format-Specification#execution-of-workflows)
 
-**Workflow Actions**
-- [Execute external scripts](Workflow-Actions#execute-external-scripts)
-- [Utility actions](Workflow-Actions#utility-actions)
-
 **User Interface**
 - [Command `sos`](User-Interface#command-sos)
     - [subcommand `run`](User-Interface#subcommand-run)
@@ -55,4 +51,8 @@
     - [subcommand `export`](User-Interface#subcommand-export)
     - [TBD Features](User-Interface#tbd-features)
 - [Command `sos-runner`](User-Interface#command-sos-runner)
+
+**Workflow Actions**
+- [Execute external scripts](Workflow-Actions#execute-external-scripts)
+- [Utility actions](Workflow-Actions#utility-actions)
 
