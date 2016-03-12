@@ -13,7 +13,7 @@ Here `run` is a SoS-action that executes the specified scripts in a separate pro
 * return 0 if executed successfully
 * return 0 directly if the script is run in dryrun mode
 
-### Execute external scripts
+## Execute external scripts
 
 The most frequently used actions in SoS are those that execute scripts in different languages. The general interface of these actions is
 
@@ -75,7 +75,7 @@ with open(${input!r}) as data:
 
 composes a Python script for each input file and calls separate Python interpreters to execute them. 
 
-### Utility actions
+## Utility actions
 
 * ``fail_if()`` Terminate the execution of the pipeline if some condition is not met. This is SoS's version of  CWL's `requirements` feature.
 

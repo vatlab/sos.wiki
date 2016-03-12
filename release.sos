@@ -44,7 +44,7 @@ for mdfile in glob.glob('*/[!_]*.md'):
                 f.write(line + '\n')
             f.write('\n')
 with open('_Sidebar.md', 'w') as f:
-    for key in res.keys():
+    for key in sorted(res.keys()):
         f.write('\n**' + key + '**\n\n')
         for item in res[key]:
             f.write(item + '\n')
