@@ -315,10 +315,10 @@ SoS supports nested interpolation, for example
 
 would evalulate `${index}` first and evaluate `${input[?]}` where `?` is the result of `${index}`.
 
-SoS will not interpolate a nested expression if it causes an error. For example, if `sigil=[ ]`, SoS will
-not interpolate `[1]` in `"[['a', 'b', 'c'][1]]"` because `['a', 'b', 'c']1` is not an valid expression.
-It will instead keep `[1]`, evaluate `['a', 'b', 'c'][1]` and return `a` as the final result. It is
-of course a bad idea to abuse this feature because of potential ambiguous results.
+SoS will not interpolate a nested expression if it causes an error. For example, if `sigil='[ ]'`, SoS will
+not interpolate `[1]` in `"[['a', 'b', 'c'][1]]"` because `['a', 'b', 'c']1` is not a valid expression.
+It will instead keep `[1]`, evaluate `['a', 'b', 'c'][1]` and return `b` as the final result. It is
+of course much better to change to a different sigil than confusing yourself with such expressions.
 
 ## Global variables
 
