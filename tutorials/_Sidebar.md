@@ -2,7 +2,7 @@
 
 **Examples**
 - [Feature list](Examples#feature-list)
-- [Example 1:](Examples#example-1)
+- [Example 1: Update sidebars of SoS Wiki](Examples#example-1-update-sidebars-of-sos-wiki)
 
 **Quick Start**
 - [Organize your scripts as a SoS script](Quick-Start#organize-your-scripts-as-a-sos-script)
