@@ -76,8 +76,8 @@ so that vim can highlight your script as a Python script.
 
 ### Script and workflow descriptions
 
-Comment blocks after the first comment block and before any workflow description and
-any SoS statement are considered description of the entire SoS script.
+Comment blocks after the shabang and format lines and before any workflow description and
+SoS statement are considered description of the entire SoS script.
 
 Comment blocks after a comment line with only workflow name and before any SoS statement
 are considered workflow descriptions. Workflow descriptions can be put at the front
@@ -208,10 +208,10 @@ all_names = 'Samples ${sample_names}'
 Here the value of variable `resource_path` and expression `sample_names[0]` are replaced with their values when they are quoted between `${` and `}` in a string literal.
 Depending on the return type of the expression
 
-* String representations (`repr(obj)`) are returned for objects in simple Python types (e.g. string, True, False, None, numeric numbers) 
-* For objects with an iterator interface (e.g. Python `list`, `tuple`, `dict`, `set`), SoS join the string representation of each item by a space or comma as specified by formatter `!,` (see later). For example, 
+* String representations (`repr(obj)`) are returned for objects in simple Python types (e.g. string, True, False, None, numeric numbers)
+* For objects with an iterator interface (e.g. Python `list`, `tuple`, `dict`, `set`), SoS join the string representation of each item by a space or comma as specified by formatter `!,` (see later). For example,
 
-  * list of strings will be automatically converted to a string by joining strings with a space or comma. (e.g. `${sample_names}` will be expanded to `sample1 sample2` if `sample_names=['sample1', 'sample2']`), 
+  * list of strings will be automatically converted to a string by joining strings with a space or comma. (e.g. `${sample_names}` will be expanded to `sample1 sample2` if `sample_names=['sample1', 'sample2']`),
   * dictionary of strings will be automatically converted to a string by joining dictionary keys with no guarantee on the order of values (e.g. `${names!,}` will be expanded to `A,B` or `B,A` if `names={'A':'sample1', 'B':'sample2'}`).
 
 You can continue to use Python string functions such as
@@ -620,7 +620,7 @@ It is worth noting that
 
 * The first examples shows that the step does not need any input file (so it does not depend on any other step).
 * It does not matter if `aligned_reads` and `reference_genome` are strings or lists of strings because SoS will flatten nested lists to a single list of filenames.
-* `input` directive tries to expand filenames with wildcard characters (`*` and `?`). This can be very useful for workflows that, for example, regularly scan a directory and process unprocessed files. However, because the value of this step depends on availability of files, the output of `sos show script` and the execution path will be unpredictable, and even wrong if there is no available file during the execution of `sos show script`. Option `dynamic` is required for such input files if they are meant to be determined at runtime. 
+* `input` directive tries to expand filenames with wildcard characters (`*` and `?`). This can be very useful for workflows that, for example, regularly scan a directory and process unprocessed files. However, because the value of this step depends on availability of files, the output of `sos show script` and the execution path will be unpredictable, and even wrong if there is no available file during the execution of `sos show script`. Option `dynamic` is required for such input files if they are meant to be determined at runtime.
 
 ### Input options
 
@@ -662,9 +662,9 @@ input:
 
 ```
 
-passes only files with extension `.fastq` or `.fastq.gz`. Under the hood SoS treats the pattern as Unix shell-stype wildcard pattern (with `*`, `?`, `[seq]` and `[!seq]`, see [doc](https://docs.python.org/2/library/fnmatch.html#module-fnmatch) for details) so 
+passes only files with extension `.fastq` or `.fastq.gz`. Under the hood SoS treats the pattern as Unix shell-stype wildcard pattern (with `*`, `?`, `[seq]` and `[!seq]`, see [doc](https://docs.python.org/2/library/fnmatch.html#module-fnmatch) for details) so
 
-* **`filetype='.txt'` does not match `file.txt`** 
+* **`filetype='.txt'` does not match `file.txt`**
 * `filetype='*.fastq*'` matches `a.fastq`, `a.fastq.gz` and `a.fastq.zip`
 * `filetype='[!_]*.txt'` matches `file1.txt` but not `_file1.txt`
 
@@ -678,7 +678,7 @@ input:
 
 ```
 
-passes only files with the first line starting with string `##fileformat=VCF4.1``. 
+passes only files with the first line starting with string `##fileformat=VCF4.1``.
 
 #### Passing files in groups (option `group_by`)
 
@@ -1015,7 +1015,7 @@ use condition
 if action1() != 0:
     action2()
 ```
- 
+
 or loop
 
 ```python
@@ -1030,7 +1030,7 @@ a = '${b + c}'
 run(' command with ${a} ')
 ```
 
-works, 
+works,
 
 ```python
 for _method in ('m1', 'm2'):

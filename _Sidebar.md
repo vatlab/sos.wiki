@@ -6,8 +6,8 @@
 **Documentation**
 
 * [[Format Specification|Format-Specification]]
-* [[User Interface|User-Interface]]
 * [[Workflow Actions|Workflow-Actions]]
+* [[User Interface|User-Interface]]
 
 **Design**
 
