@@ -1,15 +1,1 @@
-
-**Design**
-
-* [[Implementation Details|Implementation-Details]]
-
-**Documentation**
-
-* [[Format Specification|Format-Specification]]
-* [[User Interface|User-Interface]]
-* [[Workflow Actions|Workflow-Actions]]
-
-**Tutorials**
-
-* [[Examples|Examples]]
-* [[Quick Start|Quick-Start]]
+\n**Design**\n\n* [[Implementation Details|Implementation-Details]]\n\n**Documentation**\n\n* [[Format Specification|Format-Specification]]\n* [[User Interface|User-Interface]]\n* [[Workflow Actions|Workflow-Actions]]\n\n**Tutorials**\n\n* [[Examples|Examples]]\n* [[Quick Start|Quick-Start]]\n
