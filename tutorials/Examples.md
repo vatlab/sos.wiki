@@ -15,3 +15,6 @@ SoS provides a long list of features. Reading through the long [[format specific
 ## Example 1: Update sidebars of SoS Wiki
 
 [[update_toc.sos]]
+
+This is the SoS script that we use to maintain the sidebars of the SoS Wiki. It basically consists of a Python script and a shell script. The python script parses .md files and generate side bars, and the shell script pushes changes to the wiki.
+
