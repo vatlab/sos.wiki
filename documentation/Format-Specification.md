@@ -71,11 +71,10 @@ title = 'Sample ${sample_names[0]} results'
 all_names = 'Samples ${sample_names}'
 ```
 
-Here the value of variable `resource_path` and expression `sample_names[0]` are replaced with their values when they are quoted between `${` and `}` in a string literal.
-Depending on the return type of the expression
+Here the value of variable `resource_path` and expression `sample_names[0]` are replaced with their values when they are quoted between `${` and `}` in a string literal. Depending on the return type of the expression
 
 * String representations (`repr(obj)`) are returned for objects in simple Python types (e.g. string, True, False, None, numeric numbers)
-* For objects with an iterator interface (e.g. Python `list`, `tuple`, `dict`, `set`), SoS join the string representation of each item by a space or comma as specified by formatter `!,` (see later). For example,
+* For objects with an iterator interface (e.g. Python `list`, `tuple`, `dict`, `set`), SoS join the string representation of each item by a space or comma as specified by conversion flag `!,` (see later). For example,
 
   * list of strings will be automatically converted to a string by joining strings with a space or comma. (e.g. `${sample_names}` will be expanded to `sample1 sample2` if `sample_names=['sample1', 'sample2']`),
   * dictionary of strings will be automatically converted to a string by joining dictionary keys with no guarantee on the order of values (e.g. `${names!,}` will be expanded to `A,B` or `B,A` if `names={'A':'sample1', 'B':'sample2'}`).
@@ -87,14 +86,7 @@ ref_genome = resource_path + '/hg19/refGenome.fasta'
 title = 'Result for the first sample {} is invalid'.format(sample_names[0])
 ```
 
-but string interpolation is recommended for multi-line scripts because it is easier to read. Note that string interpolation can only be used in string literals so usages such as
-
-```python
-action='run'
-${action}('command')
-```
-
-are not allowed.
+but string interpolation is recommended for multi-line scripts because it is easier to read. 
 
 #### Conversion and format specification
 
@@ -103,8 +95,7 @@ that is to say, you can use `: specifier` at the end of the expression to contro
 instead of its long representation `0.3333333333333333`.
 
 SoS also supports string conversion as specified in [Python string format specifier](https://docs.python.org/2/library/string.html#formatspec).
-For example, the `!r` conversion return a properly quoted string so `${'string'!r}` would be `'string'` instead of `string`. This
-is very useful because instead of using `"${input}"` in cases such as
+For example, the `!r` conversion return a properly quoted string so `${'string'!r}` would be `'string'` instead of `string`. `${input!r}` is often preferred to `"${input}"` in cases such as
 
 ```python
 R('''
@@ -112,33 +103,22 @@ read.csv("${input}")
 ''')
 ```
 
-You can do
+because filenames can contain quotation marks so `read.csv("${input}")` would fail if `input=['filename".txt']`. `read.csv(${input:r})` would work in these cases because it will back quote special characters if needed.
 
-```python
-R('''
-read.csv(${input!r})
-''')
-```
-
-because input file can in theory (although rare) contains quotation marks. So if `input=['filename".txt']`,
-`read.csv("${input}")` would be interpolated to `read.csv("filename".txt")` and fail,
-and `read.csv(${input:r})` would be interpolated to `read.csv('filename".txt')` and run correctly.
-
-SoS supports a special `!q` (quoted) conversion that converts filenames to proper filenames that can be used in
+SoS supports `!q` (quoted) conversion that converts filenames to proper filenames that can be safely used in
 shell command. For example, if the name of your input file contains space, e.g. `input=['result/Bon Jovi.txt']`,
 
 ```python
 run('cat ${input}`)
 ```
 
-would fail because file `result/Bon` does not exist.
+would fail because file `result/Bon` in command `cat result/Bon Jovi.txt` does not exist.
 
 ```python
 run('cat ${input!q}`)
 ```
 
-works because the command would be translated to shell-recognizable format such as `cat 'result/Bon Jovi.txt'`
-or `cat result/Bon\ Jovi.txt`.
+would be translated to shell-recognizable format such as `cat 'result/Bon Jovi.txt'` or `cat result/Bon\ Jovi.txt` and work as expected.
 
 SoS also supports a `,` conversion flag that can be appended to `!r`, `!q`, `!s` or just `!`. This tells SoS to join items of sequences by comma instead of a space. For example
 
@@ -170,7 +150,6 @@ done
 
 uses a different sigil style because the embedded shell script uses `${ }`. In this example `${file}` keeps its meaning in the shell script while `%(sample_names[0])` and `%(title)` are replaced by SoS to their values.
 
-
 #### Nested interpolation
 
 SoS supports nested interpolation, for example
@@ -195,9 +174,6 @@ Although most items are optional, a typical SoS script has the following format:
 #fileformat=SOS1.0
 #
 # Other overall comments such as
-#    License
-#    change log
-#
 
 # Description of the workflows defined in
 # script
@@ -207,7 +183,6 @@ Although most items are optional, a typical SoS script has the following format:
 
 # workflow2
 # Description of workflow2
-#
 
 Python statements
 
@@ -236,7 +211,7 @@ output:
 Python statements
 ```
 
-### shebang and file format lines
+### File header
 
 A SoS script usually starts with lines
 
@@ -258,8 +233,6 @@ idea to add
 ```
 
 so that vim can highlight your script as a Python script.
-
-### Script and workflow descriptions
 
 Comment blocks after the shabang and format lines and before any workflow description and
 SoS statement are considered description of the entire SoS script.
@@ -311,7 +284,7 @@ before `workflow3` is defined.
 
 ## Global section
 
-You can execute any Python statements before the definition of any section (in the format of `[section_name: options]`.
+You can execute any Python statements before the definition of any section (in the format of `[section_names: options]`.
 These are usually constant string variables such as version and date of the script, paths to various resources, and utility functions that will be used by later steps.
 
 In addition to user-defined global variables, SoS defines the following variables before any variables are defined
@@ -320,22 +293,6 @@ In addition to user-defined global variables, SoS defines the following variable
 * `sos_version` (constant string): version of sos
 * `home` (constant string): home directory
 * `workdir` (string): full path to the current working directory
-
-The variables are evaluated in the order at which they are defined so variables used by others must be defined beforehand. For example
-
-```python
-resource_path = '~/.resource'
-ref_genome = '${resource_path}/hg19/reference'
-```
-
-is acceptable but
-
-```python
-ref_genome = '${resource_path}/hg19/reference'
-resource_path = '~/.resource'
-```
-
-is not.
 
 ## Command line options
 
@@ -348,7 +305,7 @@ SoS looks for a `[parameters]` section for command line options and their defaul
 var_name=default_value
 ```
 
-The default value can be number, string, list of string, or expressions that return these types. Other types can be used but there is no guarantee that they can be converted from command line arguments sucessfully. For example
+The default value can be number, string, list of string, or expressions that return values these types. Other types can be used but there is no guarantee that they can be converted from command line arguments sucessfully. For example
 
 ```
 # path to tool gatk
@@ -364,7 +321,7 @@ sample_names=[]
 
 defines a variable `sample_name` with default value `[]`. And
 
-```
+```python
 # A list of sample names
 gatk_path=config('gatk_path', config_file='~/.sos_config')
 ```
@@ -372,9 +329,8 @@ gatk_path=config('gatk_path', config_file='~/.sos_config')
 calls a pre-defined Python function `config` to get the value of `gatk_path` from a configuration file.
 
 The comments before variable definition are meaningful because they will appear in the help message of the script (`sos show script`).
-The default values not only determines the values of variable when they are not specified from command line, but also determines the type of input these parameters accept.
 
-For example, with the above definitions for command arguments `--gatk_path` and `sample_names`, you can pass values to these variables from command line,
+The default values not only determines the values of variable when they are not specified from command line, but also determines the type of input these parameters accept. For example, with the above definitions for command arguments `--gatk_path` and `sample_names`, you can pass values to these variables from command line,
 
 ```bash
 sos run myscript.sos --gatk_path /path/to/gatk --sample_names A1 A2 A3
@@ -382,6 +338,8 @@ sos run myscript.sos --gatk_path /path/to/gatk --sample_names A1 A2 A3
 
 A list will be passed to `sample_names` even if only a single value is provided (e.g. `sample_names=['A1']` for `--sample_name A1`).
 Attempts to pass more than one values (a list) to `gatk_path` (e.g. `--gatk_path /path1 /path2`) will trigger an error.
+
+Note that bool values can be specified from command line as `yes`, `true`, `t`, `1` (case insensitive) for `True` and `no`, `false`, `f`, `0` for `False`. 
 
 ### Required command line arguments
 
@@ -400,16 +358,6 @@ bam_files = list
 ```
 
 request a list of strings from command line. SoS will return a list even if only one value is provided.
-
-### bool input values
-
-If you request a boolean parameter through default value (`True` or `False`) or type (`bool`), you can specify the parameter using values `yes`, `true`, `t`, `1` (case insensitive) for `True` and `no`, `false`, `f`, `0` for `False` from command line. That is to say, you can set parameter `scale` defined as follows
-
-```python
-scale = False
-```
-
-to `True` by passing `--scale true` or `--scale yes`.
 
 ## Workflow definitions
 
@@ -532,7 +480,7 @@ run('''... ${reference}... ''')
 
 Here the expression `mouse_reference if workflow_name == 'mouse' else human_reference` returns `mouse_reference` if the workflow `mouse` is executed, and `human_reference` otherwise.
 
-## Workflow step
+## Workflow steps
 
 Although no item is required for a SoS step, a complete SoS step can have the following form
 
@@ -545,10 +493,10 @@ Although no item is required for a SoS step, a complete SoS step can have the fo
 step_variable=value
 
 input:    input files, opt1=value1, opt2=value2
-depends:  dependent files
 output:	  output files, opt1=value1, opt2=value2
+depends:  dependent files, opt1=value1, opt2=value2
 
-step_action
+python statements
 
 ```
 
@@ -568,33 +516,17 @@ step_action
 ### Description of step
 The first comment block after the section head (`[]`) is the description of the section and will be displayed in the output of command `sos show script`.
 
+### Runtime variables
 
-### Runtime variables (TBD)
+Variables defined before directives are evaluated before step directives are interpreted. In addition to user-defined variables, SoS uses the following runtime variables,
 
-**Variables can be defined before or after step directives (`input`, `output`, etc) but cannot be defined between them**. Variables defined before directives
-are evalulated before step directives are interpreted. Variables defined after directives are considered part of the step action. More specifically,
+* **`step_index`** (int) is defined automatically as the index of the current step
+* **`step_input`** (list of strings): output from the last completed step, or `[]` for the first step.
+* **`input`** (list of strings): The `input` parameter selects or overrides default input files (defined by `step_input`) and generate variable `input`. Depending on input options, step action might be executed multiple times with different set of `input` files, with different **file label variables** (list of strings, option `labels`) and **loop variables** (string, option `for_each`.
+* **`step_output`** (list of strings): output from the step, which can be generated from `input`.
+* **`step_depends`** (list of strings): dependent files, which can generated from `input`.
 
-* Before entering the step:
-  * **`step_index`** (string) is defined automatically as the index of the current step
-  * **`step_input`** (list of strings): output from the last completed step, or `[]` for the first step.
-
-* Before step directives are interpreted:
-  * **step variables** are interpreted in preparation for the step. It is possible to redefine `step_input` here.
-
-* The `input` directive generates the following (temporary) variables:
-  * **`input`** (list of strings): selected input files. Depending on input options, step action might be executed multiple times with different set of `input` files.
-  * **file label variables** (list of strings): Labels of files in `input` if `labels` option is defined.
-  * **loop variables** (string): value of loop variables if `for_each` option is defined
-
-* The `output` directive generates the following (temporary) variable:
-  * **`step_output`** (list of strings): output from the step
-
-* The `depends` directive generates the following (temporary) variable:
-  * **`step_depends`** (list of strings): dependent files
-
-* **variables defined in step action** will be evaluated, possibley repeatedly with the execution of action step.
-
-### Input files (`input` directive)
+### `input` parameter
 
 The input of SoS step follows the following rules:
 
@@ -645,21 +577,7 @@ It is worth noting that
 
 The input options of a SoS step control how input files are passed to the step action. They should be keyword arguments appended to list of input files.
 
-#### Passing input files all at once (default)
-
-This is the default action for a SoS step. That is to say, action in the following step will get all
-`input_files` as its input (variable `input`) to step action.
-
-```
-[step]
-input:
-    input_files
-
-run('echo ${input}')
-
-```
-
-#### Passing files of allowed type (option `filetype`)
+#### Option `filetype`
 
 Emission options are appended to input file list as comma separated lists. A python parameter syntax is required.
 
@@ -699,9 +617,9 @@ input:
 
 passes only files with the first line starting with string `##fileformat=VCF4.1``.
 
-#### Passing files in groups (option `group_by`)
+#### Option `group_by`
 
-Option `group_by` pass input files in groups. For example,
+SoS by default passes all input files to step action as a single list. Option `group_by` pass input files in groups. For example,
 
 ```
 [step]
@@ -715,13 +633,13 @@ run('echo ${input}')
 
 will execute `run('echo ${input}')` four times, with `input` set to `['file1']`, `['file2']`, `['file3']` and `['file4']` respectively.
 
-Other values of `group_by` includes
+Other supported values of `group_by` includes
 
 * `'pairwise'`: yields two groups `['file1', 'file2']`, `['file2', 'file3']`, and `['file3', 'file4']`.
 * `'combinations'`: yields six groups `['file1', 'file2']`, `['file1', 'file3']`,  `['file1', 'file4']`, `['file2', 'file3']`, `['file2', 'file4']` and `['file3', 'file4']`.
 * ``pairs``: yields `['file1', 'file3']` and `['file2', 'file4']`. It basically split the input files in half and match files in the first half with files in the second half.
 
-for four input files. Obviously, the output of the `pairs` cases depends on the order of files. If you need to pair files in any particular order, you can control it in input. For example
+Obviously, the output of the `pairs` cases depends on the order of files. If you need to pair files in any particular order, you can control it in input. For example
 
 ```
 [step]
@@ -739,7 +657,7 @@ will take all input files and sort them by `_R1_` and `_R2_` and by filename. Fo
 `FEB_R1_1.txt FEB_R1_2.txt FEB_R2_1.txt FEB_R2_2.txt` and be sent to step
 action in two groups `['FEB_R1_1.txt', 'FEB_R2_1.txt']` and `['FEB_R1_2.txt', 'FEB_R2_2.txt']`.
 
-#### Attaching variables to input filenames (option `labels`, TBD)
+#### Option `labels`
 
 There are cases where the command line options or output directories depends on input filename. SoS allows you to label each filename with one or more variables so that they can be used accordingly. For example, if you have input files `bam_files` with values
 
@@ -797,7 +715,7 @@ run('process ${input} with variables ${_mutated} and ${_sample_name}')
 but it is cleaner because you do not have to do this each time when `bam_files` is used.
 
 
-#### Looping through values of a SoS variable (option `for_each`, TBD)
+#### Option `for_each`
 
 Option `for_each` allows you to repeat step actions for each value of a variable. For example, if
 
@@ -864,8 +782,7 @@ try to execute the actions in parallel if the script is executed in parallel mod
 reason this assumption is wrong and the step needs to be executed sequentially, you should use the
 `nonconcurrent` section option to execute loop actions sequentially.
 
-
-#### Conditional skip of a step (option `skip`)
+#### Option `skip`
 
 Option `skip=True` will make SoS skip the execution of the current step. Using `skip=True` is not very useful so this option is often used with a SoS variable. For example
 
@@ -887,8 +804,7 @@ This example also shows a trick on providing consistent input for later steps. W
 called `merged.fasta`. The step option `output_alias='fasta_files'` will save output to vaiable `fasta_files` so that the following
 steps will always get `fasta_files` with a single file.
 
-
-#### Dynamically determined input files (option `dynamic`)
+#### Option `dynamic`
 
 In order to determine the best execution strategy, SoS evaluates all expressions for all steps before the execution of a workflow to figure
 out input and output of steps. This works most of the time but sometimes the input of a step can only be determined at runtime. For example,
@@ -899,7 +815,7 @@ files that cannot be determined beforehand, you can specify input files as follo
 input: 'input/*.fasta'
 ```
 
-The problem is that no file or a wrong set files might exist during the plannng stage so SoS might skip this step or start the step
+The problem is that no file or a wrong set files might exist during the planing stage so SoS might skip this step or start the step
 with a wrong set of files. To address this problem, you can declare the input of this step as `**dynamic**` by passing option
 `dynamic=True` to it,
 
@@ -911,7 +827,7 @@ This tells SoS that the input of this step can only be determined at runtime and
 steps have been completed.
 
 
-### Output files (`output` directive)
+### Output parameter
 
 Output files of a step can be specified by item `output`. Whereas `input` is a directive to overide or
 change SoS provided variable `step_input` to produce one or more variable `input`, the `output` is a
@@ -965,7 +881,7 @@ for this particular example.
 
 Similar to `input`, directive `output` also accept output options as `key=value` pair after the output files.
 
-#### Dynamically determined output files (option `dynamic`)
+#### Option `dynamic`
 
 Similar to the cases with [dynamic input files](#dynamically-determined-input-files-option-dynamic), the
 output of some steps could also not be determined beforehand. For example, with
@@ -986,7 +902,7 @@ This effectively makes the output of this step (`step_output`) and any step that
 and be treated differently during the planning of the workflow.
 
 
-### Dependent files (`depends` directive and options)
+### `depends` parameter
 
 This item specifies files that are required for the step. Although not required, it is a good practice to list resource files and other dependency files for a particular step. For example
 
@@ -1011,10 +927,9 @@ of input and output files and related variables.
 
 ### step actions
 
-Step action should be defined **after** step directives. SoS considers any line before the next section head (`[]`) or the end of file as the action of the step.
-**Any python statements and SoS variables can be used**.
+Step actions should be defined **after** step directives. SoS considers any line before the next section head (`[]`) or the end of file as the action of the step. **Any python statements can be used**.
 
-For example, a step coud define action
+For example, a step could define action
 
 ```python
 run('command1')
@@ -1042,30 +957,7 @@ for k, v in locals().items:
     print('{}={!r}'.format(k,v))
 ```
 
-to print out all SoS variables or perform some actions repeatedly. **SoS interpret action statements one by one using modified python syntax** (interpolation and raw string rules) so whereas
-
-```python
-a = '${b + c}'
-run(' command with ${a} ')
-```
-
-works,
-
-```python
-for _method in ('m1', 'm2'):
-    run(' command with ${_method} ')
-```
-
-will not because Python does not perform string interpolation within the loop. You can instead do
-
-```python
-for _method in ('m1', 'm2'):
-    run(' command with {}'.format(_method))
-```
-
-though.
-
-Please refer to [step actions](Workflow-Actions) for SoS defined functions.
+to print out all SoS variables or perform some actions repeatedly.
 
 ## Auxiliary workflow steps and makefile style dependency rules
 
