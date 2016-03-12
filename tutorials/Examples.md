@@ -75,7 +75,7 @@ git push
 This is the SoS script that we use to maintain the sidebars of the SoS Wiki. It basically consists of a Python script and two shell scripts. The shells scripts update wiki contents and pushes changes back to the wiki; the python script parses .md files and generate side bars.
 
 * The Pythons script contains special characters such as `\n`. The script is quoted in `''' '''` and is executed correctly by Python. This is because SoS treats all strings quoted in `''' '''` as raw strings and pass them literally to underlying interpreters.
-* For simple SoS script like this, you remove section headers `[0]` and `[1]`, and even execute the python code directly in SoS (remove `python(```' and `''')`). The script would become a Python script with SoS provided function `run`.
+* For simple SoS scripts like this, you can remove section headers `[0]` and `[1]` and execute everything in one step. You can even execute the python code directly in SoS (remove `python(```' and `''')`). The script would become a Python script with SoS provided function `run`.
 * The output of command `sos show update_toc.sos` is
 
 ```
