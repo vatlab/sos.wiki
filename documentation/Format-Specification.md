@@ -146,7 +146,7 @@ for a in [a, b, c]:
 
 ### List literal
 
-A SoS list can only be a list of strings. List literals have format
+SoS list literals have format
 
 ```python
 ['a', 'b']
