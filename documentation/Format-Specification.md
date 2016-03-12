@@ -418,7 +418,7 @@ Workflows specified in this way is the `default` step and actually called `defau
 [mapping_100]
 ```
 
-Because the SoS script defines only one workflow, yo do not have to specify the name of workflow from SoS command
+Because the SoS script defines only one workflow (`mapping`), you do not have to specify the name of workflow from SoS command
 
 ```bash
 sos run myscript.sos --input input1.fasta
@@ -542,7 +542,7 @@ step_action
 * **`blocking`**: the step can only be executed by one instance of SoS. All other SoS instances will wait until one instance complete this step. This option should be used for actions such as the creation of index and downloading of resources.
 * **`sigil`**: alternative sigil of the step, which should be a string with space. E.g. `sigil='[ ]'` allows the use of expressions such as
   `[input]` in this step.
-* **`target`**: target filename that will trigger an [auxillary step](sos_format_v1.md#auxiliary-workflow-steps-and-makefile-style-dependency-rules).
+* **`target`**: target filename that will trigger an [auxillary step](Format-Specification#auxiliary-workflow-steps-and-makefile-style-dependency-rules).
 * **`input_alias`**: this option creates a variable with all input files of the step that allows them to be referred by later steps. The value of this option should be a quoted string (e.g. input_alias='raw_reads'). **TBD: should this variable be defined before or after the `input` directive? This makes a huge difference because `input` can filter even override what are passed to the step.**
 * **`output_alias`**: this option creates a variable with all output files of ths step that allows them to be referred by later steps. The value of this option should be a quoted string (e.g. outpu_alias='aligned').
 
