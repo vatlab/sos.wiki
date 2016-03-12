@@ -132,7 +132,7 @@ Although **any types of Python objects can be used in SoS**, the most commonly u
 ### String literal
 
 * Strings are quoted text. You can use `' '`, `" "`, `''' '''`, and `""" """` to quote your text. Different quotation styles allows you to quote string with another string quotation character (e.g. `"Letter 'a'"`).
-* Backslash can be used to enter special characters (e.g. '\n'). Instead of using python raw string prefix (e.g. `r'raw \n'`), **SoS automatically treats string quoted by `' '` and `''' '''` as raw strings**. If you are uncertain what this means, always use single quotation marks.
+* Backslash can be used to enter special characters (e.g. '\n'). Instead of using python raw string prefix (e.g. `r'raw \n'`), **SoS automatically treats string quoted by `''' '''` as raw strings**. If you are uncertain what this means, always use single triple quotation marks to quote scripts and commands.
 
 Multi-line string literal should be quoted by triple quotes, for example,
 
