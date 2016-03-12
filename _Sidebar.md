@@ -1,3 +1,7 @@
+**Tutorials**
+
+* [[Quick Start|Quick-Start]]
+* [[Examples|Examples]]
 
 **Documentation**
 
@@ -8,7 +12,3 @@
 **Design**
 
 * [[Implementation Details|Implementation-Details]]
-
-**Tutorials**
-
-* [[Quick Start|Quick-Start]]
