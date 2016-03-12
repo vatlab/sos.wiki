@@ -12,4 +12,6 @@ SoS provides a long list of features. Reading through the long [[format specific
 * Execution of workflows
   * Running the same steps for different parameters
 
-## Example 1: 
+## Example 1: Update sidebars of SoS Wiki
+
+[[update_toc.sos]]
