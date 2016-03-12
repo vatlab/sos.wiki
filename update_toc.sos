@@ -1,5 +1,5 @@
 #!/usr/bin/env sos-runner
-#vim: set filetype=python: set expandtab : ts=4:
+# vim: set filetype=python: set expandtab : ts=4:
 #fileformat=SOS1.0
 #
 # Author: Gao Wang
@@ -7,11 +7,8 @@
 # This script parses all .md files from the SoS wiki and generate directory
 # level and summary _Sidebar.md. It then commit and push the changes to the
 # SOS wiki.
-[1]
-# Update contents
-run('git pull')
 
-[2]
+[0]
 # Parse .md files and generate _Sidebar.md
 python('''
 import os, subprocess
@@ -52,9 +49,10 @@ with open('_Sidebar.md', 'w') as f:
             f.write(item + '\n')
 ''')
 
-[3]
+[1]
 # Commit and push changes
 run('''
+git merge --ff-only
 git commit _Sidebar.md */_Sidebar.md -m 'Update _Sidebar.md of the SoS wiki'
 git push
 ''')
