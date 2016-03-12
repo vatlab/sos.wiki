@@ -12,7 +12,11 @@ assignment     = lhs, "=", expression, NEWLINE
 That is to say, a SoS script contains **comments**, **statements**, an optional **parameter step** with multiple assignments, and one or more SoS **steps**. Here `expression` and `statement` are arbitrary [Python](http://www.python.org) expression and statements with added SoS features.
 
 ```
-step           = step_header, {comment}, {assignment}, [input], [output], [depends], {statement}
+step           = step_header, 
+                 {comment},
+                 {assignment},
+                 [input], [output], [depends],
+                 {statement}
 step_header    = "[", names, [":", {options}], "]", NEWLINE
 input          = "input", ":", {values} [",", {options}], NEWLINE
 output         = "output", ":", {values} [",", {options}], NEWLINE
