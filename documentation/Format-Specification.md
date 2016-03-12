@@ -420,7 +420,7 @@ If you request a boolean parameter through default value (`True` or `False`) or 
 scale = False
 ```
 
-to `True` by passing `--scale false` or `--scale no`.
+to `True` by passing `--scale true` or `--scale yes`.
 
 ## Workflow definitions
 
