@@ -17,8 +17,11 @@ SoS provides a long list of features. Reading through the long [[format specific
 # This script parses all .md files from the SoS wiki and generate directory
 # level and summary _Sidebar.md. It then commit and push the changes to the
 # SOS wiki.
-
 [1]
+# Update contents
+run('git pull')
+
+[2]
 # Parse .md files and generate _Sidebar.md
 python('''
 import os, subprocess
@@ -59,23 +62,22 @@ with open('_Sidebar.md', 'w') as f:
             f.write(item + '\n')
 ''')
 
-[2]
+[3]
 # Commit and push changes
 run('''
-git pull 
 git commit _Sidebar.md */_Sidebar.md -m 'Update _Sidebar.md of the SoS wiki'
 git push
 ''')
 ```
 [[update_toc.sos]]
 
-This is the SoS script that we use to maintain the sidebars of the SoS Wiki. It basically consists of a Python script and a shell script. The python script parses .md files and generate side bars, and the shell script pushes changes to the wiki. Note that
+This is the SoS script that we use to maintain the sidebars of the SoS Wiki. It basically consists of a Python script and two shell scripts. The shells scripts update wiki contents and pushes changes back to the wiki; the python script parses .md files and generate side bars.
 
 * The Pythons script contains special characters such as `\n`. The script is quoted in `''' '''` and is executed correctly by Python. This is because SoS treats all strings quoted in `''' '''` as raw strings and pass them literally to underlying interpreters.
 * The output of command `sos show update_toc.sos` is
 
 ```
-$ sos show update_toc.sos 
+$ sos show update_toc.sos
 This script parses all .md files from the SoS wiki and generate directory
 level and summary _Sidebar.md. It then commit and push the changes to the SOS
 wiki.
@@ -83,7 +85,7 @@ wiki.
 Available workflows: default
 
 default:
-  default_1:          Parse .md files and generate _Sidebar.md
-  default_2:          Commit and push changes
+  default_1:          Update contents
+  default_2:          Parse .md files and generate _Sidebar.md
+  default_3:          Commit and push changes
 ```
-
