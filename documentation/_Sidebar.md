@@ -1,14 +1,11 @@
 **[Wiki Home](https://github.com/bpeng2000/SOS/wiki)**
 
 **Format Specification**
+- [Grammar](Format-Specification#grammar)
 - [File header](Format-Specification#file-header)
     - [shebang and file format lines](Format-Specification#shebang-and-file-format-lines)
     - [Script and workflow descriptions](Format-Specification#script-and-workflow-descriptions)
-- [Literals and variables](Format-Specification#literals-and-variables)
-    - [String literal](Format-Specification#string-literal)
-    - [Other literals](Format-Specification#other-literals)
-    - [SoS variables](Format-Specification#sos-variables)
-    - [Expressions with SoS variables](Format-Specification#expressions-with-sos-variables)
+- [Python expressions and statements](Format-Specification#python-expressions-and-statements)
     - [String interpolation](Format-Specification#string-interpolation)
         - [Conversion and format specification](Format-Specification#conversion-and-format-specification)
         - [Alternative sigil](Format-Specification#alternative-sigil)
