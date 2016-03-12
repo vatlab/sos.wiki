@@ -36,6 +36,10 @@ For simplicity and mostly the last reason, I incline not to use complicated data
 
 Some feature similar to the `temp()` function in snakemake (https://bitbucket.org/snakemake/snakemake/wiki/Documentation#markdown-header-protected-and-temporary-files)
 
+This is not difficult to implement but the file has to be regenerated when the pipeline is rerun. VPT has a feature that might be used here. That is to say, before the file is removed, it is signature (filename etc) are saved to .runtime signature so that it will be re-generated only if needed. Basically, we execute the workflow as if the file exists, remove the signature and re-generate the execution tree if the read file is needed.
+
+I am not sure if it worth the trouble.
+
 ### Read only SoS variable?
 
 A SoS can be easier to understand if we make most SoS variables readonly. That is to say, a SoS variable can not be changed
