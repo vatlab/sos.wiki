@@ -1076,7 +1076,7 @@ for _method in ('m1', 'm2'):
 
 though.
 
-Please refer to [step actions](actions.md) for SoS defined functions.
+Please refer to [step actions](Workflow-Actions) for SoS defined functions.
 
 ## Auxiliary workflow steps and makefile style dependency rules
 
