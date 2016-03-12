@@ -32,6 +32,9 @@ belongs to `depends`.
 
 For simplicity and mostly the last reason, I incline not to use complicated data structure here.
 
+### Temporary files
+
+Some feature similar to the `temp()` function in snakemake (https://bitbucket.org/snakemake/snakemake/wiki/Documentation#markdown-header-protected-and-temporary-files)
 
 ### Read only SoS variable?
 
