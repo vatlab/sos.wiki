@@ -6,7 +6,7 @@
     - [Script and workflow descriptions](Format-Specification#script-and-workflow-descriptions)
 - [Literals and variables](Format-Specification#literals-and-variables)
     - [String literal](Format-Specification#string-literal)
-    - [List literal](Format-Specification#list-literal)
+    - [Other literals](Format-Specification#other-literals)
     - [SoS variables](Format-Specification#sos-variables)
     - [Expressions with SoS variables](Format-Specification#expressions-with-sos-variables)
     - [String interpolation](Format-Specification#string-interpolation)
@@ -15,6 +15,9 @@
         - [Nested interpolation](Format-Specification#nested-interpolation)
 - [Global variables](Format-Specification#global-variables)
 - [Command line options](Format-Specification#command-line-options)
+    - [Command line arguments with default values](Format-Specification#command-line-arguments-with-default-values)
+    - [Required command line arguments](Format-Specification#required-command-line-arguments)
+    - [bool input values](Format-Specification#bool-input-values)
 - [Workflow definitions](Format-Specification#workflow-definitions)
     - [Define a single workflow](Format-Specification#define-a-single-workflow)
     - [Define multiple workflows](Format-Specification#define-multiple-workflows)
@@ -40,10 +43,6 @@
 - [Auxiliary workflow steps and makefile style dependency rules](Format-Specification#auxiliary-workflow-steps-and-makefile-style-dependency-rules)
 - [Execution of workflows](Format-Specification#execution-of-workflows)
 
-**Workflow Actions**
-    - [Execute external scripts](Workflow-Actions#execute-external-scripts)
-    - [Utility actions](Workflow-Actions#utility-actions)
-
 **User Interface**
 - [Command `sos`](User-Interface#command-sos)
     - [subcommand `run`](User-Interface#subcommand-run)
@@ -52,4 +51,8 @@
     - [subcommand `export`](User-Interface#subcommand-export)
     - [TBD Features](User-Interface#tbd-features)
 - [Command `sos-runner`](User-Interface#command-sos-runner)
+
+**Workflow Actions**
+    - [Execute external scripts](Workflow-Actions#execute-external-scripts)
+    - [Utility actions](Workflow-Actions#utility-actions)
 

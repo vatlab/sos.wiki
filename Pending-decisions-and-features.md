@@ -32,6 +32,41 @@ belongs to `depends`.
 
 For simplicity and mostly the last reason, I incline not to use complicated data structure here.
 
+### Temporary files
+
+Some feature similar to the `temp()` function in snakemake (https://bitbucket.org/snakemake/snakemake/wiki/Documentation#markdown-header-protected-and-temporary-files)
+
+This is not difficult to implement but the file has to be regenerated when the pipeline is rerun. VPT has a feature that might be used here. That is to say, before the file is removed, it is signature (filename etc) are saved to .runtime signature so that it will be re-generated only if needed. Basically, we execute the workflow as if the file exists, remove the signature and re-generate the execution tree if the real file is needed.
+
+I am not sure if it worth the trouble.
+
+
+### Dynamic input and output
+
+If the output of step is dynamically determined, for example, by running `glob.glob` from output directory, the output
+might be empty or wrong at the planning stage. For example
+
+```python
+[100]
+output: '*.bam'
+
+[200]
+
+run('samtools sort')
+```
+
+Step 200 might get an empty list at the planning stage and will be treated as a leaf/starting step with no input, and
+causes an error.
+
+Solution:
+
+* A `dynamic` section option to tell SoS that the output of step 100 is dynamic?
+* Holding off executing step 200 if it does not have explicit input instead of relying
+  on output of previous step?
+* A `dynamic` property to related variables.
+* `dynamic` input, output, and depends option.
+
+A dynamic option to `input` and `output` directives seems to be best, but `dynamic('*.txt')` is also acceptable. The problem with the latter is that `dynamic(func(args))` looks a bit strange because essentially speaking `dynamic` delay evaluation of string (`*.txt`) so the format `dynamic(func(args))` can be a bit confusing.
 
 ### Read only SoS variable?
 
@@ -551,32 +586,6 @@ for no input. Using `input: None` can potentially be more readable.
 
 Decide: None is reserved for unknown input so `[]` should be used for no input.
 
-
-### Dynamic input and output
-
-If the output of step is dynamically determined, for example, by running `glob.glob` from output directory, the output
-might be empty or wrong at the planning stage. For example
-
-```python
-[100]
-output: glob.glob('*.bam')
-
-[200]
-
-run('samtools sort')
-```
-
-Step 200 might get an empty list at the planning stage and will be treated as a leaf/starting step with no input, and
-causes an error.
-
-Solution:
-
-* A `dynamic` section option to tell SoS that the output of step 100 is dynamic?
-* Holding off executing step 200 if it does not have explicit input instead of relying
-  on output of previous step?
-* A `dynamic` property to related variables.
-
-Decision: a dynamic option to `input` and `output` directives. This essentially converts
 
 ```python
 glob.glob('*.bam'), dynamic=True
