@@ -3,7 +3,7 @@ SoS provides a long list of features. Reading through the long [[format specific
 ## Feature list
 
 * Scripts in SoS script
-  * Use of triple quotes [example 1](#example-1-Update-sidebars-of-SoS-Wiki)
+  * Use of triple quotes [example 1](#example-1-update-sidebars-of-sos-wiki)
 
 ## Example 1: Update sidebars of SoS Wiki
 
