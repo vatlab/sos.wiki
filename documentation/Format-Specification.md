@@ -1,4 +1,4 @@
-== Grammar
+## Grammar
 
 The SoS syntax obeys the following grammar, given in extended Backus-Naur form (EBNF)
 
