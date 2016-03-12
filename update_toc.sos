@@ -7,8 +7,11 @@
 # This script parses all .md files from the SoS wiki and generate directory
 # level and summary _Sidebar.md. It then commit and push the changes to the
 # SOS wiki.
+[1]
+# Update contents
+run('git pull')
 
-[0]
+[2]
 # Parse .md files and generate _Sidebar.md
 python('''
 import os, subprocess
@@ -49,10 +52,9 @@ with open('_Sidebar.md', 'w') as f:
             f.write(item + '\n')
 ''')
 
-[1]
+[3]
 # Commit and push changes
 run('''
-git merge --ff-only
 git commit _Sidebar.md */_Sidebar.md -m 'Update _Sidebar.md of the SoS wiki'
 git push
 ''')
