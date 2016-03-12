@@ -2,15 +2,8 @@ SoS provides a long list of features. Reading through the long [[format specific
 
 ## Feature list
 
-* Command line argument
-  * reading default parameters from a configuration file
-  * mandatary argument, [example], [reference]
-* String interpolation
-  * `${ }` conflicts with included script.
-* Input files
-  * Pair input files according to file names
-* Execution of workflows
-  * Running the same steps for different parameters
+* Scripts in SoS script
+  * Use of triple quotes [example 1](#example-1-Update-sidebars-of-SoS-Wiki)
 
 ## Example 1: Update sidebars of SoS Wiki
 
@@ -76,5 +69,21 @@ git push
 ```
 [[update_toc.sos]]
 
-This is the SoS script that we use to maintain the sidebars of the SoS Wiki. It basically consists of a Python script and a shell script. The python script parses .md files and generate side bars, and the shell script pushes changes to the wiki.
+This is the SoS script that we use to maintain the sidebars of the SoS Wiki. It basically consists of a Python script and a shell script. The python script parses .md files and generate side bars, and the shell script pushes changes to the wiki. Note that
+
+* The Pythons script contains special characters such as `\n`. It is quoted in `''' '''` is executed correctly by Python. This is because SoS treats all strings quoted in `''' '''` as raw strings.
+* The output of command `sos show update_toc.sos` is
+
+```
+$ sos show update_toc.sos 
+This script parses all .md files from the SoS wiki and generate directory
+level and summary _Sidebar.md. It then commit and push the changes to the SOS
+wiki.
+
+Available workflows: default
+
+default:
+  default_1:          Parse .md files and generate _Sidebar.md
+  default_2:          Commit and push changes
+```
 
