@@ -23,7 +23,7 @@ to get detailed description of a particular subcommand.
 ### subcommand `run`
 
 ```bash
-sos run script [workflow[:steps]] [workflow-options] [-h] [-j NUM_JOBS]
+sos run script [workflow[:steps]] [workflow-options] [-d][-h] [-j NUM_JOBS]
 ```
 
 Execute specified `steps` of `workflow` defined in `script` with specified `workflow-options`.
@@ -34,6 +34,7 @@ Execute specified `steps` of `workflow` defined in `script` with specified `work
 * `workflow-options`: Options defined in the `[default]` section of `script`. variables with a text default value accepts a string input. variables with a list default value (e.g. `names=${[]}`)  accepts a list of strings.
 * `-j`: Maximum number of concurrent jobs. A SoS script is by default executed sequentially (`-j 1`) but can have mutliple
   concurrent jobs if a positive number is specified. Please see [work flow control](workflow_control.md) in detail.
+* `-d`: Execute script in dryrun mode.
 * `-h`: Show usage of command `sos run` or `script` if a script is specified.
 
 The list of acceptable workflow options for `script` can be displayed using command
@@ -57,6 +58,11 @@ sos run myscript.sos mouse:10,20
 sos run myscript.sos mouse:20-
 ```
 
+Option `-d` executes the script in dryrun mode, which 
+
+1. Execute all statements including variable assignment etc.
+2. Ignore all SoS defined action functions (return 0 directly)
+3. Yield warning messages if variables with ALLCAP names are changed.
 
 ### subcommand `show`
 
