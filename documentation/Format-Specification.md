@@ -1,6 +1,6 @@
 Specification of SoS format version 1.0
 
-## Terminology
+## Terminology & Grammer
 
 * **Script**: A SoS script that defines one or more workflows
 * **Workflow**: A sequence of processes that can be executed to complete certain task.
@@ -12,8 +12,6 @@ Specification of SoS format version 1.0
 * **Runtime options**: Specifies the runtime environment and requirement of the step
 * **Step process**: The process that a step executes to complete specified work, specified as one or more Python statements.
 * **Action**: SoS or user-defined Python function that can be called by step process.
-
-## Grammar
 
 The SoS syntax obeys the following grammar, given in extended Backus-Naur form (EBNF)
 
@@ -45,7 +43,7 @@ option         = name "=", expression
 
 A SoS step consists of a header with one or more names, optional options. The body of a SoS step consists of optional commands, assignments, input, output, or depends parameters, followed by arbitrary python statements.
 
-## Python expressions and statements
+## Language (Python)
 
 SoS uses [Python](http://www.python.org) expressions and statements. If you are unfamiliar with Python, you can learn some basics of Python, usually in less than half a day, by reading some Python tutorials (e.g. [the official python tutorial](https://docs.python.org/2/tutorial/)). This [short introduction](https://docs.python.org/2/tutorial/introduction.html) is good enough for you to use SoS.
 
@@ -97,6 +95,20 @@ Here the value of variable `resource_path` and expression `sample_names[0]` are 
   * list of strings will be automatically converted to a string by joining strings with a space or comma. (e.g. `${sample_names}` will be expanded to `sample1 sample2` if `sample_names=['sample1', 'sample2']`),
   * dictionary of strings will be automatically converted to a string by joining dictionary keys with no guarantee on the order of values (e.g. `${names!,}` will be expanded to `A,B` or `B,A` if `names={'A':'sample1', 'B':'sample2'}`).
 
+
+SoS supports nested interpolation, for example
+
+```python
+'${input[${index}]}'
+```
+
+would evalulate `${index}` first and evaluate `${input[?]}` where `?` is the result of `${index}`.
+
+SoS will not interpolate a nested expression if it causes an error. For example, if `sigil='[ ]'`, SoS will
+not interpolate `[1]` in `"[['a', 'b', 'c'][1]]"` because `['a', 'b', 'c']1` is not a valid expression.
+It will instead keep `[1]`, evaluate `['a', 'b', 'c'][1]` and return `b` as the final result. It is
+of course much better to change to a different sigil than confusing yourself with such expressions.
+
 You can continue to use Python string functions such as
 
 ```python
@@ -106,7 +118,7 @@ title = 'Result for the first sample {} is invalid'.format(sample_names[0])
 
 but string interpolation is recommended for multi-line scripts because it is easier to read. 
 
-#### Conversion and format specification
+### Conversion and format 
 
 SoS interpolation also support all string format specification as in the [Python string format specifier](https://docs.python.org/2/library/string.html#formatspec),
 that is to say, you can use `: specifier` at the end of the expression to control the format of the output. For example `'${1/3. :.2f}'` would produce `0.33`
@@ -149,7 +161,7 @@ nname = '${numbers!,}'           # 1,2,4,5
 
 will produce `fname='AB.txt,C\D.txt'` and `nname='1,2,4,5'`. The latter can be useful, for example, if you would like to pass a variable to a R script (e.g. `name=c(${numbers!,})`).
 
-#### Alternative sigil
+### Alternative sigil
 
 Because a SoS script can include scripts in different languages with different sigils (special characters used to enclose expression), **SoS allows the use of different sigils** in the script. Whereas the default sigil (`${ }`) has to be used for global variables, other sigils can be used for different sections of the script. For example
 
@@ -168,68 +180,7 @@ done
 
 uses a different sigil style because the embedded shell script uses `${ }`. In this example `${file}` keeps its meaning in the shell script while `%(sample_names[0])` and `%(title)` are replaced by SoS to their values.
 
-#### Nested interpolation
-
-SoS supports nested interpolation, for example
-
-```python
-'${input[${index}]}'
-```
-
-would evalulate `${index}` first and evaluate `${input[?]}` where `?` is the result of `${index}`.
-
-SoS will not interpolate a nested expression if it causes an error. For example, if `sigil='[ ]'`, SoS will
-not interpolate `[1]` in `"[['a', 'b', 'c'][1]]"` because `['a', 'b', 'c']1` is not a valid expression.
-It will instead keep `[1]`, evaluate `['a', 'b', 'c'][1]` and return `b` as the final result. It is
-of course much better to change to a different sigil than confusing yourself with such expressions.
-
-## File structure
-
-Although most items are optional, a typical SoS script has the following format:
-
-```python
-#!/usr/bin/env sos-runner
-#fileformat=SOS1.0
-#
-# Other overall comments such as
-
-# Description of the workflows defined in
-# script
-
-# workflow1
-# Description of workflow1
-
-# workflow2
-# Description of workflow2
-
-Python statements
-
-[parameters]
-# comment 1
-par1=default1
-
-# comment 2
-par2=default2
-
-[step1: options]
-# description 1
-var3=value3
-input:
-depends:
-output:
-
-Python statements
-
-[step2: options]
-var4=value4
-input:
-depends:
-output:
-
-Python statements
-```
-
-### File header
+## File header
 
 A SoS script usually starts with lines
 
@@ -312,9 +263,11 @@ In addition to user-defined global variables, SoS defines the following variable
 * `home` (constant string): home directory
 * `workdir` (string): full path to the current working directory
 
+Statements in the global section are executed during the parsing of the SoS file in order to provide default values or functions for [command argument processing](#command-line-options). Therefore, **the global section should contain only variable, and function definitions, and should not perform any time-consuming task**.
+
 ## Command line options
 
-### Command line arguments with default values
+### Optional arguments
 
 SoS looks for a `[parameters]` section for command line options and their default arguments. The format of each variable is
 
@@ -359,7 +312,7 @@ Attempts to pass more than one values (a list) to `gatk_path` (e.g. `--gatk_path
 
 Note that bool values can be specified from command line as `yes`, `true`, `t`, `1` (case insensitive) for `True` and `no`, `false`, `f`, `0` for `False`. 
 
-### Required command line arguments
+### Required arguments
 
 In cases where there is no suitable default values and/or command line arguments are mandatary, you can list the type of arguments (e.g. `int`, `bool`, `str`, `list` (of strings only)) in place of default values. For example, if an integer parameter `cutoff` is required, you can define it as
 
@@ -381,7 +334,7 @@ request a list of strings from command line. SoS will return a list even if only
 
 A SoS script can specify one or more workflows. Each workflow consists of one or more numbered steps. The numbers (should be non-negative) specify the **logical order** by which the steps are executed, but a later step might be executed before the completion of previous steps if it does not depend on the output of these steps.
 
-### Define a single workflow
+### Single workflow
 
 A single pipeline can be specified without a name in a SoS script. For example, the following sections specify a pipeline with four steps `5`, `10`, `20`, and `100`.
 As you can see, the workflow steps can be specified in any order and do not have to be consecutive (which is actually preferred because it allows easy insertion of extra steps).
@@ -411,7 +364,7 @@ sos run myscript.sos --input input1.fasta
 
 Unnumbered workflow steps such as `parameters` have their own uses and are not part of a workflow.
 
-### Define multiple workflows
+### Multiple workflows
 
 A SoS script can define multiple workflows. For example, the following sections of SoS script defines two workflows named ``mouse`` and ``human``.
 
@@ -453,7 +406,7 @@ The `test` workflow will be executed if its name is specified from the command l
 sos run myscript.sos test --input input1.fasta
 ```
 
-### Shared steps between workflows
+### Shared workflow steps
 
 The most common motivation of defining multiple workflows in a single SoS script is that they share certain processing steps. If this is the case, you can define sections such as
 
@@ -518,7 +471,7 @@ python statements
 
 ```
 
-### step options
+### Step options
 
 **Step options** are specified after step name and controls how the step will be executed. SoS provides the following options
 
@@ -543,6 +496,8 @@ Variables defined before `input`/`output`/`depends`/`runtime` options are evalua
 * **`step_depends`** (list of strings): dependent files, which can generated from `input`.
 
 ### Step input
+
+#### Input files
 
 The input of SoS step follows the following rules:
 
@@ -588,8 +543,6 @@ It is worth noting that
 * The first examples shows that the step does not need any input file (so it does not depend on any other step).
 * It does not matter if `aligned_reads` and `reference_genome` are strings or lists of strings because SoS will flatten nested lists to a single list of filenames.
 * The `input` option tries to expand filenames with wildcard characters (`*` and `?`). This can be very useful for workflows that, for example, regularly scan a directory and process unprocessed files. However, because the value of this step depends on availability of files, the output of `sos show script` and the execution path will be unpredictable, and even wrong if there is no available file during the execution of `sos show script`. Option `dynamic` is required for such input files if they are meant to be determined at runtime.
-
-### Input options
 
 The step input of a SoS step control how input files are passed to the step process. They should be keyword arguments appended to list of input files.
 
@@ -891,10 +844,6 @@ output: [x + '.bai' for x in bamfiles]
 ```
 for this particular example.
 
-### Output options
-
-Similar to step `input`, step `output` also accept output options as `key=value` pair after the output files.
-
 #### Option `dynamic`
 
 Similar to the cases with [dynamic input files](#dynamically-determined-input-files-option-dynamic), the
@@ -1010,7 +959,7 @@ Although arbitrary python functions can be used in SoS step process, SoS defines
 
 Because SoS executes all step processes in dryrun mode for the planning of large pipelines, **it is important to enclose data processing steps in SoS actions**. Otherwise these python statement will be executed multiple times.
 
-## Auxiliary workflow steps and makefile style dependency rules
+## Auxiliary workflow steps
 
 Auxiliary steps are special steps that are used only when a target is needed but not available. Such steps are defined in the format of
 
