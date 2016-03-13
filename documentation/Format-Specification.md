@@ -5,10 +5,11 @@ Specification of SoS format version 1.0
 * **Script**: A SoS script that defines one or more workflows
 * **Workflow**: A sequence of processes that can be executed to complete certain task.
 * **Step**: A step of a workflow that perform one piece of the workflow. 
-* **Step option**: Options of the step that assist the definition of the workflow.
-* **Input option**: Specifies the input of the step
-* **Output option**: Specifies the output of the step
-* **Runtime option**: Specifies the files that are required by the step
+* **Step options**: Options of the step that assist the definition of the workflow.
+* **Step input**: Specifies the input files of the step
+* **Step output**: Specifies the output files of the step
+* **Step dependencies**: Specifies the files that are required by the step
+* **Runtime options**: Specifies the runtime environment and requirement of the step
 * **Step process**: The process that a step executes to complete specified work, specified as one or more Python statements.
 * **Action**: SoS or user-defined Python function that can be called by step process.
 
@@ -541,7 +542,7 @@ Variables defined before `input`/`output`/`depends`/`runtime` options are evalua
 * **`step_output`** (list of strings): output from the step, which can be generated from `input`.
 * **`step_depends`** (list of strings): dependent files, which can generated from `input`.
 
-### `input` options
+### Step input
 
 The input of SoS step follows the following rules:
 
@@ -590,7 +591,7 @@ It is worth noting that
 
 ### Input options
 
-The input options of a SoS step control how input files are passed to the step process. They should be keyword arguments appended to list of input files.
+The step input of a SoS step control how input files are passed to the step process. They should be keyword arguments appended to list of input files.
 
 #### Option `filetype`
 
@@ -841,10 +842,10 @@ This tells SoS that the input of this step can only be determined at runtime and
 steps have been completed.
 
 
-### `output` options
+### Step output
 
-Output files of a step can be specified by item `output`. Whereas `input` options override or
-change SoS provided variable `step_input` to produce one or more variable `input`, the `output` options specify `step_output` which should be `[]` if no output is generated (or of interest). For example,
+Output files of a step can be specified by item `output`. Whereas step `input` override or
+change SoS provided variable `step_input` to produce one or more variable `input`, the step `output` specify `step_output` which should be `[]` if no output is generated (or of interest). For example,
 
 ```python
 [10]
@@ -859,7 +860,7 @@ output:
 
 ```
 
-The `output` and `input` options are usually specified independently. However, if the output is derived from
+The step `output` and `input` are usually specified independently. However, if the output is derived from
 groups of input files, it can be easier for `output` to be derived from `input` files. For example, the following
 step accepts one or more bam files and index them using command `samtools index`. The input files are passed one
 by one so generate multiple `output` files (`'${input}.bai'`). The output of this step is then the collection of
@@ -890,9 +891,9 @@ output: [x + '.bai' for x in bamfiles]
 ```
 for this particular example.
 
-### `output` options
+### Output options
 
-Similar to `input`, `output` options also accept output options as `key=value` pair after the output files.
+Similar to step `input`, step `output` also accept output options as `key=value` pair after the output files.
 
 #### Option `dynamic`
 
@@ -915,7 +916,7 @@ This effectively makes the output of this step (`step_output`) and any step that
 and be treated differently during the planning of the workflow.
 
 
-### `depends` options
+### Step dependencies
 
 This item specifies files that are required for the step. Although not required, it is a good practice to list resource files and other dependency files for a particular step. For example
 
@@ -933,7 +934,7 @@ Similar to `output` options, dependent files can also be defined after `input` o
 dependent files determined from loop variables. Option `dynamic` is also available for `depends` options.
 
 
-### `runtime` options
+### Runtime options
 
 SoS accepts a list of runtime options that controls how the step process is executed. 
 
@@ -969,7 +970,7 @@ of input and output files and related variables.
 
 [[/media/step_options.jpg]]
 
-### step process
+### Step process
 
 Step process should be defined **after** step parameters (`input`, `output` etc). SoS considers any line before the next section head (`[]`) or the end of file as the process of the step. **Any python statements can be used**.
 
