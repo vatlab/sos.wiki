@@ -30,7 +30,7 @@
         - [Option `for_each`](Format-Specification#option-for_each)
         - [Option `skip`](Format-Specification#option-skip)
         - [Option `dynamic`](Format-Specification#option-dynamic)
-    - [Output parameter](Format-Specification#output-parameter)
+    - [`output` parameter](Format-Specification#output-parameter)
     - [Output options](Format-Specification#output-options)
         - [Option `dynamic`](Format-Specification#option-dynamic)
     - [`depends` parameter](Format-Specification#depends-parameter)
