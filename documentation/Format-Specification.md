@@ -533,7 +533,7 @@ The first comment block after the section head (`[]`) is the description of the 
 
 ### Runtime variables
 
-Variables defined before directives are evaluated before step directives are interpreted. In addition to user-defined variables, SoS uses the following runtime variables,
+Variables defined before `input`/`output`/`depends`/`runtime` options are evaluated before these options are interpreted. In addition to user-defined variables, SoS uses the following runtime variables,
 
 * **`step_index`** (int) is defined automatically as the index of the current step
 * **`step_input`** (list of strings): output from the last completed step, or `[]` for the first step.
@@ -541,12 +541,12 @@ Variables defined before directives are evaluated before step directives are int
 * **`step_output`** (list of strings): output from the step, which can be generated from `input`.
 * **`step_depends`** (list of strings): dependent files, which can generated from `input`.
 
-### `input` option
+### `input` options
 
 The input of SoS step follows the following rules:
 
 * **the input of a SoS step is by default the output of the previous step**, which is `[]` for the first step.
-* **directive `input`**, which could be **a list** of filenames (string literal, variables, or expressions that return filenames).  Wildcard characters (`*` and `?`) are always expanded. Nested lists are flattened.
+* **`input` option**, which could be **a list** of filenames (string literal, variables, or expressions that return filenames).  Wildcard characters (`*` and `?`) are always expanded. Nested lists are flattened.
 
 Examples of input specification are as follows:
 
@@ -586,7 +586,7 @@ It is worth noting that
 
 * The first examples shows that the step does not need any input file (so it does not depend on any other step).
 * It does not matter if `aligned_reads` and `reference_genome` are strings or lists of strings because SoS will flatten nested lists to a single list of filenames.
-* `input` directive tries to expand filenames with wildcard characters (`*` and `?`). This can be very useful for workflows that, for example, regularly scan a directory and process unprocessed files. However, because the value of this step depends on availability of files, the output of `sos show script` and the execution path will be unpredictable, and even wrong if there is no available file during the execution of `sos show script`. Option `dynamic` is required for such input files if they are meant to be determined at runtime.
+* The `input` option tries to expand filenames with wildcard characters (`*` and `?`). This can be very useful for workflows that, for example, regularly scan a directory and process unprocessed files. However, because the value of this step depends on availability of files, the output of `sos show script` and the execution path will be unpredictable, and even wrong if there is no available file during the execution of `sos show script`. Option `dynamic` is required for such input files if they are meant to be determined at runtime.
 
 ### Input options
 
@@ -841,11 +841,10 @@ This tells SoS that the input of this step can only be determined at runtime and
 steps have been completed.
 
 
-### `output` option
+### `output` options
 
-Output files of a step can be specified by item `output`. Whereas `input` is a directive to overide or
-change SoS provided variable `step_input` to produce one or more variable `input`, the `output` is a
-directive to specify `step_output` which should be `[]` if no output is generated (or of interest). For example,
+Output files of a step can be specified by item `output`. Whereas `input` options override or
+change SoS provided variable `step_input` to produce one or more variable `input`, the `output` options specify `step_output` which should be `[]` if no output is generated (or of interest). For example,
 
 ```python
 [10]
@@ -860,7 +859,7 @@ output:
 
 ```
 
-The `output` and `input` directives are usually specified independently. However, if the output is derived from
+The `output` and `input` options are usually specified independently. However, if the output is derived from
 groups of input files, it can be easier for `output` to be derived from `input` files. For example, the following
 step accepts one or more bam files and index them using command `samtools index`. The input files are passed one
 by one so generate multiple `output` files (`'${input}.bai'`). The output of this step is then the collection of
@@ -891,9 +890,9 @@ output: [x + '.bai' for x in bamfiles]
 ```
 for this particular example.
 
-### Output options
+### `output` options
 
-Similar to `input`, directive `output` also accept output options as `key=value` pair after the output files.
+Similar to `input`, `output` options also accept output options as `key=value` pair after the output files.
 
 #### Option `dynamic`
 
@@ -916,7 +915,7 @@ This effectively makes the output of this step (`step_output`) and any step that
 and be treated differently during the planning of the workflow.
 
 
-### `depends` option
+### `depends` options
 
 This item specifies files that are required for the step. Although not required, it is a good practice to list resource files and other dependency files for a particular step. For example
 
@@ -930,13 +929,13 @@ depends:
 
 ```
 
-Similar to directive `output`, dependent files can also be defined after `input` directive and consist of
-dependent files determined from loop variables. Option `dynamic` is also available for `depends` directive.
+Similar to `output` options, dependent files can also be defined after `input` options and consist of
+dependent files determined from loop variables. Option `dynamic` is also available for `depends` options.
 
 
-### `runtime` option
+### `runtime` options
 
-The `runtime` option accepts a list of options that controls how the step process is executed. 
+SoS accepts a list of runtime options that controls how the step process is executed. 
 
 #### Option `workdir`
 
@@ -965,7 +964,7 @@ Default to `False`.
 The step process can only be executed by one instance of SoS. All other SoS instances will wait until one instance complete this step. Option `blocking=True` should be used for processes such as the creation of index and downloading of resources.
 
 The following figure summarizes the effect of `input`
-and `output` directives and input options `group_by` and `for_each` on the flow
+and `output` options and input options `group_by` and `for_each` on the flow
 of input and output files and related variables.
 
 [[/media/step_options.jpg]]
@@ -1029,7 +1028,7 @@ where
 
 * Step name does not have an index.
 * An option `target` specifies that pattern of files that triggers the step.
-* There is no `output` directive.
+* There is no `output` option.
 * `step_input` should be explicitly calculated from a SoS provided `step_output`
 
 For example,
@@ -1082,13 +1081,13 @@ Logically speaking, for a given script and pipeline, SoS will
 * Evaluate parameters with either command line input or their default values
 * Evaluate the rest of steps in numeric order
 
-Actual execution order depends on step actions, input output directives of SoS steps, and option `-j`.
+Actual execution order depends on step actions, input output options of SoS steps, and option `-j`.
 In the sequential execution mode (by default),
 all steps are executed one by one with auxillary steps called when necessary. If a script is written without any step option and
 input and output files, it will be executed sequentially even in parallel execution mode (with `-j` option).
 
 If the steps are described with necessary input and output information, steps in SoS workflows can be executed in parallel. The
-following figure illustrates the impact input/output directive on the execution order of workflows. Note that a step with
+following figure illustrates the impact input/output options on the execution order of workflows. Note that a step with
 unknown `input` (no `input` at present step and no `output` at previous step) can only be executed after all its previous steps
 are completed can become bottlenecks of the workflow.
 
