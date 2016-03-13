@@ -15,12 +15,13 @@ That is to say, a SoS script contains **comments**, **statements**, an optional 
 step           = step_header, 
                  {comment},
                  {assignment},
-                 [input], [output], [depends],
+                 [input], [output], [depends], [runtime],
                  {statement}
-step_header    = "[", names, [":", {options}], "]", NEWLINE
-input          = "input", ":", {expressions} [",", {options}], NEWLINE
-output         = "output", ":", {expressions} [",", {options}], NEWLINE
-depends        = "depends", ":", {expressions} [",", {options}], NEWLINE
+step_header    = "[", names, [":", names | options], "]", NEWLINE
+input          = "input", ":", [expressions], [",", options], NEWLINE
+output         = "output", ":", [expressions], [",", options], NEWLINE
+depends        = "depends", ":", [expressions], [",", options], NEWLINE
+runtime        = "runtime", ":",  [options], NEWLINE
 names          = name, {",", name}
 expressions    = expression, {",", expression}
 options        = option, {"," option}
@@ -924,6 +925,22 @@ dependent files determined from loop variables. Option `dynamic` is also availab
 The following figure summarizes the effect of `input`
 and `output` directives and input options `group_by` and `for_each` on the flow
 of input and output files and related variables.
+
+### `runtime` parameter
+
+The `runtime` parameter accepts a list of options that controls how the step action is executed. 
+
+#### Option `workdir`
+
+Option `workdir` controls the working directory of the action. For example, the following step downloads a file to the `resource_dir` using command `wget`.
+
+```python
+[10]
+
+runtime: workdir=resource_dir
+
+run('wget a_url -O filename`)
+```
 
 [[/media/step_options.jpg]]
 
