@@ -661,7 +661,7 @@ action in two groups `['FEB_R1_1.txt', 'FEB_R2_1.txt']` and `['FEB_R1_2.txt', 'F
 
 #### Option `labels`
 
-There are cases where the command line options or output directories depends on input filename. SoS allows you to label each filename with one or more variables so that they can be used accordingly. For example, if you have input files `bam_files` with values
+There are cases where the command line options or output directories depends on input filename. SoS allows you to label each filename with one or more variables so that they can be used to produce matched output with input. For example, if you have input files `bam_files` with values
 
 ```python
 bam_files = ['case/A1.bam', 'case/A2.bam', 'ctrl/A1.bam', 'ctrl/A2.bam']
