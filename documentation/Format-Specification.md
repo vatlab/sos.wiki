@@ -922,9 +922,6 @@ depends:
 Similar to directive `output`, dependent files can also be defined after `input` directive and consist of
 dependent files determined from loop variables. Option `dynamic` is also available for `depends` directive.
 
-The following figure summarizes the effect of `input`
-and `output` directives and input options `group_by` and `for_each` on the flow
-of input and output files and related variables.
 
 ### `runtime` parameter
 
@@ -941,6 +938,10 @@ runtime: workdir=resource_dir
 
 run('wget a_url -O filename`)
 ```
+
+The following figure summarizes the effect of `input`
+and `output` directives and input options `group_by` and `for_each` on the flow
+of input and output files and related variables.
 
 [[/media/step_options.jpg]]
 
