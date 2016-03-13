@@ -1,9 +1,23 @@
+Specification of SoS format version 1.0
+
+## Terminology
+
+* **Script**: A SoS script that defines one or more workflows
+* **Workflow**: A sequence of processes that can be executed to complete certain task.
+* **Step**: A step of a workflow that perform one piece of the workflow. 
+* **Step option**: Options of the step that assist the definition of the workflow.
+* **Input option**: Specifies the input of the step
+* **Output option**: Specifies the output of the step
+* **Runtime option**: Specifies the files that are required by the step
+* **Step process**: The process that a step executes to complete specified work, specified as one or more Python statements.
+* **Action**: SoS or user-defined Python function that can be called by step process.
+
 ## Grammar
 
 The SoS syntax obeys the following grammar, given in extended Backus-Naur form (EBNF)
 
 ```
-SoS            = {comment}, [statement], [parameter_step], {step};
+Script         = {comment}, {statement}, [parameter_step], {step};
 comment        = "#", text, NEWLINE
 parameter_step = "[parameters]", NEWLINE, {[comment], assignment}
 assignment     = name, "=", expression, NEWLINE
@@ -508,8 +522,6 @@ python statements
 **Step options** are specified after step name and controls how the step will be executed. SoS provides the following options
 
 * **`skip`**: the whole step will be skipped as if it is not defined at all in the script. This option provides a quick method to disable a step.
-* **`nonconcurrent`**: if the step action will be repeated (using input options `group_by` or `for_each`), the loop actions are assumed to be parallel executable. If for some reason this assumption is wrong, you can set option `nonconcurrent` to let the actions execute sequentially.
-* **`blocking`**: the step can only be executed by one instance of SoS. All other SoS instances will wait until one instance complete this step. This option should be used for actions such as the creation of index and downloading of resources.
 * **`sigil`**: alternative sigil of the step, which should be a string with space. E.g. `sigil='[ ]'` allows the use of expressions such as
   `[input]` in this step.
 * **`target`**: target filename that will trigger an [auxillary step](Format-Specification#auxiliary-workflow-steps-and-makefile-style-dependency-rules).
@@ -782,8 +794,8 @@ The action will then be executed twice with parameters
 
 Finally, option `for_each` assumes that the steps can be executed independently and concurrently and will
 try to execute the actions in parallel if the script is executed in parallel mode (option `-j`). If for some
-reason this assumption is wrong and the step needs to be executed sequentially, you should use the
-`nonconcurrent` section option to execute loop actions sequentially.
+reason this assumption is wrong and the step needs to be executed sequentially, you should use the 
+`concurrent=False` runtime option to execute loop actions sequentially.
 
 #### Option `skip`
 
@@ -929,6 +941,8 @@ The `runtime` parameter accepts a list of options that controls how the step act
 
 #### Option `workdir`
 
+Default to current working directory.
+
 Option `workdir` controls the working directory of the action. For example, the following step downloads a file to the `resource_dir` using command `wget`.
 
 ```python
@@ -939,13 +953,25 @@ runtime: workdir=resource_dir
 run('wget a_url -O filename`)
 ```
 
+#### Option `concurrent`
+
+Default to `True`.
+
+If the step process will be repeated (using input options `group_by` or `for_each`), the loop process is assumed to be parallel executable. If for some reason this assumption is wrong, you can set option `concurrent=False` to let the processes execute sequentially.
+
+#### Option `blocking`
+
+Default to `False`.
+
+The step process can only be executed by one instance of SoS. All other SoS instances will wait until one instance complete this step. Option `blocking=True` should be used for processes such as the creation of index and downloading of resources.
+
 The following figure summarizes the effect of `input`
 and `output` directives and input options `group_by` and `for_each` on the flow
 of input and output files and related variables.
 
 [[/media/step_options.jpg]]
 
-### step actions
+### step process
 
 Step actions should be defined **after** step directives. SoS considers any line before the next section head (`[]`) or the end of file as the action of the step. **Any python statements can be used**.
 
