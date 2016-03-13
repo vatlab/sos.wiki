@@ -537,7 +537,7 @@ Variables defined before directives are evaluated before step directives are int
 
 * **`step_index`** (int) is defined automatically as the index of the current step
 * **`step_input`** (list of strings): output from the last completed step, or `[]` for the first step.
-* **`input`** (list of strings): The `input` parameter selects or overrides default input files (defined by `step_input`) and generate variable `input`. Depending on input options, step action might be executed multiple times with different set of `input` files, with different **file label variables** (list of strings, option `labels`) and **loop variables** (string, option `for_each`.
+* **`input`** (list of strings): The `input` parameter selects or overrides default input files (defined by `step_input`) and generate variable `input`. Depending on input options, step process might be executed multiple times with different set of `input` files, with different **file label variables** (list of strings, option `labels`) and **loop variables** (string, option `for_each`.
 * **`step_output`** (list of strings): output from the step, which can be generated from `input`.
 * **`step_depends`** (list of strings): dependent files, which can generated from `input`.
 
@@ -590,7 +590,7 @@ It is worth noting that
 
 ### Input options
 
-The input options of a SoS step control how input files are passed to the step action. They should be keyword arguments appended to list of input files.
+The input options of a SoS step control how input files are passed to the step process. They should be keyword arguments appended to list of input files.
 
 #### Option `filetype`
 
@@ -634,7 +634,7 @@ passes only files with the first line starting with string `##fileformat=VCF4.1`
 
 #### Option `group_by`
 
-SoS by default passes all input files to step action as a single list. Option `group_by` pass input files in groups. For example,
+SoS by default passes all input files to step process as a single list. Option `group_by` pass input files in groups. For example,
 
 ```
 [step]
@@ -669,8 +669,7 @@ run('echo ${input}')
 
 will take all input files and sort them by `_R1_` and `_R2_` and by filename. For example, four files
 `FEB_R1_1.txt FEB_R2_2.txt FEB_R1_2.txt FEB_R2_1.txt` will be sorted as
-`FEB_R1_1.txt FEB_R1_2.txt FEB_R2_1.txt FEB_R2_2.txt` and be sent to step
-action in two groups `['FEB_R1_1.txt', 'FEB_R2_1.txt']` and `['FEB_R1_2.txt', 'FEB_R2_2.txt']`.
+`FEB_R1_1.txt FEB_R1_2.txt FEB_R2_1.txt FEB_R2_2.txt` and be sent to step process in two groups `['FEB_R1_1.txt', 'FEB_R2_1.txt']` and `['FEB_R1_2.txt', 'FEB_R2_2.txt']`.
 
 #### Option `labels`
 
@@ -732,7 +731,7 @@ but it is cleaner because you do not have to do this each time when `bam_files` 
 
 #### Option `for_each`
 
-Option `for_each` allows you to repeat step actions for each value of a variable. For example, if
+Option `for_each` allows you to repeat step process for each value of a variable. For example, if
 
 ```python
 method=['method1', 'method2']
@@ -749,7 +748,7 @@ input:
 run('Analyze ${input} with method ${_method}')
 ```
 
-The step action will be executed twice with value of parameter `_method` set to `'method1'` and `'method2'` respectively.
+The step process will be executed twice with value of parameter `_method` set to `'method1'` and `'method2'` respectively.
 
 Nested loops are also allowed. For example, if
 
@@ -776,7 +775,7 @@ with parameters
 * `_methods='method2', _parameter='-5'`
 * `_methods='method2', _parameter='-9'`
 
-If you would like to loop the action with several parameters, you can put them into the same level using
+If you would like to loop the process with several parameters, you can put them into the same level using
 
 ```
 [step]
@@ -787,15 +786,15 @@ input:
 run('Analyze ${input} with method ${_method} and parameter ${_parameter}')
 ```
 
-The action will then be executed twice with parameters
+The process will then be executed twice with parameters
 
 * `_methods='method1', _parameter='-5'`
 * `_methods='method2', _parameter='-9'`
 
 Finally, option `for_each` assumes that the steps can be executed independently and concurrently and will
-try to execute the actions in parallel if the script is executed in parallel mode (option `-j`). If for some
+try to execute the process in parallel if the script is executed in parallel mode (option `-j`). If for some
 reason this assumption is wrong and the step needs to be executed sequentially, you should use the 
-`concurrent=False` runtime option to execute loop actions sequentially.
+`concurrent=False` runtime option to execute processes sequentially.
 
 #### Option `skip`
 
@@ -937,13 +936,13 @@ dependent files determined from loop variables. Option `dynamic` is also availab
 
 ### `runtime` parameter
 
-The `runtime` parameter accepts a list of options that controls how the step action is executed. 
+The `runtime` parameter accepts a list of options that controls how the step process is executed. 
 
 #### Option `workdir`
 
 Default to current working directory.
 
-Option `workdir` controls the working directory of the action. For example, the following step downloads a file to the `resource_dir` using command `wget`.
+Option `workdir` controls the working directory of the process. For example, the following step downloads a file to the `resource_dir` using command `wget`.
 
 ```python
 [10]
@@ -973,9 +972,9 @@ of input and output files and related variables.
 
 ### step process
 
-Step actions should be defined **after** step directives. SoS considers any line before the next section head (`[]`) or the end of file as the action of the step. **Any python statements can be used**.
+Step process should be defined **after** step parameters (`input`, `output` etc). SoS considers any line before the next section head (`[]`) or the end of file as the process of the step. **Any python statements can be used**.
 
-For example, a step could define action
+For example, a step could define process
 
 ```python
 run('command1')
@@ -1002,8 +1001,14 @@ or loop
 for k, v in locals().items:
     print('{}={!r}'.format(k,v))
 ```
+to print out all SoS variables or call some functions repeatedly.
 
-to print out all SoS variables or perform some actions repeatedly.
+Although arbitrary python functions can be used in SoS step process, SoS defines some **`Actions`** (e.g. the `run` function in the aforementioned examples) that can be used in a SoS script. These actions
+
+1. Are SoS-aware in that it can use the logging system of SoS, and more importantly, do nothing in dryrun mode. 
+2. Always return 0 for successful completion.
+
+Because SoS executes all step processes in dryrun mode for the planning of large pipelines, **it is important to enclose data processing steps in SoS actions**. Otherwise these python statement will be executed multiple times.
 
 ## Auxiliary workflow steps and makefile style dependency rules
 
