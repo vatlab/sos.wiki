@@ -263,8 +263,6 @@ In addition to user-defined global variables, SoS defines the following variable
 * `home` (constant string): home directory
 * `workdir` (string): full path to the current working directory
 
-Statements in the global section are executed during the parsing of the SoS file in order to provide default values or functions for [command argument processing](#command-line-options). Therefore, **the global section should contain only variable, and function definitions, and should not perform any time-consuming task**.
-
 ## Command line options
 
 ### Optional arguments
