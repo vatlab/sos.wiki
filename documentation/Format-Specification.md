@@ -258,7 +258,6 @@ You can execute any Python statements before the definition of any SoS step. The
 In addition to user-defined global variables, SoS defines the following variables before any variables are defined
 
 * `WORKFLOW` (constant string): name of the workflow being executed
-* `SOS_VERSION` (constant string): version of sos
 * `HOME` (constant string): home directory
 
 ## Command line options
