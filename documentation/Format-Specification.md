@@ -537,11 +537,11 @@ Variables defined before directives are evaluated before step directives are int
 
 * **`step_index`** (int) is defined automatically as the index of the current step
 * **`step_input`** (list of strings): output from the last completed step, or `[]` for the first step.
-* **`input`** (list of strings): The `input` parameter selects or overrides default input files (defined by `step_input`) and generate variable `input`. Depending on input options, step process might be executed multiple times with different set of `input` files, with different **file label variables** (list of strings, option `labels`) and **loop variables** (string, option `for_each`.
+* **`input`** (list of strings): The `input` option selects or overrides default input files (defined by `step_input`) and generate variable `input`. Depending on input options, step process might be executed multiple times with different set of `input` files, with different **file label variables** (list of strings, option `labels`) and **loop variables** (string, option `for_each`.
 * **`step_output`** (list of strings): output from the step, which can be generated from `input`.
 * **`step_depends`** (list of strings): dependent files, which can generated from `input`.
 
-### `input` parameter
+### `input` option
 
 The input of SoS step follows the following rules:
 
@@ -841,7 +841,7 @@ This tells SoS that the input of this step can only be determined at runtime and
 steps have been completed.
 
 
-### `output` parameter
+### `output` option
 
 Output files of a step can be specified by item `output`. Whereas `input` is a directive to overide or
 change SoS provided variable `step_input` to produce one or more variable `input`, the `output` is a
@@ -916,7 +916,7 @@ This effectively makes the output of this step (`step_output`) and any step that
 and be treated differently during the planning of the workflow.
 
 
-### `depends` parameter
+### `depends` option
 
 This item specifies files that are required for the step. Although not required, it is a good practice to list resource files and other dependency files for a particular step. For example
 
@@ -934,9 +934,9 @@ Similar to directive `output`, dependent files can also be defined after `input`
 dependent files determined from loop variables. Option `dynamic` is also available for `depends` directive.
 
 
-### `runtime` parameter
+### `runtime` option
 
-The `runtime` parameter accepts a list of options that controls how the step process is executed. 
+The `runtime` option accepts a list of options that controls how the step process is executed. 
 
 #### Option `workdir`
 
