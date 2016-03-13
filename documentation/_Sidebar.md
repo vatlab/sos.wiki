@@ -1,6 +1,7 @@
 **[Wiki Home](https://github.com/bpeng2000/SOS/wiki)**
 
 **Format Specification**
+- [Terminology](Format-Specification#terminology)
 - [Grammar](Format-Specification#grammar)
 - [Python expressions and statements](Format-Specification#python-expressions-and-statements)
     - [Raw multi-line strings](Format-Specification#raw-multi-line-strings)
@@ -22,7 +23,7 @@
     - [step options](Format-Specification#step-options)
     - [Description of step](Format-Specification#description-of-step)
     - [Runtime variables](Format-Specification#runtime-variables)
-    - [`input` parameter](Format-Specification#input-parameter)
+    - [`input` option](Format-Specification#input-option)
     - [Input options](Format-Specification#input-options)
         - [Option `filetype`](Format-Specification#option-filetype)
         - [Option `group_by`](Format-Specification#option-group_by)
@@ -30,13 +31,15 @@
         - [Option `for_each`](Format-Specification#option-for_each)
         - [Option `skip`](Format-Specification#option-skip)
         - [Option `dynamic`](Format-Specification#option-dynamic)
-    - [`output` parameter](Format-Specification#output-parameter)
+    - [`output` option](Format-Specification#output-option)
     - [Output options](Format-Specification#output-options)
         - [Option `dynamic`](Format-Specification#option-dynamic)
-    - [`depends` parameter](Format-Specification#depends-parameter)
-    - [`runtime` parameter](Format-Specification#runtime-parameter)
+    - [`depends` option](Format-Specification#depends-option)
+    - [`runtime` option](Format-Specification#runtime-option)
         - [Option `workdir`](Format-Specification#option-workdir)
-    - [step actions](Format-Specification#step-actions)
+        - [Option `concurrent`](Format-Specification#option-concurrent)
+        - [Option `blocking`](Format-Specification#option-blocking)
+    - [step process](Format-Specification#step-process)
 - [Auxiliary workflow steps and makefile style dependency rules](Format-Specification#auxiliary-workflow-steps-and-makefile-style-dependency-rules)
 - [Execution of workflows](Format-Specification#execution-of-workflows)
 
