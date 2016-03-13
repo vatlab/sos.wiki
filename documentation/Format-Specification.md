@@ -797,6 +797,8 @@ steps have been completed.
 
 ### Step output
 
+#### Output files
+
 Output files of a step can be specified by item `output`. Whereas step `input` override or
 change SoS provided variable `step_input` to produce one or more variable `input`, the step `output` specify `step_output` which should be `[]` if no output is generated (or of interest). For example,
 
