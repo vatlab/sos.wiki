@@ -29,6 +29,7 @@
         - [Option `skip`](Format-Specification#option-skip)
         - [Option `dynamic`](Format-Specification#option-dynamic)
     - [Step output](Format-Specification#step-output)
+        - [Output files](Format-Specification#output-files)
         - [Option `dynamic`](Format-Specification#option-dynamic)
     - [Step dependencies](Format-Specification#step-dependencies)
     - [Runtime options](Format-Specification#runtime-options)
