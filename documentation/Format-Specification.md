@@ -251,17 +251,15 @@ before `workflow3` is defined.
 [workflow3_10]
 ```
 
-## Global section
+## Global process
 
-You can execute any Python statements before the definition of any section (in the format of `[section_names: options]`.
-These are usually constant string variables such as version and date of the script, paths to various resources, and utility functions that will be used by later steps.
+You can execute any Python statements before the definition of any SoS step. These are usually constant string variables such as version and date of the script, paths to various resources, and utility functions that will be used by later steps.
 
 In addition to user-defined global variables, SoS defines the following variables before any variables are defined
 
-* `workflow_name` (constant string): name of the workflow being executed
-* `sos_version` (constant string): version of sos
-* `home` (constant string): home directory
-* `workdir` (string): full path to the current working directory
+* `WORKFLOW` (constant string): name of the workflow being executed
+* `SOS_VERSION` (constant string): version of sos
+* `HOME` (constant string): home directory
 
 ## Command line options
 
