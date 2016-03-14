@@ -161,24 +161,7 @@ nname = '${numbers!,}'           # 1,2,4,5
 
 will produce `fname='AB.txt,C\D.txt'` and `nname='1,2,4,5'`. The latter can be useful, for example, if you would like to pass a variable to a R script (e.g. `name=c(${numbers!,})`).
 
-### Alternative sigil
-
-Because a SoS script can include scripts in different languages with different sigils (special characters used to enclose expression), **SoS allows the use of different sigils** in the script. Whereas the default sigil (`${ }`) has to be used for global variables, other sigils can be used for different sections of the script. For example
-
-```python
-[step_10: sigil=`%( )`]
-title = 'Sample %(sample_names[0]) results'
-
-run('''
-for file in *.fastq
-do
-    echo Processing ${file} ...
-    echo %(title)
-done
-''')
-```
-
-uses a different sigil style because the embedded shell script uses `${ }`. In this example `${file}` keeps its meaning in the shell script while `%(sample_names[0])` and `%(title)` are replaced by SoS to their values.
+If the default sigil conflicts with the script used, an alternative sigil can be used. Please see section [option `sigil`](#option-sigil) for details.
 
 ## File header
 
@@ -468,17 +451,38 @@ python statements
 
 ### Step options
 
-**Step options** are specified after step name and controls how the step will be executed. SoS provides the following options
+**Step options** are specified after step name that assists the specification of workflows. SoS provides the following options
 
-* **`skip`**: the whole step will be skipped as if it is not defined at all in the script. This option provides a quick method to disable a step.
-* **`sigil`**: alternative sigil of the step, which should be a string with space. E.g. `sigil='[ ]'` allows the use of expressions such as
-  `[input]` in this step.
-* **`target`**: target filename that will trigger an [auxillary step](Format-Specification#auxiliary-workflow-steps-and-makefile-style-dependency-rules).
-* **`alias`**: SoS keeps temporary variable `_step` that keeps the index, input, and output of the step. If another
-  name is specified by option `alias`, `_step` will become perminant and can be referred to 
-  by later steps. The value of this option should be a quoted string (e.g. `alias='align'`). For example, 
-  the following step assigns `index` (10), `input` (`fasta_files`), `output` (`['accepted_reads.bam', 'summary.stat']`)
-  to variable `align`. This example also split `align.output` to two variables.
+#### Option `skip`
+
+The whole step will be skipped as if it is not defined at all in the script. This option provides a quick method to disable a step.
+
+#### Option `sigil`
+
+Because a SoS script can include scripts in different languages with different sigils (special characters used to enclose expression), **SoS allows the use of different sigils** in the script. Whereas the default sigil (`${ }`) has to be used for global variables, other sigils can be used for different sections of the script. For example
+
+```python
+[step_10: sigil=`%( )`]
+title = 'Sample %(sample_names[0]) results'
+
+run('''
+for file in *.fastq
+do
+    echo Processing ${file} ...
+    echo %(title)
+done
+''')
+```
+
+uses a different sigil style because the embedded shell script uses `${ }`. In this example `${file}` keeps its meaning in the shell script while `%(sample_names[0])` and `%(title)` are replaced by SoS to their values.
+
+#### Option `alias`
+
+SoS keeps temporary variable `_step` that keeps the index, input, and output of the step. If another
+name is specified by option `alias`, `_step` will become perminant and can be referred to 
+by later steps. The value of this option should be a quoted string (e.g. `alias='align'`). For example, 
+the following step assigns `index` (10), `input` (`fasta_files`), `output` (`['accepted_reads.bam', 'summary.stat']`)
+to variable `align`. This example also split `align.output` to two variables.
 
 ```python
 [10: alias='align']
@@ -496,8 +500,9 @@ input: aligned
 
 ```
 
+#### Option `target`
 
-
+This option turns the step into an [auxillary step](Format-Specification#auxiliary-workflow-steps-and-makefile-style-dependency-rules) that is not part of the workflow but will be called if the target file is not required but does not exist.
 
 ### Description of step
 The first comment block after the section head (`[]`) is the description of the section and will be displayed in the output of command `sos show script`.
