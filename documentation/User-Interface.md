@@ -58,6 +58,15 @@ sos run myscript.sos mouse:10,20
 sos run myscript.sos mouse:20-
 ```
 
+If the script describes more than one workflows, you can execute multiple workflows using commands such as
+
+```bash
+sos run myscript.sos test+run
+sos run myscript.sos test:1-5+mouse:-20
+```
+
+but it is generally a bad idea to compose new workflows from command line.
+
 Option `-d` executes the script in dryrun mode, which 
 
 1. Execute all statements including variable assignment etc.
