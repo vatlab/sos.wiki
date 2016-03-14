@@ -47,6 +47,7 @@
         - [Action `check_command`](Format-Specification#action-check_command)
         - [Action `fail_if`](Format-Specification#action-fail_if)
         - [Action `warn_if`](Format-Specification#action-warn_if)
+        - [Action `check_output`](Format-Specification#action-check_output)
 - [Auxiliary workflow steps](Format-Specification#auxiliary-workflow-steps)
 - [Execution of workflows](Format-Specification#execution-of-workflows)
 
