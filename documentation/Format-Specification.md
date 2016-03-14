@@ -474,8 +474,29 @@ python statements
 * **`sigil`**: alternative sigil of the step, which should be a string with space. E.g. `sigil='[ ]'` allows the use of expressions such as
   `[input]` in this step.
 * **`target`**: target filename that will trigger an [auxillary step](Format-Specification#auxiliary-workflow-steps-and-makefile-style-dependency-rules).
-* **`input_alias`**: this option creates a variable with all input files of the step that allows them to be referred by later steps. The value of this option should be a quoted string (e.g. input_alias='raw_reads').
-* **`output_alias`**: this option creates a variable with all output files of ths step that allows them to be referred by later steps. The value of this option should be a quoted string (e.g. outpu_alias='aligned').
+* **`alias`**: this option creates a variable with index, input, and output of the step to be
+  referred by later steps. The value of this option should be a quoted string (e.g. `alias='align'`). For example, 
+  the following step assigns `index` (10), `input` (`fasta_files`), `output` (`['accepted_reads.bam', 'summary.stat']`)
+  to variable `align`. This example also split `align.output` to two variables.
+
+```python
+[10: alias='align']
+input: fasta_files
+output: 'accepted_reads.bam', 'summary.stat'
+
+aligned, summary = align.output
+
+run('align ${_input}')
+
+
+[20]
+input: aligned
+...
+
+```
+
+
+
 
 ### Description of step
 The first comment block after the section head (`[]`) is the description of the section and will be displayed in the output of command `sos show script`.
@@ -741,7 +762,7 @@ reason this assumption is wrong and the step needs to be executed sequentially, 
 Option `skip=True` will make SoS skip the execution of the current step. Using `skip=True` is not very useful so this option is often used with a SoS variable. For example
 
 ```python
-[10: output_alias='fasta_files']
+[10]
 input:
 	fasta_files,
 	skip=len(fasta_failes) == 1
@@ -749,13 +770,14 @@ input:
 output: 'merged.fasta'
 
 run('command to merge multiple fasta files.')
+fasta_files = ['merged.fasta']
 ```
 
 Here the `skip` option gets the value of `True` if there is only one input file. The command to merge multiple input files would then be skipped.
 
 This example also shows a trick on providing consistent input for later steps. When there is only one file in `fasta_files`, the step will be ignored so
 `fasta_files` is unchanged. If there are multiple files in `fasta_files`, the step will be executed and generates a new fasta file
-called `merged.fasta`. The step option `output_alias='fasta_files'` will save output to vaiable `fasta_files` so that the following
+called `merged.fasta`. Statement `fasta_files = ['merged.fasta']`  will save output to vaiable `fasta_files` so that the following
 steps will always get `fasta_files` with a single file.
 
 #### Option `dynamic`
