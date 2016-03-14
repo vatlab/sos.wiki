@@ -5,7 +5,7 @@
 
 **Documentation**
 
-* [[Format Specification|Format-Specification]]
+* [[Documentation|Documentation]]
 * [[User Interface|User-Interface]]
 
 **Tutorials**
