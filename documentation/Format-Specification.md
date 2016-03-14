@@ -938,23 +938,24 @@ of input and output files and related variables.
 
 ### Step process
 
-Step process should be defined **after** step parameters (`input`, `output` etc). SoS considers any line before the next section head (`[]`) or the end of file as the process of the step. **Any python statements can be used**.
+Step process should be defined **after** step parameters (`input`, `output` etc). SoS considers any line before the next section head (`[]`) or 
+the end of file as the process of the step. **Any python statements can be used**.
 
-For example, a step could define process
+For example, a step process can execute multiple commands,
 
 ```python
 run('command1')
 run('command2')
 ```
 
-to execute multiple commands, define extra variables
+make use of extra variables 
 
 ```python
-basename = [os.path.basename(x) for x in input]
-run('command1 with ${basename}')
+basename = [os.path.basename(x) for x in _input]
+run('command1 with ${basename} and ${_input}')
 ```
 
-and execute another action if one fails.
+execute another action if one fails
 
 ```python
 try:
@@ -963,14 +964,15 @@ except RuntimeError:
    action2()
 ```
 
-Loops are also allowed, 
+and execute actions in a loop
 
 ```python
 for par in ['-4', '-6']:
    run('command with ${par}')
 
 ```
-It is similar to
+
+The last example is similar to
 
 ```
 pars = ['-4', '-6']
@@ -981,7 +983,9 @@ run('command with ${_pars}')
 
 but the commands would not be able to be executed in parallel.
 
-Although arbitrary python functions can be used in SoS step process, SoS defines some **`Actions`** (e.g. the `run` function in the aforementioned examples)
+#### Step action
+
+Although arbitrary python functions can be used in SoS step process, SoS defines some **`actions`** (e.g. the `run` function in the aforementioned examples)
 that can be used in a SoS script. The only difference between a SoS action and a regular Python function is that they can behave differently 
 in different `run_mode`. For example,
 
@@ -990,6 +994,99 @@ in different `run_mode`. For example,
 
 Because SoS executes all step processes in dryrun mode for the planning of large pipelines, **it is important to enclose data processing steps in SoS actions**. 
 Otherwise these python statement might be executed multiple times.
+
+It is easy to define your own actions. All you need to do is to define a function and decorate it with a `SoS_Action` decorator. For example
+
+```python
+
+from pysos import SoS_Action
+
+@SoS_Action(run_mode='run') 
+def my_action(parameters):
+    do_something_with_parameters
+	return 1
+```
+
+`run_mode='run')` can also be `run_mode=('dryrun', 'run')` or `run_mode=('dryrun')` indicating in which mode the function will be executed (instead of returnning 0 directly).
+
+
+#### Action `run` and `bash`
+
+Actions `run(script)` and `bash(script)` accepts a shell script and execute it using `bash`.
+
+#### Action `python` and `python3`
+
+Action `python(script)` and `python3(script)` accepts a Python script and execute it with python or python3, respectively.
+
+Because SoS can include Python statements directly in a SoS script, it is important to note that embedded Python
+statements are interpreted by SoS and the `python` and `python3` actions are execute in separate processes without
+access to the SoS environment. 
+
+For example, the following SoS step execute some python statements **within** SoS with direct access to SoS variables 
+such as `input`, and with `result` writing directly to the SoS environment, 
+
+```python
+[10]
+for filename in input:
+    with open(filename) as data:
+        result = filename + '.res'
+        ....
+```
+
+while
+
+```python
+[10]
+input: group_by='single'
+
+python('''
+with open(${input!r}) as data:
+   result = ${input!r} + '.res'
+   ...
+''')
+
+```
+
+composes a Python script for each input file and calls separate Python interpreters to execute them. Whereas
+the Python statement in the first example will always be executed, the statements in `python` will not be executed
+in `dryrun` mode.
+
+
+#### Action `R`
+
+Action `R(script)` exexute the passed script using `Rscript` command.
+
+#### Action `perl`
+
+Action `perl(script)` execute the passed script using `perl` interpreter.
+
+#### Action `check_command`
+
+Action `check_command(cmd)` check the output of one command or a list of commands, and raise an exception if 
+one or the commands is not found. This action works in both dyrun and run mode so it can be used to check the
+existence of command in dryrun mode.
+
+For example, if a script contains step
+
+```python
+[100]
+check_command('tophat')
+run('tophat ...')
+```
+
+Command 'sos run script -d' would check the existence of command `tophat` without actually running
+the `tophat ...` command.
+
+
+#### Action
+
+Action `fail_if(expr)` raises an exception (and terminate the execution of the workflow if the exception
+is not caught) if `expr` returns True. This is SoS's version of  CWL's `requirements` feature.
+
+### Action
+
+Action `warn_if(expr, msg)` yields a warning message `msg` if `expr` is evaluate to be true.
+
 
 ## Auxiliary workflow steps
 
