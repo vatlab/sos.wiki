@@ -1,46 +1,22 @@
-A SoS step can have multiple statements involving multiple **SoS actions**. For example, the following SoS step defines two scripts, execute one of them, and execute another one if the first script fails.
+A SoS step can have multiple statements involving multiple **SoS actions**. For example, the following SoS step defines two scripts,
+execute one of them, and execute another one if the first script fails.
 
 ```python
 script1 = ' ... '
 script2 = ' ... '
-if run(script1) != 0:
-    run(script2)
+try:
+  run(script1)
+except RuntimeError:
+  run(script2)
 ```
 
-Here `run` is a SoS-action that executes the specified scripts in a separate process. SoS defines many such actions. All of them
-
-* perform some function that is independent of the SoS running environment
-* return 0 if executed successfully
-* return 0 directly if the script is run in dryrun mode
+Here `run` is a SoS-action that executes the specified scripts in a separate process. SoS defines many such actions, the biggest difference between SoS actions
+and regular Python function is that they can behave differntly in different running mode. For example, most actions return 0 directly is the script is
+run in dryrun mode. This allows the script to be executed to check for errors and running environment.
 
 ## Execute external scripts
 
-The most frequently used actions in SoS are those that execute scripts in different languages. The general interface of these actions is
-
-```python
-Action(
-	script,
-	stdout=None,
-	stderr=None,
-	interpreter=None,
-	workdir=None,
-	resource={'ncpu'=1, 'mem'=0},
-  )
-```
-
-where
-* `script`: the script to be executed
-* `stdout` and `stderr`: standard output and standard error output of the script. These will be by default
-   saved to the runtime directory.
-* `interpreter`: command to execute the script. Additional command line options and commands can be used
-   to execute the script in background (e.g. `bash {} &`), with additional option (e.g. `python -m module {}`),
-   submit jobs (e.g. `cat {} | qsub -N `) or execute the script on another node (e.g. `ssh another bash {}`).
-* `workdir`: directory where the command will be executed. Default to current working directory.
-* `resource`: a parameter to specify the resource used by the action, which helps the scheduler how to
-   execute the step. Without finer control of the resource, each action is assumed to use 1 cpu. If action sets
-   `ncpu=4` it will take 4 cpus from the specified `-j` value.
-
-Note that some options might be moved to the step level (e.g. resource). SoS currently defines the following actions:
+The most frequently used actions in SoS are those that execute scripts in different languages. These include 
 
 * `python(script, *args, **kwargs)`
 * `python3(script, *args, **kwargs)`
@@ -49,7 +25,9 @@ Note that some options might be moved to the step level (e.g. resource). SoS cur
 * `R(script, *args, **kwargs)``
 * `perl(script, *args, **kwargs)`
 
-It is important to note that SoS prepares (string interpolation etc) scripts and execute them in separate processes without access to the SoS environment. For example, the following SoS step execute some python statements **within** SoS with direct access to SoS variables such as `input`, and with `result` writing directly to the SoS environment, 
+It is important to note that SoS prepares (string interpolation etc) scripts and execute them in separate processes without access to the 
+SoS environment. For example, the following SoS step execute some python statements **within** SoS with direct access to SoS variables 
+such as `input`, and with `result` writing directly to the SoS environment, 
 
 ```python
 [10]
@@ -77,12 +55,24 @@ composes a Python script for each input file and calls separate Python interpret
 
 ## Utility actions
 
+The following functions generate an error or produce an error after certain condition is met. These actions are designed
+to work in both dyrun and run mode so that they can be used to check user input or running environment in dryrun mode.
+
+For example, if a script contains step
+
+```python
+[100]
+check_command('tophat')
+run('tophat ...')
+```
+
+Command 'sos run script -d' would fail if command `tophat` does not exist, but will proceed without actually running
+the `tophat ...` command.
+
+
 * ``fail_if()`` Terminate the execution of the pipeline if some condition is not met. This is SoS's version of  CWL's `requirements` feature.
 
 * ``warn_if()`` Give a warning message if some condition is not met.
 
-* ``show_vars()`` display all or specified pipeline variables
+* ``check_command()`` check the output of command. Used to check the version and/or existence of command.
 
-* ``check_cmd()`` check the output of command. Used to check the version and/or existence of command.
-
-* ``import_module()`` import system or user-provided module.

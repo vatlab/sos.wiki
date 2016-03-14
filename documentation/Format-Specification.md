@@ -918,34 +918,49 @@ run('command1')
 run('command2')
 ```
 
-to execute multiple commands, and define extra pipeline variables
+to execute multiple commands, define extra variables
 
 ```python
 basename = [os.path.basename(x) for x in input]
 run('command1 with ${basename}')
 ```
 
-use condition
+and execute another action if one fails.
 
 ```python
-if action1() != 0:
-    action2()
+try:
+   action1()
+except RuntimeError:
+   action2()
 ```
 
-or loop
+Loops are also allowed, 
 
 ```python
-for k, v in locals().items:
-    print('{}={!r}'.format(k,v))
+for par in ['-4', '-6']:
+   run('command with ${par}')
+
 ```
-to print out all SoS variables or call some functions repeatedly.
+It is similar to
 
-Although arbitrary python functions can be used in SoS step process, SoS defines some **`Actions`** (e.g. the `run` function in the aforementioned examples) that can be used in a SoS script. These actions
+```
+pars = ['-4', '-6']
+input: for_each=pars
 
-1. Are SoS-aware in that it can use the logging system of SoS, and more importantly, do nothing in dryrun mode. 
-2. Always return 0 for successful completion.
+run('command with ${_pars}')
+```
 
-Because SoS executes all step processes in dryrun mode for the planning of large pipelines, **it is important to enclose data processing steps in SoS actions**. Otherwise these python statement will be executed multiple times.
+but the commands would not be able to be executed in parallel.
+
+Although arbitrary python functions can be used in SoS step process, SoS defines some **`Actions`** (e.g. the `run` function in the aforementioned examples)
+that can be used in a SoS script. The only difference between a SoS action and a regular Python function is that they can behave differently 
+in different `run_mode`. For example,
+
+* Most SoS actions return 0 directly in `dryrun` mode.
+* Some SoS actions such as `check_command` work in both `run` and `dryrun` mode so that you can check if you script can be executed by running it in dryrun mode.
+
+Because SoS executes all step processes in dryrun mode for the planning of large pipelines, **it is important to enclose data processing steps in SoS actions**. 
+Otherwise these python statement might be executed multiple times.
 
 ## Auxiliary workflow steps
 
