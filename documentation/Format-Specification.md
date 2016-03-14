@@ -474,8 +474,9 @@ python statements
 * **`sigil`**: alternative sigil of the step, which should be a string with space. E.g. `sigil='[ ]'` allows the use of expressions such as
   `[input]` in this step.
 * **`target`**: target filename that will trigger an [auxillary step](Format-Specification#auxiliary-workflow-steps-and-makefile-style-dependency-rules).
-* **`alias`**: this option creates a variable with index, input, and output of the step to be
-  referred by later steps. The value of this option should be a quoted string (e.g. `alias='align'`). For example, 
+* **`alias`**: SoS keeps temporary variable `_step` that keeps the index, input, and output of the step. If another
+  name is specified by option `alias`, `_step` will become perminant and can be referred to 
+  by later steps. The value of this option should be a quoted string (e.g. `alias='align'`). For example, 
   the following step assigns `index` (10), `input` (`fasta_files`), `output` (`['accepted_reads.bam', 'summary.stat']`)
   to variable `align`. This example also split `align.output` to two variables.
 
@@ -770,14 +771,15 @@ input:
 output: 'merged.fasta'
 
 run('command to merge multiple fasta files.')
-fasta_files = ['merged.fasta']
+
+fasta_files = _step.output
 ```
 
 Here the `skip` option gets the value of `True` if there is only one input file. The command to merge multiple input files would then be skipped.
 
 This example also shows a trick on providing consistent input for later steps. When there is only one file in `fasta_files`, the step will be ignored so
 `fasta_files` is unchanged. If there are multiple files in `fasta_files`, the step will be executed and generates a new fasta file
-called `merged.fasta`. Statement `fasta_files = ['merged.fasta']`  will save output to vaiable `fasta_files` so that the following
+called `merged.fasta`. Statement `fasta_files = _step.output`  will save output to vaiable `fasta_files` so that the following
 steps will always get `fasta_files` with a single file.
 
 #### Option `dynamic`
