@@ -39,6 +39,14 @@
         - [Option `concurrent`](Format-Specification#option-concurrent)
         - [Option `blocking`](Format-Specification#option-blocking)
     - [Step process](Format-Specification#step-process)
+        - [Step action](Format-Specification#step-action)
+        - [Action `run` and `bash`](Format-Specification#action-run-and-bash)
+        - [Action `python` and `python3`](Format-Specification#action-python-and-python3)
+        - [Action `R`](Format-Specification#action-r)
+        - [Action `perl`](Format-Specification#action-perl)
+        - [Action `check_command`](Format-Specification#action-check_command)
+        - [Action](Format-Specification#action)
+    - [Action](Format-Specification#action)
 - [Auxiliary workflow steps](Format-Specification#auxiliary-workflow-steps)
 - [Execution of workflows](Format-Specification#execution-of-workflows)
 
@@ -50,8 +58,4 @@
     - [subcommand `export`](User-Interface#subcommand-export)
     - [TBD Features](User-Interface#tbd-features)
 - [Command `sos-runner`](User-Interface#command-sos-runner)
-
-**Workflow Actions**
-- [Execute external scripts](Workflow-Actions#execute-external-scripts)
-- [Utility actions](Workflow-Actions#utility-actions)
 
