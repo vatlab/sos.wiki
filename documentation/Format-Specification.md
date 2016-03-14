@@ -1078,12 +1078,12 @@ Command 'sos run script -d' would check the existence of command `tophat` withou
 the `tophat ...` command.
 
 
-#### Action
+#### Action `fail_if`
 
 Action `fail_if(expr)` raises an exception (and terminate the execution of the workflow if the exception
 is not caught) if `expr` returns True. This is SoS's version of  CWL's `requirements` feature.
 
-### Action
+#### Action `warn_if`
 
 Action `warn_if(expr, msg)` yields a warning message `msg` if `expr` is evaluate to be true.
 
