@@ -480,16 +480,6 @@ python statements
 ### Description of step
 The first comment block after the section head (`[]`) is the description of the section and will be displayed in the output of command `sos show script`.
 
-### Runtime variables
-
-Variables defined before `input`/`output`/`depends`/`runtime` options are evaluated before these options are interpreted. In addition to user-defined variables, SoS uses the following runtime variables,
-
-* **`step_index`** (int) is defined automatically as the index of the current step
-* **`step_input`** (list of strings): output from the last completed step, or `[]` for the first step.
-* **`input`** (list of strings): The `input` option selects or overrides default input files (defined by `step_input`) and generate variable `input`. Depending on input options, step process might be executed multiple times with different set of `input` files, with different **file label variables** (list of strings, option `labels`) and **loop variables** (string, option `for_each`.
-* **`step_output`** (list of strings): output from the step, which can be generated from `input`.
-* **`step_depends`** (list of strings): dependent files, which can generated from `input`.
-
 ### Step input
 
 #### Input files
@@ -539,11 +529,9 @@ It is worth noting that
 * It does not matter if `aligned_reads` and `reference_genome` are strings or lists of strings because SoS will flatten nested lists to a single list of filenames.
 * The `input` option tries to expand filenames with wildcard characters (`*` and `?`). This can be very useful for workflows that, for example, regularly scan a directory and process unprocessed files. However, because the value of this step depends on availability of files, the output of `sos show script` and the execution path will be unpredictable, and even wrong if there is no available file during the execution of `sos show script`. Option `dynamic` is required for such input files if they are meant to be determined at runtime.
 
-The step input of a SoS step control how input files are passed to the step process. They should be keyword arguments appended to list of input files.
-
 #### Option `filetype`
 
-Emission options are appended to input file list as comma separated lists. A python parameter syntax is required.
+Input options are appended to input file list as comma separated lists.
 
 Option `filetype` accepts one or more filetypes or a lambda function. For example,
 
