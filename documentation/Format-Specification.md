@@ -611,9 +611,9 @@ will take all input files and sort them by `_R1_` and `_R2_` and by filename. Fo
 `FEB_R1_1.txt FEB_R2_2.txt FEB_R1_2.txt FEB_R2_1.txt` will be sorted as
 `FEB_R1_1.txt FEB_R1_2.txt FEB_R2_1.txt FEB_R2_2.txt` and be sent to step process in two groups `['FEB_R1_1.txt', 'FEB_R2_1.txt']` and `['FEB_R1_2.txt', 'FEB_R2_2.txt']`.
 
-#### Option `labels`
+#### Option `paired_with`
 
-There are cases where the command line options or output directories depends on input filename. SoS allows you to label each filename with one or more variables so that they can be used to produce matched output with input. For example, if you have input files `bam_files` with values
+There are cases where the command line options or output directories depends on input filename. SoS allows you to pair each filename with one or more variables so that they can be used to produce matched output with input. For example, if you have input files `bam_files` with values
 
 ```python
 bam_files = ['case/A1.bam', 'case/A2.bam', 'ctrl/A1.bam', 'ctrl/A2.bam']
@@ -640,13 +640,13 @@ Then, if you are processing these files individually, or in pairs, you can attac
 [step]
 input:
 	bam_files,
-	group_by='pairs', labels=['mutated', 'sample_name']
+	group_by='pairs', paired_with=['mutated', 'sample_name']
 
 run('process ${_input} with variables ${_mutated} and ${_sample_name}')
 
 ```
 
-Here `bam_files` will be passed in pairs with file labels set to variables with `_` prefixed to their names. More specifically,
+Here `bam_files` will be passed in pairs with file paired_with set to variables with `_` prefixed to their names. More specifically,
 
 * Group1: `input = ['case/A1.bam', 'ctrl/A1.bam']`, `_mutated=['case', 'ctrl']`, `_sample_name=['A1', 'A1']`
 * Group2: `input = ['case/A2.bam', 'ctrl/A2.bam']`, `_mutated=['case', 'ctrl']`, `_sample_name=['A2', 'A2']`
@@ -819,7 +819,7 @@ run('''samtools index ${_input} ''')
 
 ```
 
-Note that label and loop variables (options `labels` and `for_each`) can also be used, and
+Note that label and loop variables (options `paired_with` and `for_each`) can also be used, and
 
 ```python
 output: '${_input}.bai'
