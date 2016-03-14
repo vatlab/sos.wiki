@@ -1080,13 +1080,23 @@ the `tophat ...` command.
 
 #### Action `fail_if`
 
-Action `fail_if(expr)` raises an exception (and terminate the execution of the workflow if the exception
+Action `fail_if(expr, msg='')` raises an exception with `msg` (and terminate the execution of the workflow if the exception
 is not caught) if `expr` returns True. This is SoS's version of  CWL's `requirements` feature.
 
 #### Action `warn_if`
 
 Action `warn_if(expr, msg)` yields a warning message `msg` if `expr` is evaluate to be true.
 
+#### Action `check_output`
+
+Action `check_output(cmd, pattern)` execute specified `cmd` and searches specified pattern in its output. The pattern  should be a valid python regular expression (see [Python re module](https://docs.python.org/2/library/re.html), especially the `search` function for details). It raises an exception if the output does not match the pattern. This function is usually used to check the version of command.
+
+For example, action
+ 
+```
+check_output('STAR --version', '2.4.0|2.5.0')
+```
+checks the output of command `STAR --version` and raises an error if it does not contain string `2.4.0` or `2.5.0`.
 
 ## Auxiliary workflow steps
 
