@@ -99,10 +99,10 @@ Here the value of variable `resource_path` and expression `sample_names[0]` are 
 SoS supports nested interpolation, for example
 
 ```python
-'${input[${index}]}'
+'${_input[${index}]}'
 ```
 
-would evalulate `${index}` first and evaluate `${input[?]}` where `?` is the result of `${index}`.
+would evalulate `${index}` first and evaluate `${_input[?]}` where `?` is the result of `${index}`.
 
 SoS will not interpolate a nested expression if it causes an error. For example, if `sigil='[ ]'`, SoS will
 not interpolate `[1]` in `"[['a', 'b', 'c'][1]]"` because `['a', 'b', 'c']1` is not a valid expression.
@@ -125,27 +125,27 @@ that is to say, you can use `: specifier` at the end of the expression to contro
 instead of its long representation `0.3333333333333333`.
 
 SoS also supports string conversion as specified in [Python string format specifier](https://docs.python.org/2/library/string.html#formatspec).
-For example, the `!r` conversion return a properly quoted string so `${'string'!r}` would be `'string'` instead of `string`. `${input!r}` is often preferred to `"${input}"` in cases such as
+For example, the `!r` conversion return a properly quoted string so `${'string'!r}` would be `'string'` instead of `string`. `${_input!r}` is often preferred to `"${_input}"` in cases such as
 
 ```python
 R('''
-read.csv("${input}")
+read.csv("${_input}")
 ''')
 ```
 
-because filenames can contain quotation marks so `read.csv("${input}")` would fail if `input=['filename".txt']`. `read.csv(${input:r})` would work in these cases because it will back quote special characters if needed.
+because filenames can contain quotation marks so `read.csv("${_input}")` would fail if `input=['filename".txt']`. `read.csv(${_input:r})` would work in these cases because it will back quote special characters if needed.
 
 SoS supports `!q` (quoted) conversion that converts filenames to proper filenames that can be safely used in
 shell command. For example, if the name of your input file contains space, e.g. `input=['result/Bon Jovi.txt']`,
 
 ```python
-run('cat ${input}`)
+run('cat ${_input}`)
 ```
 
 would fail because file `result/Bon` in command `cat result/Bon Jovi.txt` does not exist.
 
 ```python
-run('cat ${input!q}`)
+run('cat ${_input!q}`)
 ```
 
 would be translated to shell-recognizable format such as `cat 'result/Bon Jovi.txt'` or `cat result/Bon\ Jovi.txt` and work as expected.
@@ -529,6 +529,9 @@ It is worth noting that
 * It does not matter if `aligned_reads` and `reference_genome` are strings or lists of strings because SoS will flatten nested lists to a single list of filenames.
 * The `input` option tries to expand filenames with wildcard characters (`*` and `?`). This can be very useful for workflows that, for example, regularly scan a directory and process unprocessed files. However, because the value of this step depends on availability of files, the output of `sos show script` and the execution path will be unpredictable, and even wrong if there is no available file during the execution of `sos show script`. Option `dynamic` is required for such input files if they are meant to be determined at runtime.
 
+The input files will be evaluated and form a list of input files. They are by default sent to the step process all at once as varible `_input`, but can also be sent in groups, each time 
+with different `_input`. Here `_input` is a temporary variable that is available only within the step.
+
 #### Option `filetype`
 
 Input options are appended to input file list as comma separated lists.
@@ -579,11 +582,11 @@ input:
 	'file1', 'file2', 'file3', 'file4',
 	group_by='single'
 
-run('echo ${input}')
+run('echo ${_input}')
 
 ```
 
-will execute `run('echo ${input}')` four times, with `input` set to `['file1']`, `['file2']`, `['file3']` and `['file4']` respectively.
+will execute `run('echo ${_input}')` four times, with `input` set to `['file1']`, `['file2']`, `['file3']` and `['file4']` respectively.
 
 Other supported values of `group_by` includes
 
@@ -600,7 +603,7 @@ input:
 	sorted([x for x in fastq_files if '_R2_' in x]),
 	group_by='pairs'
 
-run('echo ${input}')
+run('echo ${_input}')
 
 ```
 
@@ -639,7 +642,7 @@ input:
 	bam_files,
 	group_by='pairs', labels=['mutated', 'sample_name']
 
-run('process ${input} with variables ${_mutated} and ${_sample_name}')
+run('process ${_input} with variables ${_mutated} and ${_sample_name}')
 
 ```
 
@@ -659,7 +662,7 @@ input:
 _mutated = [x.split('/')[0] for x in input]
 _sample_name = [os.path.basename(x).split('.')[0] for x in input]
 
-run('process ${input} with variables ${_mutated} and ${_sample_name}')
+run('process ${_input} with variables ${_mutated} and ${_sample_name}')
 
 ```
 
@@ -682,7 +685,7 @@ input:
 	bam_files,
 	for_each='method'
 
-run('Analyze ${input} with method ${_method}')
+run('Analyze ${_input} with method ${_method}')
 ```
 
 The step process will be executed twice with value of parameter `_method` set to `'method1'` and `'method2'` respectively.
@@ -702,7 +705,7 @@ input:
 	bam_files,
 	for_each=['method', 'parameter']
 
-run('Analyze ${input} with method ${_method} and parameter ${_parameter}')
+run('Analyze ${_input} with method ${_method} and parameter ${_parameter}')
 ```
 
 with parameters
@@ -720,7 +723,7 @@ input:
 	bam_files,
 	for_each='method,parameter'
 
-run('Analyze ${input} with method ${_method} and parameter ${_parameter}')
+run('Analyze ${_input} with method ${_method} and parameter ${_parameter}')
 ```
 
 The process will then be executed twice with parameters
@@ -801,7 +804,7 @@ output:
 The step `output` and `input` are usually specified independently. However, if the output is derived from
 groups of input files, it can be easier for `output` to be derived from `input` files. For example, the following
 step accepts one or more bam files and index them using command `samtools index`. The input files are passed one
-by one so generate multiple `output` files (`'${input}.bai'`). The output of this step is then the collection of
+by one so generate multiple `output` files (`'${_input}.bai'`). The output of this step is then the collection of
 all such output files.
 
 ```python
@@ -810,16 +813,16 @@ input:
 	bamfiles, group_by='single'
 
 output:
-	'${input}.bai'
+	'${_input}.bai'
 
-run('''samtools index ${input} ''')
+run('''samtools index ${_input} ''')
 
 ```
 
 Note that label and loop variables (options `labels` and `for_each`) can also be used, and
 
 ```python
-output: '${input}.bai'
+output: '${_input}.bai'
 ```
 
 is equivalent, but preferred to
@@ -978,8 +981,8 @@ step_input = [x[:-4] for x in step_output]
 
 input: group_by='single'
 
-# create ${input}.bai from ${input}
-run('samtools index ${input}')
+# create ${_input}.bai from ${_input}
+run('samtools index ${_input}')
 
 ```
 
