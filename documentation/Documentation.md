@@ -431,14 +431,31 @@ Here the expression `mouse_reference if workflow_name == 'mouse' else human_refe
 
 ### Nested workflows
 
-SoS also supports nested workflow in which a workflow step execute itself, send its input files to a nested workflow and take the output of the workflow as the output of the step. For example
+SoS also supports nested workflow in which a complete workflow is treated as part of the process of the workflow. The workflow is specified the same way
+as the `workflow` parameter of the command line and supports syntax such as
 
+```
+A            # complete workflow A
+A+B          # A followed by B
+A:5-10       # step 5 to 10 of A
+A_1+B+C      # step 1 of A, followed by B and C
+```
+
+The workflow is assigned to one step of another workflow in the format of `step=workflow`, e.g.
+
+```
+C_1 = A      # workflow A assigned to step 1 of workflow C
+D = A + B    # workflow D (no index, so only one step) is A plus B
+```
+
+In its simplest form, nested workflow allows you to define another workflow from existing ones. For example, 
 
 ```python
 [default=align+call]
 ```
 
 define a nested workflow that combines workflows `align` and `call` so that the workflow will by default execute two workflows, but can also execute one of them.
+
 
 Nested workflow also allows you to define multiple mini-workflows and connect them freely. For example
 
@@ -452,6 +469,20 @@ Nested workflow also allows you to define multiple mini-workflows and connect th
 ```
 
 defines workflows `d` that will execute steps `d_1`, `a_1`, `a_2`, `b_0`, `d_2`,  `a_1`, `a_2`. `c_1`.
+
+A SoS step with nested workflow has its own `input`, `output`, and `step` (see later sections) and the nested workflow (excluding global and parameter sections) 
+are executed after the step process. This power machanism allows the nested workflow to be executed multiple times, for example
+
+```
+[a=b]
+parameters = range(20)
+input: 'some.txt', for_each='parameters'
+output: '${_input}_${_parameters}.res'
+
+```
+
+would execute the complete workfloe `b` 20 times each with different parameter. 
+
 
 ## Workflow steps
 
