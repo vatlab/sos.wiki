@@ -472,8 +472,7 @@ Nested workflow also allows you to define multiple mini-workflows and connect th
 
 defines workflows `d` that will execute steps `d_1`, `a_1`, `a_2`, `b_0`, `d_2`,  `a_1`, `a_2`. `c_0`.
 
-A SoS step with nested workflow has its own `input`, `output`, and `step` (see later sections) and the nested workflow (excluding global and parameter sections) 
-are executed after the step process. This power machanism allows the nested workflow to be executed multiple times, for example
+A SoS step with nested workflow has its own `input`, `output`, and `step` (see later sections) and the nested workflow (excluding global and parameter sections) are executed after the step process. This powerful mechanism allows the nested workflow to be executed multiple times, for example
 
 ```
 [a=b]
@@ -483,7 +482,7 @@ output: '${_input}_${_parameters}.res'
 
 ```
 
-would execute the complete workfloe `b` 20 times each with different parameter. 
+would execute the complete workflow `b` 20 times each with a different parameter. Similarly you can let the nested workflow process groups of input files.
 
 
 ## Workflow steps
