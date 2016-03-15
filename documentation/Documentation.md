@@ -4,7 +4,6 @@ Specification of SoS format version 1.0
 
 * **Script**: A SoS script that defines one or more workflows
 * **Workflow**: A sequence of processes that can be executed to complete certain task.
-* **Subworkflow**: A workflow that is considered as one step of a parent workflow.
 * **Step**: A step of a workflow that perform one piece of the workflow. 
 * **Step options**: Options of the step that assist the definition of the workflow.
 * **Step input**: Specifies the input files of the step
@@ -36,8 +35,8 @@ input          = "input", ":", [expressions], [",", options], NEWLINE
 output         = "output", ":", [expressions], [",", options], NEWLINE
 depends        = "depends", ":", [expressions], [",", options], NEWLINE
 runtime        = "runtime", ":",  [options], NEWLINE
-names          = name, ["=", subworkflow], {",", name, ["=", subworkflow}
-subworkflow    = name, {"+", name} 
+names          = name, ["=", workflow], {",", name, ["=", workflow}
+workflow       = name, {"+", name} 
 expressions    = expression, {",", expression}
 options        = option, {"," option}
 option         = name "=", expression
@@ -431,23 +430,36 @@ run('''... ${reference}... ''')
 
 Here the expression `mouse_reference if workflow_name == 'mouse' else human_reference` returns `mouse_reference` if the workflow `mouse` is executed, and `human_reference` otherwise.
 
-### Nested workflows
+### Sub-workflow
 
-SoS also supports nested workflow in which a complete workflow is treated as part of the process of the workflow. The workflow is specified the same way
-as the `workflow` parameter of the command line and supports syntax such as
+Although workflows are defined separately with all their steps, they do not have to be executed separately and/or in their entirety. A `subworkflow` refers to a workflow that is defined from one or more steps from one or more existing workflows. It is specified using syntax 
+
+```
+subworkflow        : subworkflow, ["+", subworkflow]
+subworkflow        : workflow, [":", ["-", step, "-"]]
+```
+
+For example
 
 ```
 A            # complete workflow A
 A+B          # A followed by B
 A:5-10       # step 5 to 10 of A
+A:-10        # up to step 10 of A
 A_1+B+C      # step 1 of A, followed by B and C
 ```
 
+This syntax can be used from the command line or used to define nested workflow inside the SoS script.
+
+### Nested workflows
+
+SoS also supports nested workflow in which a complete workflow is treated as part of the process of the workflow.
 The workflow is assigned to one step of another workflow in the format of `step=workflow`, e.g.
 
 ```
-C_1 = A      # workflow A assigned to step 1 of workflow C
-D = A + B    # workflow D (no index, so only one step) is A plus B
+C_1 = A        # workflow A assigned to step 1 of workflow C
+D = A + B      # workflow D (no index, so only one step) is A plus B
+E = D:-10 + C  # workflow E consist of up to step 10 of D and workflow C
 ```
 
 In its simplest form, nested workflow allows you to define another workflow from existing ones. For example, 
@@ -484,6 +496,13 @@ output: '${_input}_${_parameters}.res'
 
 would execute the complete workflow `b` 20 times each with a different parameter. Similarly you can let the nested workflow process groups of input files.
 
+Finally, if all or part of a nested work is defined in another script, you can specify it using the `source` step option. For example, the following step defines a pipeline `default` that combined two workflows defined in `call.sos` and `align.sos`. Note that only the steps of the workflows are included and parameters need to be included in the `parameters` section, if needed.
+
+```
+[parameters : source=["call.sos", "align.sos"]]
+[default=call+align : source=["call.sos", "align.sos"]]
+
+```
 
 ## Workflow steps
 
@@ -559,6 +578,22 @@ input: aligned
 #### Option `target`
 
 This option turns the step into an [auxillary step](Format-Specification#auxiliary-workflow-steps-and-makefile-style-dependency-rules) that is not part of the workflow but will be called if the target file is not required but does not exist.
+
+#### Option `source`
+
+This option accepts name (and complete path if needed) of one or more SoS scripts and import specified steps from it to build a [nested workflow](#nested-workflow). For example,
+
+```
+[myworflow=A+B : source="AB.sos"]
+```
+
+defines a nested workflow with workflow `A` and/or `B` defined in `AB.sos`. This nested workflow only consists of definitions of workflow `A` and `B`, if you also need to include `parameters` from `AB.sos`, use
+
+```
+[parameters : source="AB.sos"]
+```
+
+Global definitions of `AB.sos` cannot be included. They should be defined in a separate Python script and be imported by both SoS scripts.
 
 ### Description of step
 The first comment block after the section head (`[]`) is the description of the section and will be displayed in the output of command `sos show script`.
