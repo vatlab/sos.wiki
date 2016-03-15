@@ -432,14 +432,7 @@ Here the expression `mouse_reference if workflow_name == 'mouse' else human_refe
 
 ### Sub-workflow
 
-Although workflows are defined separately with all their steps, they do not have to be executed separately and/or in their entirety. A `subworkflow` refers to a workflow that is defined from one or more steps from one or more existing workflows. It is specified using syntax 
-
-```
-subworkflow        : subworkflow, ["+", subworkflow]
-subworkflow        : workflow, [":", ["-", step, "-"]]
-```
-
-For example
+Although workflows are defined separately with all their steps, they do not have to be executed separately and/or in their entirety. A `subworkflow` refers to a workflow that is defined from one or more steps from one or more existing workflows. It is specified using syntax `workflow[:steps]+workflow[:step]`. For example
 
 ```
 A            # complete workflow A
@@ -449,16 +442,16 @@ A:-10        # up to step 10 of A
 A_1+B+C      # step 1 of A, followed by B and C
 ```
 
-This syntax can be used from the command line or used to define nested workflow inside the SoS script.
+This syntax can be used from the command line (option `workflow`) or used to define nested workflow inside the SoS script.
 
 ### Nested workflows
 
-SoS also supports nested workflow in which a complete workflow is treated as part of the process of the workflow.
+SoS also supports nested workflow in which a complete workflow is treated as part of a step process.
 The workflow is assigned to one step of another workflow in the format of `step=workflow`, e.g.
 
 ```
 C_1 = A        # workflow A assigned to step 1 of workflow C
-D = A + B      # workflow D (no index, so only one step) is A plus B
+D = A + B      # workflow D (no index, so only one step is allowed) is A plus B
 E = D:-10 + C  # workflow E consist of up to step 10 of D and workflow C
 ```
 
@@ -469,7 +462,6 @@ In its simplest form, nested workflow allows you to define another workflow from
 ```
 
 define a nested workflow that combines workflows `align` and `call` so that the workflow will by default execute two workflows, but can also execute one of them as separate workflows `align` and `call`.
-
 
 Nested workflow also allows you to define multiple mini-workflows and connect them freely. For example
 
@@ -482,7 +474,7 @@ Nested workflow also allows you to define multiple mini-workflows and connect th
 [d_2=a+c]
 ```
 
-defines workflows `d` that will execute steps `d_1`, `a_1`, `a_2`, `b_0`, `d_2`,  `a_1`, `a_2`. `c_0`.
+defines workflows `d` that will execute steps `d_1`, `a_1`, `a_2`, `b_0`, `d_2`,  `a_1`, `a_2`, and `c_0`.
 
 A SoS step with nested workflow has its own `input`, `output`, and `step` (see later sections) and the nested workflow (excluding global and parameter sections) are executed after the step process. This powerful mechanism allows the nested workflow to be executed multiple times, for example
 
