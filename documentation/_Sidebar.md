@@ -47,7 +47,7 @@
         - [Action `check_command`](Documentation#action-check_command)
         - [Action `fail_if`](Documentation#action-fail_if)
         - [Action `warn_if`](Documentation#action-warn_if)
-        - [Action `check_output`](Documentation#action-check_output)
+        - [Action `search_output`](Documentation#action-search_output)
 - [Auxiliary workflow steps](Documentation#auxiliary-workflow-steps)
 - [Execution of workflows](Documentation#execution-of-workflows)
 
