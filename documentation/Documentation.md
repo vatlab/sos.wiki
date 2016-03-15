@@ -1087,14 +1087,14 @@ is not caught) if `expr` returns True. This is SoS's version of  CWL's `requirem
 
 Action `warn_if(expr, msg)` yields a warning message `msg` if `expr` is evaluate to be true.
 
-#### Action `check_output`
+#### Action `search_output`
 
-Action `check_output(cmd, pattern)` execute specified `cmd` and searches specified pattern in its output. `pattern`  should be one or a list of python regular expressions (see [Python re module](https://docs.python.org/2/library/re.html), especially the `search` function for details). It raises an exception if the output does not match any of the patterns. This function is usually used to check the version of command.
+Action `search_output(cmd, pattern)` execute specified `cmd` and searches specified pattern in its output. `pattern`  should be one or a list of python regular expressions (see [Python re module](https://docs.python.org/2/library/re.html), especially the `search` function for details). It raises an exception if the output does not match any of the patterns. This function is usually used to check the version of command.
 
 For example, action
  
 ```
-check_output('STAR --version', ['2.4.0', '2.5.0'])
+search_output('STAR --version', ['2.4.0', '2.5.0'])
 ```
 checks the output of command `STAR --version` and raises an error if it does not contain string `2.4.0` or `2.5.0`.
 
