@@ -456,7 +456,7 @@ In its simplest form, nested workflow allows you to define another workflow from
 [default=align+call]
 ```
 
-define a nested workflow that combines workflows `align` and `call` so that the workflow will by default execute two workflows, but can also execute one of them.
+define a nested workflow that combines workflows `align` and `call` so that the workflow will by default execute two workflows, but can also execute one of them as separate workflows `align` and `call`.
 
 
 Nested workflow also allows you to define multiple mini-workflows and connect them freely. For example
@@ -470,7 +470,7 @@ Nested workflow also allows you to define multiple mini-workflows and connect th
 [d_2=a+c]
 ```
 
-defines workflows `d` that will execute steps `d_1`, `a_1`, `a_2`, `b_0`, `d_2`,  `a_1`, `a_2`. `c_1`.
+defines workflows `d` that will execute steps `d_1`, `a_1`, `a_2`, `b_0`, `d_2`,  `a_1`, `a_2`. `c_0`.
 
 A SoS step with nested workflow has its own `input`, `output`, and `step` (see later sections) and the nested workflow (excluding global and parameter sections) 
 are executed after the step process. This power machanism allows the nested workflow to be executed multiple times, for example
