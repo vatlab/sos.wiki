@@ -1249,7 +1249,7 @@ that paradigm.
 
 Logically speaking, for a given script and pipeline, SoS will
 
-* Evaluate global variables in the order that they are specified (defined before the first section)
+* Evaluate global process defined before the first section
 * Evaluate parameters with either command line input or their default values
 * Evaluate the rest of steps in numeric order
 
