@@ -4,6 +4,7 @@ Specification of SoS format version 1.0
 
 * **Script**: A SoS script that defines one or more workflows
 * **Workflow**: A sequence of processes that can be executed to complete certain task.
+* **Subworkflow**: A workflow that is considered as one step of a parent workflow.
 * **Step**: A step of a workflow that perform one piece of the workflow. 
 * **Step options**: Options of the step that assist the definition of the workflow.
 * **Step input**: Specifies the input files of the step
@@ -35,7 +36,8 @@ input          = "input", ":", [expressions], [",", options], NEWLINE
 output         = "output", ":", [expressions], [",", options], NEWLINE
 depends        = "depends", ":", [expressions], [",", options], NEWLINE
 runtime        = "runtime", ":",  [options], NEWLINE
-names          = name, {",", name}
+names          = name, ["=", subworkflow], {",", name, ["=", subworkflow}
+subworkflow    = name, {"+", name} 
 expressions    = expression, {",", expression}
 options        = option, {"," option}
 option         = name "=", expression
