@@ -488,7 +488,7 @@ output: '${_input}_${_parameters}.res'
 
 would execute the complete workflow `b` 20 times each with a different parameter. Similarly you can let the nested workflow process groups of input files.
 
-Finally, if all or part of a nested work is defined in another script, you can specify it using the `source` step option. For example, the following step defines a pipeline `default` that combined two workflows defined in `call.sos` and `align.sos`. Note that only the steps of the workflows are included and parameters need to be included in the `parameters` section, if needed.
+Finally, if all or part of a nested work is defined in another script, you can specify it using the `source` step option. For example, the following step defines a pipeline `default` that combined two workflows defined in `call.sos` and `align.sos`. Note that only the steps of the workflows are included and parameters need to be included in the `parameters` section, if needed. The global process in `call.sos` and `align.sos` will always be included.
 
 ```
 [parameters : source=["call.sos", "align.sos"]]
@@ -579,13 +579,13 @@ This option accepts name (and complete path if needed) of one or more SoS script
 [myworflow=A+B : source="AB.sos"]
 ```
 
-defines a nested workflow with workflow `A` and/or `B` defined in `AB.sos`. This nested workflow only consists of definitions of workflow `A` and `B`, if you also need to include `parameters` from `AB.sos`, use
+defines a nested workflow with workflow `A` and/or `B` defined in `AB.sos`. This nested workflow only consists of global process and definitions of workflow `A` and `B`, if you also need to include `parameters` from `AB.sos`, use
 
 ```
 [parameters : source="AB.sos"]
 ```
 
-Global definitions of `AB.sos` cannot be included. They should be defined in a separate Python script and be imported by both SoS scripts.
+Note that the global process of the source SoS script will always be executed before any of the steps defined in that script.
 
 ### Description of step
 The first comment block after the section head (`[]`) is the description of the section and will be displayed in the output of command `sos show script`.
