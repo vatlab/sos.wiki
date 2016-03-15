@@ -15,6 +15,7 @@
     - [Single workflow](Documentation#single-workflow)
     - [Multiple workflows](Documentation#multiple-workflows)
     - [Shared workflow steps](Documentation#shared-workflow-steps)
+    - [Nested workflows](Documentation#nested-workflows)
 - [Workflow steps](Documentation#workflow-steps)
     - [Step options](Documentation#step-options)
         - [Option `skip`](Documentation#option-skip)
