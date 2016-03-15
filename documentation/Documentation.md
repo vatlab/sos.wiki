@@ -432,13 +432,13 @@ Here the expression `mouse_reference if workflow_name == 'mouse' else human_refe
 
 ### Sub-workflow
 
-Although workflows are defined separately with all their steps, they do not have to be executed separately and/or in their entirety. A `subworkflow` refers to a workflow that is defined from one or more steps from one or more existing workflows. It is specified using syntax `workflow[:steps]+workflow[:step]`. For example
+Although workflows are defined separately with all their steps, they do not have to be executed separately and/or in their entirety. A `subworkflow` refers to a workflow that is defined from one or more steps from one or more existing workflows. It is specified using syntax `workflow[_steps]+workflow[_step]` where can be `,` separated lists of `n` (step `n`), `-n` (up to `n`), `n-m` (step `n` to `m`) and `m-` (from `m`). For example
 
 ```
 A            # complete workflow A
 A+B          # A followed by B
-A:5-10       # step 5 to 10 of A
-A:-10        # up to step 10 of A
+A_5-10       # step 5 to 10 of A
+A_-10        # up to step 10 of A
 A_1+B+C      # step 1 of A, followed by B and C
 ```
 
