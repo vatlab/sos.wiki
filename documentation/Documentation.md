@@ -429,6 +429,30 @@ run('''... ${reference}... ''')
 
 Here the expression `mouse_reference if workflow_name == 'mouse' else human_reference` returns `mouse_reference` if the workflow `mouse` is executed, and `human_reference` otherwise.
 
+### Nested workflows
+
+SoS also supports nested workflow in which a workflow step execute itself, send its input files to a nested workflow and take the output of the workflow as the output of the step. For example
+
+
+```python
+[default=align+call]
+```
+
+define a nested workflow that combines workflows `align` and `call` so that the workflow will by default execute two workflows, but can also execute one of them.
+
+Nested workflow also allows you to define multiple mini-workflows and connect them freely. For example
+
+```python
+[a_1]
+[a_2]
+[b]
+[c]
+[d_1=a+b]
+[d_2=a+c]
+```
+
+defines workflows `d` that will execute steps `d_1`, `a_1`, `a_2`, `b_0`, `d_2`,  `a_1`, `a_2`. `c_1`.
+
 ## Workflow steps
 
 Although no item is required for a SoS step, a complete SoS step can have the following form
