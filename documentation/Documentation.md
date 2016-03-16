@@ -443,7 +443,7 @@ A_-10          # up to step 10 of A
 
 **The global and parameters steps will always be executed before a subworkflow** even if only one step of a workflow is specified. This ensure that the subworkflow will be executed with proper global definition and user provided parameter.
 
-### Combined workflows
+### Combined workflow
 
 You can also combine subworkflows to execute multiple workflows one after another. For example,
 
@@ -453,7 +453,7 @@ A_0 + B        # step 0 of A, followed by B
 A_-50 + B + C  # up to step 50 of workflow A, followed by B, and C
 ```
 
-This syntax can be used from the command line (option `workflow`) or used to define [nested workflows](#nested-workflows) inside the SoS script. Again, the global and parameters steps of each subworkflow will be executed before them. For example,
+This syntax can be used from the command line (option `workflow`) or used to define [nested workflows](#nested-workflow) inside the SoS script. Again, the global and parameters steps of each subworkflow will be executed before them. For example,
 
 ```python
 A_0 + B
@@ -461,7 +461,7 @@ A_0 + B
 
 will execute global process of `A`, parameters step of `A` (with command line arguments), step `0` of `A`, global process of `B`, parameters step of `B` (with command line argument), all steps of `B`. Command line arguments might be used multiple times and SoS is not be able to identify misspecified (and thus unused) arguments in this case. Note that the combined workflow might work differently from when they are executed individually (e.g. default input of `B` is changed from empty to output of `A_0`), and it is up to the user to resolve conflicts between them (e.g. the same parameters with different types might be used in the pipelines). Running a combined workflow in dryrun mode is always a good idea to test it.
 
-### Nested workflows
+### Nested workflow
  
 SoS also supports nested workflow in which a complete workflow is treated as part of a step process.
 The workflow is assigned to one step of another workflow in the format of `step=workflow`, e.g.
