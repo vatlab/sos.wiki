@@ -241,8 +241,10 @@ You can execute any Python statements before the definition of any SoS step. The
 
 In addition to user-defined global variables, SoS defines the following variables before any variables are defined
 
-* `WORKFLOW` (constant string): name of the workflow being executed
-* `HOME` (constant string): home directory
+* **`SOS_VERSION`**: version of SoS command.
+* **`SOS_PYTHON_VERSION`**: version of python interpreter that SoS uses, which is a tuple such as `(2, 7, 3)`.
+
+Variable `SOS_PYTHON_VERSION` is useful because SoS can be compiled with different versions of python2 and python3, which supports slightly (sometimes greatly) different syntax. Although **it is strongly advised that users should not use python2 or python3-specific statements within SoS**, this variable allows users to write SoS scripts for different flavors of SoS.  
 
 ## Command line options
 
@@ -416,11 +418,11 @@ or
 ```
 
 In the last case, step defined by `[*_30,fly_40]` will be expanded to ``mouse_30``, ``human_30``, ``fly_30``, and ``fly_50`` and will be executed twice for the `fly` workflow. Note that
-workflow steps can use variable `workflow_name` to act (slightly) differently for different workflows. For example,
+workflow steps can use variable `_step.name` to act (slightly) differently for different workflows. For example,
 
 ```python
 [mouse_20,human_20]
-reference = mouse_reference if workflow_name == 'mouse' else human_reference
+reference = mouse_reference if _step.name == 'mouse' else human_reference
 
 input: fasta_files
 depends: reference
@@ -428,7 +430,7 @@ depends: reference
 run('''... ${reference}... ''')
 ```
 
-Here the expression `mouse_reference if workflow_name == 'mouse' else human_reference` returns `mouse_reference` if the workflow `mouse` is executed, and `human_reference` otherwise.
+Here the expression `mouse_reference if _step.name == 'mouse' else human_reference` returns `mouse_reference` if the workflow `mouse` is executed, and `human_reference` otherwise.
 
 ### Subworkflow
 
