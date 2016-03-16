@@ -9,7 +9,7 @@ Specification of SoS format version 1.0
 * **Step input**: Specifies the input files of the step
 * **Step output**: Specifies the output files of the step
 * **Step dependencies**: Specifies the files that are required by the step
-* **Runtime options**: Specifies the runtime environment and requirement of the step
+* **Runtime options**: Specifies the runtime environment and requirements of the step
 * **Step process**: The process that a step executes to complete specified work, specified as one or more Python statements.
 * **Action**: SoS or user-defined Python function that can be called by step process.
 
