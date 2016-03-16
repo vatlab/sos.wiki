@@ -881,7 +881,7 @@ input: 'input/*.fasta'
 ```
 
 The problem is that no file or a wrong set files might exist during the planing stage so SoS might skip this step or start the step
-with a wrong set of files. To address this problem, you can declare the input of this step as `**dynamic**` by passing option
+with a wrong set of files. To address this problem, you can declare the input of this step as **dynamic** by passing option
 `dynamic=True` to it,
 
 ```python
