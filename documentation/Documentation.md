@@ -954,7 +954,7 @@ output: 'results/*.bam'
 
 SoS might think this step does not produce any output if there is currently no `*.bam` file under directory
 `results`. Subsequent steps that depend on this output might also fail. To address this problem, you can
-declare the output of this step as `**dynamic**` by adding option `dynamic=True` to the output files,
+declare the output of this step as **dynamic** by adding option `dynamic=True` to the output files,
 
 ```python
 output: 'results/*.bam', dynamic=True
@@ -1010,7 +1010,7 @@ If the step process will be repeated (using input options `group_by` or `for_eac
 
 Default to `False`.
 
-The step process can only be executed by one instance of SoS. All other SoS instances will wait until one instance complete this step. Option `blocking=True` should be used for processes such as the creation of index and downloading of resources.
+The step process can only be executed by one instance of SoS. All other SoS instances will wait until one instance complete this step. Option `blocking=True` should be used for processes such as the creation of file index and downloading of resources.
 
 The following figure summarizes the effect of `input`
 and `output` options and input options `group_by` and `for_each` on the flow
@@ -1089,7 +1089,7 @@ def my_action(parameters):
 	return 1
 ```
 
-`run_mode='run')` can also be `run_mode=('dryrun', 'run')` or `run_mode=('dryrun')` indicating in which mode the function will be executed (instead of returnning 0 directly).
+`run_mode='run')` can also be `run_mode=('dryrun', 'run')` or `run_mode=('dryrun')` indicating in which mode the function will be executed (instead of returning 0 directly).
 
 
 #### Action `run` and `bash`
