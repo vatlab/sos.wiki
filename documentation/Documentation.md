@@ -300,7 +300,7 @@ In cases where there is no suitable default values and/or command line arguments
 cutoff = int
 ```
 
-This will force the users to provide an integer to this parameter. You can do the same for lists but SoS assumes that you need a list of strings. For example, the following definition
+This will force the users to provide an integer to this parameter. You can do the same for lists but SoS assumes that you need a **list of strings**. For example, the following definition
 
 ```python
 # input bam files
@@ -335,7 +335,7 @@ Workflows specified in this way is the `default` step and actually called `defau
 [mapping_100]
 ```
 
-Because the SoS script defines only one workflow (`mapping`), you do not have to specify the name of workflow from SoS command
+Because this SoS script defines only one workflow (`mapping`), you do not have to specify the name of workflow from SoS command
 
 ```bash
 sos run myscript.sos --input input1.fasta
@@ -441,7 +441,7 @@ A_50-          # step 50 up
 A_-10          # up to step 10 of A
 ```
 
-You can also combined subworkflows so that you can execute multiple workflows one after another. For example,
+You can also combine subworkflows so that you can execute multiple workflows one after another. For example,
 
 ```
 A + B          # workflow A, followed by B
