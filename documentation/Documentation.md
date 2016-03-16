@@ -430,20 +430,26 @@ run('''... ${reference}... ''')
 
 Here the expression `mouse_reference if workflow_name == 'mouse' else human_reference` returns `mouse_reference` if the workflow `mouse` is executed, and `human_reference` otherwise.
 
-### Sub-workflow
+### Subworkflow and combined workflows
 
-Although workflows are defined separately with all their steps, they do not have to be executed separately and/or in their entirety. A `subworkflow` refers to a workflow that is defined from one or more steps from one or more existing workflows. It is specified using syntax `workflow[_steps]+workflow[_step]` where step can be `n` (step `n`), `-n` (up to `n`), `n-m` (step `n` to `m`) and `m-` (from `m`). For example
+Although workflows are defined separately with all their steps, they do not have to be executed in their entirety. A `subworkflow` refers to a workflow that is defined from one or more steps of an existing workflows. It is specified using syntax `workflow[_steps]` where step can be `n` (step `n`), `-n` (up to `n`), `n-m` (step `n` to `m`) and `m-` (from `m`). For example
 
 ```
-A            # complete workflow A
-A+B          # A followed by B
-A_5-10       # step 5 to 10 of A
-A_5+A_50-    # step 5 and 50 up
-A_-10        # up to step 10 of A
-A_1+B+C      # step 1 of A, followed by B and C
+A              # complete workflow A
+A_5-10         # step 5 to 10 of A
+A_50-          # step 50 up
+A_-10          # up to step 10 of A
 ```
 
-This syntax can be used from the command line (option `workflow`) or used to define nested workflow inside the SoS script.
+You can also combined subworkflows so that you can execute multiple workflows one after another. For example,
+
+```
+A + B          # workflow A, followed by B
+A_0 + B        # step 0 of A, followed by B
+A_-50 + B + C  # up to step 50 of workflow A, followed by B, and C
+```
+
+This syntax can be used from the command line (option `workflow`) or used to define [nested workflows](#nested-workflows) inside the SoS script. Note that **the global and parameters steps will be executed before each subworkflow** even if only one step of a workflow is specified or if two workflows from the same file are combined. This is why the global step should only contain variable and function definitions, not any statement.
 
 ### Nested workflows
 
