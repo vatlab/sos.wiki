@@ -515,6 +515,8 @@ Finally, if all or part of a nested work is defined in another script, you can s
 [default=call+align : source=["call.sos", "align.sos"]]
 ```
 
+The global and parameters steps of the current sos script and from `call.sos` and `align.sos` will be executed before `default`, `call` and `align` pipelines, respectively.
+
 ## Workflow steps
 
 Although no item is required for a SoS step, a complete SoS step can have the following form
