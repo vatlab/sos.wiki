@@ -495,12 +495,10 @@ output: '${_input}_${_parameters}.res'
 
 would execute the complete workflow `b` 20 times each with a different parameter. Similarly you can let the nested workflow process groups of input files.
 
-Finally, if all or part of a nested work is defined in another script, you can specify it using the `source` step option. For example, the following step defines a pipeline `default` that combined two workflows defined in `call.sos` and `align.sos`. Note that only the steps of the workflows are included and parameters need to be included in the `parameters` section, if needed. The global process in `call.sos` and `align.sos` will always be included.
+Finally, if all or part of a nested work is defined in another script, you can specify it using the `source` step option. For example, the following step defines a pipeline `default` that combined two workflows defined in `call.sos` and `align.sos`. Because the global and parameters steps of the two workflows will be included automatically, you will able to specify additional command line parameters for the nested workflows.
 
 ```
-[parameters : source=["call.sos", "align.sos"]]
 [default=call+align : source=["call.sos", "align.sos"]]
-
 ```
 
 ## Workflow steps
