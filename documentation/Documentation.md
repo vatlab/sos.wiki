@@ -592,7 +592,7 @@ input: aligned
 
 ```
 
-#### Option `target`
+#### Option `target` (Not implemented)
 
 This option turns the step into an [auxillary step](Format-Specification#auxiliary-workflow-steps-and-makefile-style-dependency-rules) that is not part of the workflow but will be called if the target file is not required but does not exist.
 
@@ -889,7 +889,7 @@ This example also shows a trick on providing consistent input for later steps. W
 called `merged.fasta`. Statement `fasta_files = _step.output`  will save output to vaiable `fasta_files` so that the following
 steps will always get `fasta_files` with a single file.
 
-#### Option `dynamic`
+#### Option `dynamic` (Not implemented)
 
 In order to determine the best execution strategy, SoS evaluates all expressions for all steps before the execution of a workflow to figure
 out input and output of steps. This works most of the time but sometimes the input of a step can only be determined at runtime. For example,
@@ -963,7 +963,7 @@ output: [x + '.bai' for x in bamfiles]
 ```
 for this particular example.
 
-#### Option `dynamic`
+#### Option `dynamic` (Not implemented)
 
 Similar to the cases with [dynamic input files](#dynamically-determined-input-files-option-dynamic), the
 output of some steps could also not be determined beforehand. For example, with
@@ -1199,7 +1199,7 @@ search_output('STAR --version', ['2.4.0', '2.5.0'])
 ```
 checks the output of command `STAR --version` and raises an error if it does not contain string `2.4.0` or `2.5.0`.
 
-## Auxiliary workflow steps
+## Auxiliary workflow steps (Not implemented)
 
 Auxiliary steps are special steps that are used only when a target is needed but not available. Such steps are defined in the format of
 
