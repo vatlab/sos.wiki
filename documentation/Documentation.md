@@ -930,7 +930,7 @@ run('''samtools index ${_input} ''')
 
 ```
 
-Note that label and loop variables (options `paired_with` and `for_each`) can also be used, and
+Note that label and loop variables (variables in options `paired_with` and `for_each`) can also be used, and
 
 ```python
 output: '${_input}.bai'
