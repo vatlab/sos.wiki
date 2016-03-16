@@ -5,7 +5,7 @@ Specification of SoS format version 1.0
 * **Script**: A SoS script that defines one or more workflows
 * **Workflow**: A sequence of processes that can be executed to complete certain task.
 * **Step**: A step of a workflow that perform one piece of the workflow. 
-* **Step options**: Options of the step that assist the definition of the workflow.
+* **Step options**: Options of the step that assist the definition of the workflow.ƒsource
 * **Step input**: Specifies the input files of the step
 * **Step output**: Specifies the output files of the step
 * **Step dependencies**: Specifies the files that are required by the step
@@ -581,16 +581,10 @@ This option turns the step into an [auxillary step](Format-Specification#auxilia
 This option accepts name (and complete path if needed) of one or more SoS scripts and import specified steps from it to build a [nested workflow](#nested-workflow). For example,
 
 ```
-[myworflow=A+B : source="AB.sos"]
+[myworkflow=A+B : source="AB.sos"]
 ```
 
-defines a nested workflow with workflow `A` and/or `B` defined in `AB.sos`. This nested workflow only consists of global process and definitions of workflow `A` and `B`, if you also need to include `parameters` from `AB.sos`, use
-
-```
-[parameters : source="AB.sos"]
-```
-
-Note that the global process of the source SoS script will always be executed before any of the steps defined in that script.
+defines a nested workflow with workflow `A` and/or `B` defined in `AB.sos`. The nested workflow is a combination of two workflows `A` and `B` with their own global and parameters sections. 
 
 ### Description of step
 The first comment block after the section head (`[]`) is the description of the section and will be displayed in the output of command `sos show script`.
