@@ -317,7 +317,7 @@ A SoS script can specify one or more workflows. Each workflow consists of one or
 
 ### Single workflow
 
-A single pipeline can be specified without a name in a SoS script. For example, the following sections specify a pipeline with four steps `5`, `10`, `20`, and `100`.
+A single workflow can be specified without a name in a SoS script. For example, the following sections specify a workflow with four steps `5`, `10`, `20`, and `100`.
 As you can see, the workflow steps can be specified in any order and do not have to be consecutive (which is actually preferred because it allows easy insertion of extra steps).
 
 ```
@@ -461,7 +461,9 @@ This syntax can be used from the command line (option `workflow`) or used to def
 A_0 + B
 ```
 
-will execute global process of `A`, parameters step of `A` (with command line arguments), step `0` of `A`, global process of `B`, parameters step of `B` (with command line argument), all steps of `B`. Command line arguments might be used multiple times and SoS is not be able to identify misspecified (and thus unused) arguments in this case. Note that the combined workflow might work differently from when they are executed individually (e.g. default input of `B` is changed from empty to output of `A_0`), and it is up to the user to resolve conflicts between them (e.g. the same parameters with different types might be used in the pipelines). Running a combined workflow in dryrun mode is always a good idea to test it.
+will execute global process of `A`, parameters step of `A` (with command line arguments), step `0` of `A`, global process of `B`, parameters step of `B` (with command line argument), all steps of `B`. Command line arguments might be used multiple times and SoS is not be able to identify misspecified (and thus unused) arguments in this case.
+
+It is worth noting that combined workflow might work differently from when they are executed individually (e.g. default input of `B` is changed from empty to output of `A_0`), and it is up to the user to resolve conflicts between them (e.g. the same parameters with different types might be used in the workflows). Running a combined workflow in `dryrun` mode is always a good idea to test complex workflows.
 
 ### Nested workflow
  
@@ -511,13 +513,13 @@ output: '${_input}_${_parameters}.res'
 
 would execute the complete workflow `b` 20 times each with a different parameter. Similarly you can let the nested workflow process groups of input files.
 
-Finally, if all or part of a nested work is defined in another script, you can specify it using the `source` step option. For example, the following step defines a pipeline `default` that combined two workflows defined in `call.sos` and `align.sos`. Because the global and parameters steps of the two workflows will be included automatically, you will able to specify additional command line parameters for the nested workflows.
+Finally, if all or part of a nested work is defined in another script, you can specify it using the `source` step option. For example, the following step defines a `default` workflow that combined two workflows defined in `call.sos` and `align.sos`. Because the global and parameters steps of the two workflows will be included automatically, you will able to specify additional command line parameters for the nested workflows.
 
 ```
 [default=call+align : source=["call.sos", "align.sos"]]
 ```
 
-The global and parameters steps of the current sos script and from `call.sos` and `align.sos` will be executed before `default`, `call` and `align` pipelines, respectively.
+The global and parameters steps of the current sos script and from `call.sos` and `align.sos` will be executed before `default`, `call` and `align` workflows, respectively.
 
 ## Workflow steps
 
@@ -1092,8 +1094,7 @@ in different `run_mode`. For example,
 * Most SoS actions return 0 directly in `dryrun` mode.
 * Some SoS actions such as `check_command` work in both `run` and `dryrun` mode so that you can check if you script can be executed by running it in dryrun mode.
 
-Because SoS executes all step processes in dryrun mode for the planning of large pipelines, **it is important to enclose data processing steps in SoS actions**. 
-Otherwise these python statement might be executed multiple times.
+Because SoS executes all step processes in dryrun mode for the planning of large workflows, **it is important to enclose data processing steps in SoS actions**. Otherwise these python statement might be executed multiple times.
 
 It is easy to define your own actions. All you need to do is to define a function and decorate it with a `SoS_Action` decorator. For example
 
@@ -1264,7 +1265,7 @@ that paradigm.
 
 ## Execution of workflows
 
-Logically speaking, for a given script and pipeline, SoS will
+Logically speaking, for a given script and workflow, SoS will
 
 * Evaluate global process defined before the first section
 * Evaluate parameters with either command line input or their default values
