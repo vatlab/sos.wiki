@@ -596,7 +596,7 @@ The first comment block after the section head (`[]`) is the description of the 
 The input of SoS step follows the following rules:
 
 * **the input of a SoS step is by default the output of the previous step**, which is `[]` for the first step.
-* **`input` option**, which could be **a list** of filenames (string literal, variables, or expressions that return filenames).  Wildcard characters (`*` and `?`) are always expanded. Nested lists are flattened.
+* **`input` option**, which could be **a list** of filenames (string literal, variables, or expressions that return filenames).  Wildcard characters (`*`, which matches everything and `?`, which matches any single character) are always expanded. Nested lists are flattened.
 
 Examples of input specification are as follows:
 
