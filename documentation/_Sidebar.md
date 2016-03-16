@@ -15,7 +15,7 @@
     - [Single workflow](Documentation#single-workflow)
     - [Multiple workflows](Documentation#multiple-workflows)
     - [Shared workflow steps](Documentation#shared-workflow-steps)
-    - [Sub-workflow](Documentation#sub-workflow)
+    - [Subworkflow and combined workflows](Documentation#subworkflow-and-combined-workflows)
     - [Nested workflows](Documentation#nested-workflows)
 - [Workflow steps](Documentation#workflow-steps)
     - [Step options](Documentation#step-options)
