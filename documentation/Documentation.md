@@ -5,7 +5,7 @@ Specification of SoS format version 1.0
 * **Script**: A SoS script that defines one or more workflows
 * **Workflow**: A sequence of processes that can be executed to complete certain task.
 * **Step**: A step of a workflow that perform one piece of the workflow. 
-* **Step options**: Options of the step that assist the definition of the workflow.ƒsource
+* **Step options**: Options of the step that assist the definition of the workflow.
 * **Step input**: Specifies the input files of the step
 * **Step output**: Specifies the output files of the step
 * **Step dependencies**: Specifies the files that are required by the step
