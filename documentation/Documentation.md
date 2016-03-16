@@ -430,7 +430,7 @@ run('''... ${reference}... ''')
 
 Here the expression `mouse_reference if workflow_name == 'mouse' else human_reference` returns `mouse_reference` if the workflow `mouse` is executed, and `human_reference` otherwise.
 
-### Subworkflow and combined workflows
+### Subworkflow
 
 Although workflows are defined separately with all their steps, they do not have to be executed in their entirety. A `subworkflow` refers to a workflow that is defined from one or more steps of an existing workflows. It is specified using syntax `workflow[_steps]` where step can be `n` (step `n`), `-n` (up to `n`), `n-m` (step `n` to `m`) and `m-` (from `m`). For example
 
@@ -441,18 +441,28 @@ A_50-          # step 50 up
 A_-10          # up to step 10 of A
 ```
 
-You can also combine subworkflows so that you can execute multiple workflows one after another. For example,
+**The global and parameters steps will always be executed before a subworkflow** even if only one step of a workflow is specified. This ensure that the subworkflow will be executed with proper global definition and user provided parameter.
 
-```
+### Combined workflows
+
+You can also combine subworkflows to execute multiple workflows one after another. For example,
+
+```python
 A + B          # workflow A, followed by B
 A_0 + B        # step 0 of A, followed by B
 A_-50 + B + C  # up to step 50 of workflow A, followed by B, and C
 ```
 
-This syntax can be used from the command line (option `workflow`) or used to define [nested workflows](#nested-workflows) inside the SoS script. Note that **the global and parameters steps will be executed before each subworkflow** even if only one step of a workflow is specified or if two workflows from the same file are combined. This is why the global step should only contain variable and function definitions, not any statement.
+This syntax can be used from the command line (option `workflow`) or used to define [nested workflows](#nested-workflows) inside the SoS script. Again, the global and parameters steps of each subworkflow will be executed before them. For example,
+
+```python
+A_0 + B
+```
+
+will execute global process of `A`, parameters step of `A` (with command line arguments), step `0` of `A`, global process of `B`, parameters step of `B` (with command line argument), all steps of `B`. Command line arguments might be used multiple times and SoS is not be able to identify misspecified (and thus unused) arguments in this case. Note that the combined workflow might work differently from when they are executed individually (e.g. default input of `B` is changed from empty to output of `A_0`), and it is up to the user to resolve conflicts between them (e.g. the same parameters with different types might be used in the pipelines). Running a combined workflow in dryrun mode is always a good idea to test it.
 
 ### Nested workflows
-
+ 
 SoS also supports nested workflow in which a complete workflow is treated as part of a step process.
 The workflow is assigned to one step of another workflow in the format of `step=workflow`, e.g.
 
@@ -481,11 +491,15 @@ Nested workflow also allows you to define multiple mini-workflows and connect th
 [d_2=a+c]
 ```
 
-defines workflows `d` that will execute steps `d_1`, `a_1`, `a_2`, `b_0`, `d_2`,  `a_1`, `a_2`, and `c_0`.
+defines workflows `d` that will execute steps `d_1`, `a_1`, `a_2`, `b_0`, `d_2`,  `a_1`, `a_2`, and `c_0`. The global and parameters steps will be executed five times before all these steps except for `d_2` because they are executed before each subworkflow. This is why the global process should better contain only global variable and function definitions.
 
 A SoS step with nested workflow has its own `input`, `output`, and `step` (see later sections) and the nested workflow (excluding global and parameter sections) are executed after the step process. This powerful mechanism allows the nested workflow to be executed multiple times, for example
 
 ```
+[b_1]
+[b_2]
+[b_3]
+
 [a=b]
 parameters = range(20)
 input: 'some.txt', for_each='parameters'
