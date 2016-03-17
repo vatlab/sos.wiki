@@ -59,8 +59,8 @@
 - [Command `sos`](User-Interface#command-sos)
     - [subcommand `run`](User-Interface#subcommand-run)
     - [subcommand `show`](User-Interface#subcommand-show)
-    - [subcommand `analyze` (or `summarize`)](User-Interface#subcommand-analyze-or-summarize)
-    - [subcommand `export`](User-Interface#subcommand-export)
-    - [TBD Features](User-Interface#tbd-features)
+    - [subcommand `analyze` (or `summarize`) (Not Implemented)](User-Interface#subcommand-analyze-or-summarize-not-implemented)
+    - [subcommand `export` (Not implemented)](User-Interface#subcommand-export-not-implemented)
+    - [TBD Features (Not Implemented)](User-Interface#tbd-features-not-implemented)
 - [Command `sos-runner`](User-Interface#command-sos-runner)
 
