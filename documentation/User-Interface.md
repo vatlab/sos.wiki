@@ -8,7 +8,22 @@ sos subcommand [subcommand-options]
 You can use command
 
 ```bash
-sos -h
+$ sos -h
+usage: sos [-h] [--version] {run,show} ...
+
+A workflow system for the execution of commands and scripts.
+
+optional arguments:
+  -h, --help  show this help message and exit
+  --version   show program's version number and exit
+
+subcommands:
+  {run,show}
+    run       Execute a SoS script
+    show      Show details of a SoS script
+
+Use 'sos cmd -h' for details about each subcommand. Please contact Bo Peng
+(bpeng at mdanderson.org) if you have any question.
 ```
 
 to get a list of subcommands with brief descriptions and
@@ -22,67 +37,119 @@ to get detailed description of a particular subcommand.
 
 ### subcommand `run`
 
-```bash
-sos run script [workflow] [workflow-options] [-d][-h] [-j NUM_JOBS]
+```
+$ sos run -h
+usage: sos run [-h] [-d] [-v {0,1,2,3,4}] SCRIPT [WORKFLOW] ...
+
+positional arguments:
+  SCRIPT                A SoS script that defines one or more workflows.
+  WORKFLOW              Name of the workflow to execute. This option can be
+                        ignored if the script defines a default workflow (with
+                        no name or with name `default`) or defines only a
+                        single workflow. A subworkflow or a combined workflow
+                        can also be specified, where a subworkflow executes a
+                        subset of workflow (`name_steps` where `steps` can be
+                        `n` (a step `n`), `-n` (up to step `n`), `n-m` (from
+                        step `n` to `m`), and `n-` (from step `n`)), and a
+                        combined workflow executes to multiple (sub)workflows
+                        combined by `+` (e.g. `A_0+B+B`).
+  WORKFLOW_OPTIONS      Arbitrary parameters defined by the [parameters] step
+                        of the script, and [parameters] steps of other scripts
+                        if nested workflows are defined in other SoS files
+                        (option `source`). The name, default and type of the
+                        parameters are specified in the script. Single value
+                        parameters should be passed using option `--name
+                        value` and multi-value parameters should be passed
+                        using option `--name value1 value2`.
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -d                    Execute the workflow in dryrun mode in which step
+                        processes are executed normally but with most SoS
+                        actions return directly. SoS also produces diagnoistic
+                        warning messages in this mode.
+  -v {0,1,2,3,4}, --verbosity {0,1,2,3,4}
+                        Output error (0), warning (1), info (2), debug (3) and
+                        trace (4) information to standard output (default to
+                        2).
 ```
 
-Execute specified `steps` of `workflow` defined in `script` with specified `workflow-options`.
+Examples of the `sos run` include
 
-* `script` is a SoS script in [[this format|Format-Specification]]
-* `workflow` is one of the workflows defined in `script`. If left unspecified, the default (unnamed or with name `default`) workflow or the only workflow defined in `script` will be executed. A subset of workflow can be specified using `workflow_step` where step can be a `n` (number, specific step), `n-m` (from step `n` to `m`), `-n` (up to and include step `n`), `n-` (from step `n`). Multiple workflows can be combined with `+` (e.g. A+B and A_5+B_10-). This option effectively add option `skip` to unspecified steps.
-* `workflow-options`: Options defined in the `[default]` section of `script`. variables with a text default value accepts a string input. variables with a list default value (e.g. `names=${[]}`)  accepts a list of strings.
-* `-j`: Maximum number of concurrent jobs. A SoS script is by default executed sequentially (`-j 1`) but can have mutliple
-  concurrent jobs if a positive number is specified. Please see [work flow control](workflow_control.md) in detail.
-* `-d`: Execute script in dryrun mode.
-* `-h`: Show usage of command `sos run` or `script` if a script is specified.
+```bash
+sos run -h                       # get help message
+sos run myscript                 # run default workflow defined in myscript
+sos run myscript align           # run workflow align defined in myscript
+sos run myscript align+call      # run a combined workflow align+call
+sos run myscript align -h        # help message for the align workflow defined in myscript
+sos run -d myscript align        # run align workflow in dryrun mode 
+```
 
 The list of acceptable workflow options for `script` can be displayed using command
+
+```bash
+sos run script [workflow] -h
+```
+
+or
+
+```bash
+sos show script workflow
+```
+
+A `-j JOBS` option is under development to execute SoS scripts in parallel.
+
+### subcommand `show`
+
+```bash
+$ sos show -h
+usage: sos show [-h] [-v {0,1,2,3,4}] SCRIPT [WORKFLOW] ...
+
+positional arguments:
+  SCRIPT                A SoS script that defines one or more workflows.
+  WORKFLOW              Name of the workflow to execute. This option can be
+                        ignored if the script defines a default workflow (with
+                        no name or with name `default`) or defines only a
+                        single workflow. A subworkflow or a combined workflow
+                        can also be specified, where a subworkflow executes a
+                        subset of workflow (`name_steps` where `steps` can be
+                        `n` (a step `n`), `-n` (up to step `n`), `n-m` (from
+                        step `n` to `m`), and `n-` (from step `n`)), and a
+                        combined workflow executes to multiple (sub)workflows
+                        combined by `+` (e.g. `A_0+B+B`).
+  WORKFLOW_OPTIONS      Arbitrary parameters defined by the [parameters] step
+                        of the script, and [parameters] steps of other scripts
+                        if nested workflows are defined in other SoS files
+                        (option `source`). The name, default and type of the
+                        parameters are specified in the script. Single value
+                        parameters should be passed using option `--name
+                        value` and multi-value parameters should be passed
+                        using option `--name value1 value2`.
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -v {0,1,2,3,4}, --verbosity {0,1,2,3,4}
+                        Output error (0), warning (1), info (2), debug (3) and
+                        trace (4) information to standard output (default to
+                        2).
+```
+
+Note that 
 
 ```bash
 sos show script
 ```
 
-Although workflows are usually executed in their entirety, there are cases where you might want to execute only a subset of steps. For example, you can execute step 10 of the pipeline mouse using command
+lists the workflows defined in script and
 
 ```bash
-sos run myscript.sos mouse:0
+sos show script workflow
 ```
 
-Similarly, you can execute step 10 of the default workflow, up to step 20 of workflow `mouse`, steps 10 and 20 of workflow `mouse`, and step 20 and later of workflow `mouse`, respectively, using the following comands
+displays detailed information of specified workflow.
 
-```bash
-sos run myscript.sos :10
-sos run myscript.sos mouse:-20
-sos run myscript.sos mouse:10,20
-sos run myscript.sos mouse:20-
-```
 
-If the script describes more than one workflows, you can execute multiple workflows using commands such as
-
-```bash
-sos run myscript.sos test+run
-sos run myscript.sos test:1-5+mouse:-20
-```
-
-but it is generally a bad idea to compose new workflows from command line.
-
-Option `-d` executes the script in dryrun mode, which 
-
-1. Execute all statements including variable assignment etc.
-2. Ignore all SoS defined action functions (return 0 directly)
-3. Yield warning messages if variables with ALLCAP names are changed.
-
-### subcommand `show`
-
-```bash
-sos show script [workflow:steps] [-d] [-h]
-```
-* `-d`: produce processing steps as a directional graph that can be pipelined to [the dot command of graphviz](http://www.graphviz.org/) for plotting.
-* `-h`: display usage information
-
-Display details of `workflow` defined in `script`, including command line options defined by the `[parameters]` section of `script`.
-
-### subcommand `analyze` (or `summarize`)
+### subcommand `analyze` (or `summarize`) (Not Implemented)
 
 SoS saves runtime information during the execution of SoS script. Such information includes the start and end time of each step, CPU and memory usage, and the size of the current working directory. Users can learn the details of a previous run by running command
 
@@ -110,7 +177,7 @@ Other options include
 * `-o`: write a report to specified file
   
 
-### subcommand `export`
+### subcommand `export` (Not implemented)
 
 ```bash
 sos export script [workflow:steps] [workflow-options] [-d OUTPUT_DIR] [-f] [-h]
@@ -123,7 +190,8 @@ Export `steps` of `workflow` defined in `script` to `script_dir`. This command w
 * `-h` (help): display help message.
 
 
-### TBD Features
+### TBD Features (Not Implemented)
+
 * subcommand **`convert`**:
   It might be useful to convert SoS scripts to other workflow language, at least partially. A complete translation is unlikely to be possible so SoS might simply export the SoS script to shell scripts (`sos export`) and create a pipeline for the master shell script.
 
