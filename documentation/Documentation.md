@@ -151,7 +151,7 @@ run('cat ${_input!q}`)
 
 would be translated to shell-recognizable format such as `cat 'result/Bon Jovi.txt'` or `cat result/Bon\ Jovi.txt` and work as expected.
 
-SoS also supports a `,` conversion flag that can be appended to `!r`, `!q`, `!s` or just `!`. This tells SoS to join items of sequences by comma instead of a space. For example
+SoS also supports a `,` conversion flag that can be appended to `!r`, `!q`, `!s` (for string representation of a Python object) or just `!`. This tells SoS to join items of sequences by comma instead of a space. For example
 
 ```python
 files=['AB.txt', 'C D.txt']
