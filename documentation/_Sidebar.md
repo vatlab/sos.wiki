@@ -30,6 +30,7 @@
         - [Input files](Documentation#input-files)
         - [Option `filetype`](Documentation#option-filetype)
         - [Option `group_by`](Documentation#option-group_by)
+        - [Option `pattern`](Documentation#option-pattern)
         - [Option `paired_with`](Documentation#option-paired_with)
         - [Option `for_each`](Documentation#option-for_each)
         - [Option `skip`](Documentation#option-skip)
