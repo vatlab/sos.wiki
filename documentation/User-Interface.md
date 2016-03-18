@@ -99,6 +99,10 @@ sos show script workflow
 
 A `-j JOBS` option is under development to execute SoS scripts in parallel.
 
+### subcommand `dryrun`
+
+This command execute the script in dryrun mode. It is alias to command `sos run -d`.
+
 ### subcommand `show`
 
 ```bash
