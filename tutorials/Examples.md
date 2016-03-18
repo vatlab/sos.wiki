@@ -4,6 +4,8 @@ SoS provides a long list of features. Reading through the long [[format specific
 
 * Scripts in SoS script
   * Use of triple quotes [example 1](#example-1-update-sidebars-of-sos-wiki)
+* String interoplation
+  * Use of wildcards [example 2](#example-2-use-wildcards-to-derive-output-file-names)
 
 ## Example 1: Update sidebars of SoS Wiki
 
@@ -89,4 +91,43 @@ default:
   default_1:          Update contents
   default_2:          Parse .md files and generate _Sidebar.md
   default_3:          Commit and push changes
+```
+
+## Example 2: Use wildcards to derive output file names
+```python
+#!/usr/bin/env sos-runner
+#vim: set filetype=python: set expandtab : ts=4:
+#fileformat=SOS1.0
+#
+# Author: Gao Wang
+
+# The 1st step generates output files based on input parameters (x, y) and specified prefix/suffix.
+# The 2nd step takes the output of 1st step as input, derive patterns from these input
+# file names, and combined with its own parameters (z) to generate output files with
+# more complicated file names
+
+[step_1]
+x = [0, 1]
+y = [100]
+output_prefix = 'A'
+output_suffix = 'txt'
+input: for_each = ['x', 'y']
+output: pattern = '${output_prefix}_${_x}_${_y}.${output_suffix}'
+run('''touch ${_output}''')
+
+[step_2]
+z = [10, 20]
+output_prefix = 'B'
+output_suffix = 'txt'
+input: pattern = '{base}.{ext}', for_each = ['z']
+output: pattern = '${output_prefix}_${_z}_{base}.${output_suffix}'
+run('''touch ${_output}''')
+```
+
+Note that `${}` and `{}` can both be used for option `pattern`. `${}` will be interpreted as strings, `{}` will be interpreted as wildcard objects.
+
+The resulting output files of command `sos run` for this script are:
+```
+A_0_100.txt  B_10_A_0_100.txt  B_20_A_0_100.txt
+A_1_100.txt  B_10_A_1_100.txt  B_20_A_1_100.txt
 ```

@@ -4,7 +4,7 @@ Specification of SoS format version 1.0
 
 * **Script**: A SoS script that defines one or more workflows
 * **Workflow**: A sequence of processes that can be executed to complete certain task.
-* **Step**: A step of a workflow that perform one piece of the workflow. 
+* **Step**: A step of a workflow that perform one piece of the workflow.
 * **Step options**: Options of the step that assist the definition of the workflow.
 * **Step input**: Specifies the input files of the step
 * **Step output**: Specifies the output files of the step
@@ -25,7 +25,7 @@ assignment     = name, "=", expression, NEWLINE
 That is to say, a SoS script contains **comments**, **statements**, an optional **parameter step** with multiple assignment statements, and one or more SoS **steps**. Here `name`, `expression` and `statement` are arbitrary [Python](http://www.python.org) names, expression and statements with added SoS features.
 
 ```
-step           = step_header, 
+step           = step_header,
                  {comment},
                  {assignment},
                  [input], [output], [depends], [runtime],
@@ -36,7 +36,7 @@ output         = "output", ":", [expressions], [",", options], NEWLINE
 depends        = "depends", ":", [expressions], [",", options], NEWLINE
 runtime        = "runtime", ":",  [options], NEWLINE
 names          = name, ["=", workflow], {",", name, ["=", workflow}
-workflow       = name, {"+", name} 
+workflow       = name, {"+", name}
 expressions    = expression, {",", expression}
 options        = option, {"," option}
 option         = name "=", expression
@@ -51,7 +51,7 @@ SoS uses [Python](http://www.python.org) expressions and statements. If you are 
 SoS makes two modifications to standard Python syntax.
 
 * **String literals quoted by single triple quotes (`''' '''`) are considered to be raw strings**.
-* **String literals are format string that will be interpolated using SoS defined sigil**. 
+* **String literals are format string that will be interpolated using SoS defined sigil**.
 
 These changes are made to make the inclusion of scripts easier in a SoS script. If you would like to execute a large piece of Python code in SoS and are concerned with changed syntax, you can enclose it in ```python(''' YOUR CODE ''')``` so that they can be executed by a standard python interpreter.
 
@@ -64,13 +64,13 @@ Whereas the following string literal in regular python
 and newline'''
 ```
 
-would be treated as 
+would be treated as
 
 ```
 A multiline string with \n\nand newline
 ```
 
-SoS will treat it as 
+SoS will treat it as
 
 ```
 A multiline string with \\n\nand newline
@@ -117,9 +117,9 @@ ref_genome = resource_path + '/hg19/refGenome.fasta'
 title = 'Result for the first sample {} is invalid'.format(sample_names[0])
 ```
 
-but string interpolation is recommended for multi-line scripts because it is easier to read. 
+but string interpolation is recommended for multi-line scripts because it is easier to read.
 
-### Conversion and format 
+### Conversion and format
 
 SoS interpolation also support all string format specification as in the [Python string format specifier](https://docs.python.org/2/library/string.html#formatspec),
 that is to say, you can use `: specifier` at the end of the expression to control the format of the output. For example `'${1/3. :.2f}'` would produce `0.33`
@@ -244,7 +244,7 @@ In addition to user-defined global variables, SoS defines the following variable
 * **`SOS_VERSION`**: version of SoS command.
 * **`SOS_PYTHON_VERSION`**: version of python interpreter that SoS uses, which is a tuple such as `(2, 7, 3)`.
 
-Variable `SOS_PYTHON_VERSION` is useful because SoS can be compiled with different versions of python2 and python3, which supports slightly (sometimes greatly) different syntax. Although **it is strongly advised that users should not use python2 or python3-specific statements within SoS**, this variable allows users to write SoS scripts for different flavors of SoS.  
+Variable `SOS_PYTHON_VERSION` is useful because SoS can be compiled with different versions of python2 and python3, which supports slightly (sometimes greatly) different syntax. Although **it is strongly advised that users should not use python2 or python3-specific statements within SoS**, this variable allows users to write SoS scripts for different flavors of SoS.
 
 ## Command line options
 
@@ -291,7 +291,7 @@ sos run myscript.sos --gatk_path /path/to/gatk --sample_names A1 A2 A3
 A list will be passed to `sample_names` even if only a single value is provided (e.g. `sample_names=['A1']` for `--sample_name A1`).
 Attempts to pass more than one values (a list) to `gatk_path` (e.g. `--gatk_path /path1 /path2`) will trigger an error.
 
-Note that bool values can be specified from command line as `yes`, `true`, `t`, `1` (case insensitive) for `True` and `no`, `false`, `f`, `0` for `False`. 
+Note that bool values can be specified from command line as `yes`, `true`, `t`, `1` (case insensitive) for `True` and `no`, `false`, `f`, `0` for `False`.
 
 ### Required arguments
 
@@ -466,7 +466,7 @@ will execute global process of `A`, parameters step of `A` (with command line ar
 It is worth noting that combined workflow might work differently from when they are executed individually (e.g. default input of `B` is changed from empty to output of `A_0`), and it is up to the user to resolve conflicts between them (e.g. the same parameters with different types might be used in the workflows). Running a combined workflow in `dryrun` mode is always a good idea to test complex workflows.
 
 ### Nested workflow
- 
+
 SoS also supports nested workflow in which a complete workflow is treated as part of a step process.
 The workflow is assigned to one step of another workflow in the format of `step=workflow`, e.g.
 
@@ -476,7 +476,7 @@ D = A + B      # workflow D (no index, so only one step is allowed) is A plus B
 E = D:-10 + C  # workflow E consist of up to step 10 of D and workflow C
 ```
 
-In its simplest form, nested workflow allows you to define another workflow from existing ones. For example, 
+In its simplest form, nested workflow allows you to define another workflow from existing ones. For example,
 
 ```python
 [default=align+call]
@@ -571,8 +571,8 @@ uses a different sigil style because the embedded shell script uses `${ }`. In t
 #### Option `alias`
 
 SoS keeps temporary variable `_step` that keeps the index, input, and output of the step. If another
-name is specified by option `alias`, `_step` will become perminant and can be referred to 
-by later steps. The value of this option should be a quoted string (e.g. `alias='align'`). For example, 
+name is specified by option `alias`, `_step` will become perminant and can be referred to
+by later steps. The value of this option should be a quoted string (e.g. `alias='align'`). For example,
 the following step assigns `index` (10), `input` (`fasta_files`), `output` (`['accepted_reads.bam', 'summary.stat']`)
 to variable `align`. This example also split `align.output` to two variables.
 
@@ -604,7 +604,7 @@ This option accepts name (and complete path if needed) of one or more SoS script
 [myworkflow=A+B : source="AB.sos"]
 ```
 
-defines a nested workflow with workflow `A` and/or `B` defined in `AB.sos`. The nested workflow is a combination of two workflows `A` and `B` with their own global and parameters sections. 
+defines a nested workflow with workflow `A` and/or `B` defined in `AB.sos`. The nested workflow is a combination of two workflows `A` and `B` with their own global and parameters sections.
 
 ### Description of step
 The first comment block after the section head (`[]`) is the description of the section and will be displayed in the output of command `sos show script`.
@@ -658,7 +658,7 @@ It is worth noting that
 * It does not matter if `aligned_reads` and `reference_genome` are strings or lists of strings because SoS will flatten nested lists to a single list of filenames.
 * The `input` option tries to expand filenames with wildcard characters (`*` and `?`). This can be very useful for workflows that, for example, regularly scan a directory and process unprocessed files. However, because the value of this step depends on availability of files, the output of `sos show script` and the execution path will be unpredictable, and even wrong if there is no available file during the execution of `sos show script`. Option `dynamic` is required for such input files if they are meant to be determined at runtime.
 
-The input files will be evaluated and form a list of input files. They are by default sent to the step process all at once as varible `_input`, but can also be sent in groups, each time 
+The input files will be evaluated and form a list of input files. They are by default sent to the step process all at once as varible `_input`, but can also be sent in groups, each time
 with different `_input`. Here `_input` is a temporary variable that is available only within the step.
 
 #### Option `filetype`
@@ -739,6 +739,36 @@ run('echo ${_input}')
 will take all input files and sort them by `_R1_` and `_R2_` and by filename. For example, four files
 `FEB_R1_1.txt FEB_R2_2.txt FEB_R1_2.txt FEB_R2_1.txt` will be sorted as
 `FEB_R1_1.txt FEB_R1_2.txt FEB_R2_1.txt FEB_R2_2.txt` and be sent to step process in two groups `['FEB_R1_1.txt', 'FEB_R2_1.txt']` and `['FEB_R1_2.txt', 'FEB_R2_2.txt']`.
+
+#### Option `pattern`
+
+This option uses named wildcards to match pattern to all input files, and creates step variables for these wildcard objects. For example,
+
+```
+[step]
+files = ['a-20.txt', 'b-10.txt']
+input: files, pattern = '{name}-{par}.txt'
+output: pattern = '{name}-processed-{par}.txt'
+run('echo ${_output}; touch ${_output}')
+```
+
+will take all input files and extract `name` and `par` from each file name as variables `name` and `par`. It is then used to create output file names adding the word `processed` in between these wildcard objects. The outcome of the SoS script above is creation of files `a-processed-10.txt` and `b-processed-20.txt`.
+
+When wildcard objects are accessed as step variables, both variable names with and without `_` prefix is avaiable, e.g. in this example, both `_name` and `name`, `_par` and `par` are avaiable and are the same. The two conventions will only differ when [`group_by`](Documentation#option-group_by) is also used.
+
+Option `pattern` supports multiple pattern matching with different wildcards. For example:
+
+```
+[step]
+files = ['a-20.txt', 'b-10.txt']
+input: files, pattern = ['{name}-{par}.txt', '{base}.{ext}']
+output: pattern = ['{name}-processed-{par}.txt', '{base}-{ext}.out']
+run('echo ${_output}; touch ${_output}')
+```
+
+will produce 4 files: `a-processed-20.txt`, `b-processed-10.txt`, `a-20-txt.out`, `b-10-txt.out`, due to multiple pattern specifications.
+
+Please note that the sigil `{}` is exclusively used for named wildcards and you should not use `${}` because it will be interpreted as strings.
 
 #### Option `paired_with`
 
@@ -862,7 +892,7 @@ The process will then be executed twice with parameters
 
 Finally, option `for_each` assumes that the steps can be executed independently and concurrently and will
 try to execute the process in parallel if the script is executed in parallel mode (option `-j`). If for some
-reason this assumption is wrong and the step needs to be executed sequentially, you should use the 
+reason this assumption is wrong and the step needs to be executed sequentially, you should use the
 `concurrent=False` runtime option to execute processes sequentially.
 
 #### Option `skip`
@@ -1004,7 +1034,7 @@ dependent files determined from loop variables. Option `dynamic` is also availab
 
 ### Runtime options
 
-SoS accepts a list of runtime options that controls how the step process is executed. 
+SoS accepts a list of runtime options that controls how the step process is executed.
 
 #### Option `workdir`
 
@@ -1040,7 +1070,7 @@ of input and output files and related variables.
 
 ### Step process
 
-Step process should be defined **after** step parameters (`input`, `output` etc). SoS considers any line before the next section head (`[]`) or 
+Step process should be defined **after** step parameters (`input`, `output` etc). SoS considers any line before the next section head (`[]`) or
 the end of file as the process of the step. **Any python statements can be used**.
 
 For example, a step process can execute multiple commands,
@@ -1050,7 +1080,7 @@ run('command1')
 run('command2')
 ```
 
-make use of extra variables 
+make use of extra variables
 
 ```python
 basename = [os.path.basename(x) for x in _input]
@@ -1088,7 +1118,7 @@ but the commands would not be able to be executed in parallel.
 #### Step action
 
 Although arbitrary python functions can be used in SoS step process, SoS defines some **`actions`** (e.g. the `run` function in the aforementioned examples)
-that can be used in a SoS script. The only difference between a SoS action and a regular Python function is that they can behave differently 
+that can be used in a SoS script. The only difference between a SoS action and a regular Python function is that they can behave differently
 in different `run_mode`. For example,
 
 * Most SoS actions return 0 directly in `dryrun` mode.
@@ -1102,7 +1132,7 @@ It is easy to define your own actions. All you need to do is to define a functio
 
 from pysos import SoS_Action
 
-@SoS_Action(run_mode='run') 
+@SoS_Action(run_mode='run')
 def my_action(parameters):
     do_something_with_parameters
 	return 1
@@ -1121,10 +1151,10 @@ Action `python(script)` and `python3(script)` accepts a Python script and execut
 
 Because SoS can include Python statements directly in a SoS script, it is important to note that embedded Python
 statements are interpreted by SoS and the `python` and `python3` actions are execute in separate processes without
-access to the SoS environment. 
+access to the SoS environment.
 
-For example, the following SoS step execute some python statements **within** SoS with direct access to SoS variables 
-such as `input`, and with `result` writing directly to the SoS environment, 
+For example, the following SoS step execute some python statements **within** SoS with direct access to SoS variables
+such as `input`, and with `result` writing directly to the SoS environment,
 
 ```python
 [10]
@@ -1163,7 +1193,7 @@ Action `perl(script)` execute the passed script using `perl` interpreter.
 
 #### Action `check_command`
 
-Action `check_command(cmd)` check the output of one command or a list of commands, and raise an exception if 
+Action `check_command(cmd)` check the output of one command or a list of commands, and raise an exception if
 one or the commands is not found. This action works in both dyrun and run mode so it can be used to check the
 existence of command in dryrun mode.
 
@@ -1193,7 +1223,7 @@ Action `warn_if(expr, msg)` yields a warning message `msg` if `expr` is evaluate
 Action `search_output(cmd, pattern)` execute specified `cmd` and searches specified pattern in its output. `pattern`  should be one or a list of python regular expressions (see [Python re module](https://docs.python.org/2/library/re.html), especially the `search` function for details). It raises an exception if the output does not match any of the patterns. This function is usually used to check the version of command.
 
 For example, action
- 
+
 ```
 search_output('STAR --version', ['2.4.0', '2.5.0'])
 ```
