@@ -58,6 +58,7 @@
 **User Interface**
 - [Command `sos`](User-Interface#command-sos)
     - [subcommand `run`](User-Interface#subcommand-run)
+    - [subcommand `dryrun`](User-Interface#subcommand-dryrun)
     - [subcommand `show`](User-Interface#subcommand-show)
     - [subcommand `analyze` (or `summarize`) (Not Implemented)](User-Interface#subcommand-analyze-or-summarize-not-implemented)
     - [subcommand `export` (Not implemented)](User-Interface#subcommand-export-not-implemented)
