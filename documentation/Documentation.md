@@ -701,6 +701,33 @@ input:
 
 passes only files with the first line starting with string `##fileformat=VCF4.1``.
 
+
+#### Option `skip`
+
+Option `skip=True` will make SoS skip the execution of the current step. Using `skip=True` is not very useful so this option is often used with a SoS variable. For example
+
+```python
+[10]
+input:
+	fasta_files,
+	skip=len(fasta_failes) == 1
+
+output: 'merged.fasta'
+
+run('command to merge multiple fasta files.')
+
+fasta_files = _step.output
+```
+
+Here the `skip` option gets the value of `True` if there is only one input file. The command to merge multiple input files would then be skipped.
+
+This example also shows a trick on providing consistent input for later steps. When there is only one file in `fasta_files`, the step will be ignored so
+`fasta_files` is unchanged. If there are multiple files in `fasta_files`, the step will be executed and generates a new fasta file
+called `merged.fasta`. Statement `fasta_files = _step.output`  will save output to vaiable `fasta_files` so that the following
+steps will always get `fasta_files` with a single file.
+
+
+
 #### Option `group_by`
 
 SoS by default passes all input files to step process as a single list. Option `group_by` pass input files in groups. For example,
@@ -739,93 +766,6 @@ run('echo ${_input}')
 will take all input files and sort them by `_R1_` and `_R2_` and by filename. For example, four files
 `FEB_R1_1.txt FEB_R2_2.txt FEB_R1_2.txt FEB_R2_1.txt` will be sorted as
 `FEB_R1_1.txt FEB_R1_2.txt FEB_R2_1.txt FEB_R2_2.txt` and be sent to step process in two groups `['FEB_R1_1.txt', 'FEB_R2_1.txt']` and `['FEB_R1_2.txt', 'FEB_R2_2.txt']`.
-
-#### Option `pattern`
-
-This option uses named wildcards to match pattern to all input files, and creates step variables for these wildcard objects. For example,
-
-```
-[step]
-files = ['a-20.txt', 'b-10.txt']
-input: files, pattern = '{name}-{par}.txt'
-output: pattern = '{name}-processed-{par}.txt'
-run('echo ${_output}; touch ${_output}')
-```
-
-will take all input files and extract `name` and `par` from each file name as variables `name` and `par`. It is then used to create output file names adding the word `processed` in between these wildcard objects. The outcome of the SoS script above is creation of files `a-processed-10.txt` and `b-processed-20.txt`.
-
-When wildcard objects are accessed as step variables, both variable names with and without `_` prefix is avaiable, e.g. in this example, both `_name` and `name`, `_par` and `par` are avaiable and are the same. The two conventions will only differ when [`group_by`](Documentation#option-group_by) is also used.
-
-Option `pattern` supports multiple pattern matching with different wildcards. For example:
-
-```
-[step]
-files = ['a-20.txt', 'b-10.txt']
-input: files, pattern = ['{name}-{par}.txt', '{base}.{ext}']
-output: pattern = ['{name}-processed-{par}.txt', '{base}-{ext}.out']
-run('echo ${_output}; touch ${_output}')
-```
-
-will produce 4 files: `a-processed-20.txt`, `b-processed-10.txt`, `a-20-txt.out`, `b-10-txt.out`, due to multiple pattern specifications.
-
-Please note that the sigil `{}` is exclusively used for named wildcards and you should not use `${}` because it will be interpreted as strings.
-
-#### Option `paired_with`
-
-There are cases where the command line options or output directories depends on input filename. SoS allows you to pair each filename with one or more variables so that they can be used to produce matched output with input. For example, if you have input files `bam_files` with values
-
-```python
-bam_files = ['case/A1.bam', 'case/A2.bam', 'ctrl/A1.bam', 'ctrl/A2.bam']
-```
-
-You might want to define some derived variables such as
-
-```python
-mutated = [x.split('/')[0] for x in bam_files]
-sample_name = [os.path.basename(x).split('.')[0] for x in bam_files]
-```
-
-with values
-
-```python
-mutated = ['case', 'case', 'ctrl', 'ctrl']
-sample_name = ['A1', 'A2', 'A1', 'A2']
-```
-
-Then, if you are processing these files individually, or in pairs, you can attach values of these derived variables as follows:
-
-
-```python
-[step]
-input:
-	bam_files,
-	group_by='pairs', paired_with=['mutated', 'sample_name']
-
-run('process ${_input} with variables ${_mutated} and ${_sample_name}')
-
-```
-
-Here `bam_files` will be passed in pairs with file paired_with set to variables with `_` prefixed to their names. More specifically,
-
-* Group1: `input = ['case/A1.bam', 'ctrl/A1.bam']`, `_mutated=['case', 'ctrl']`, `_sample_name=['A1', 'A1']`
-* Group2: `input = ['case/A2.bam', 'ctrl/A2.bam']`, `_mutated=['case', 'ctrl']`, `_sample_name=['A2', 'A2']`
-
-This is equivalent to
-
-```python
-[step]
-input:
-	bam_files,
-	group_by='pairs'
-
-_mutated = [x.split('/')[0] for x in input]
-_sample_name = [os.path.basename(x).split('.')[0] for x in input]
-
-run('process ${_input} with variables ${_mutated} and ${_sample_name}')
-
-```
-
-but it is cleaner because you do not have to do this each time when `bam_files` is used.
 
 
 #### Option `for_each`
@@ -895,29 +835,96 @@ try to execute the process in parallel if the script is executed in parallel mod
 reason this assumption is wrong and the step needs to be executed sequentially, you should use the
 `concurrent=False` runtime option to execute processes sequentially.
 
-#### Option `skip`
 
-Option `skip=True` will make SoS skip the execution of the current step. Using `skip=True` is not very useful so this option is often used with a SoS variable. For example
+#### Option `paired_with`
+
+There are cases where the command line options or output directories depends on input filename. SoS allows you to pair each filename with one or more variables so that they can be used to produce matched output with input. For example, if you have input files `bam_files` with values
 
 ```python
-[10]
-input:
-	fasta_files,
-	skip=len(fasta_failes) == 1
-
-output: 'merged.fasta'
-
-run('command to merge multiple fasta files.')
-
-fasta_files = _step.output
+bam_files = ['case/A1.bam', 'case/A2.bam', 'ctrl/A1.bam', 'ctrl/A2.bam']
 ```
 
-Here the `skip` option gets the value of `True` if there is only one input file. The command to merge multiple input files would then be skipped.
+You might want to define some derived variables such as
 
-This example also shows a trick on providing consistent input for later steps. When there is only one file in `fasta_files`, the step will be ignored so
-`fasta_files` is unchanged. If there are multiple files in `fasta_files`, the step will be executed and generates a new fasta file
-called `merged.fasta`. Statement `fasta_files = _step.output`  will save output to vaiable `fasta_files` so that the following
-steps will always get `fasta_files` with a single file.
+```python
+mutated = [x.split('/')[0] for x in bam_files]
+sample_name = [os.path.basename(x).split('.')[0] for x in bam_files]
+```
+
+with values
+
+```python
+mutated = ['case', 'case', 'ctrl', 'ctrl']
+sample_name = ['A1', 'A2', 'A1', 'A2']
+```
+
+Then, if you are processing these files individually, or in pairs, you can attach values of these derived variables as follows:
+
+
+```python
+[step]
+input:
+	bam_files,
+	group_by='pairs', paired_with=['mutated', 'sample_name']
+
+run('process ${_input} with variables ${_mutated} and ${_sample_name}')
+
+```
+
+Here `bam_files` will be passed in pairs with file paired_with set to variables with `_` prefixed to their names. More specifically,
+
+* Group1: `input = ['case/A1.bam', 'ctrl/A1.bam']`, `_mutated=['case', 'ctrl']`, `_sample_name=['A1', 'A1']`
+* Group2: `input = ['case/A2.bam', 'ctrl/A2.bam']`, `_mutated=['case', 'ctrl']`, `_sample_name=['A2', 'A2']`
+
+This is equivalent to
+
+```python
+[step]
+input:
+	bam_files,
+	group_by='pairs'
+
+_mutated = [x.split('/')[0] for x in input]
+_sample_name = [os.path.basename(x).split('.')[0] for x in input]
+
+run('process ${_input} with variables ${_mutated} and ${_sample_name}')
+
+```
+
+but it is cleaner because you do not have to do this each time when `bam_files` is used.
+
+
+#### Option `pattern`
+
+This option uses named wildcards to match pattern to all input files, and creates step variables for these wildcard objects. For example,
+
+```
+[step]
+files = ['a-20.txt', 'b-10.txt']
+input: files, pattern = '{name}-{par}.txt'
+output: pattern = '{name}-processed-{par}.txt'
+run('echo ${_output}; touch ${_output}')
+```
+
+will take all input files and extract `name` and `par` from each file name as variables `name` and `par`. It is then used to create output file names adding the word `processed` in between these wildcard objects. The outcome of the SoS script above is creation of files `a-processed-10.txt` and `b-processed-20.txt`.
+
+When wildcard objects are accessed as step variables, both variable names with and without `_` prefix is avaiable, e.g. in this example, both `_name` and `name`, `_par` and `par` are avaiable and are the same. The two conventions will only differ when [`group_by`](Documentation#option-group_by) is also used.
+
+Option `pattern` supports multiple pattern matching with different wildcards. For example:
+
+```
+[step]
+files = ['a-20.txt', 'b-10.txt']
+input: files, pattern = ['{name}-{par}.txt', '{base}.{ext}']
+output: pattern = ['{name}-processed-{par}.txt', '{base}-{ext}.out']
+run('echo ${_output}; touch ${_output}')
+```
+
+will produce 4 files: `a-processed-20.txt`, `b-processed-10.txt`, `a-20-txt.out`, `b-10-txt.out`, due to multiple pattern specifications.
+
+Please note that the sigil `{}` is exclusively used for named wildcards and you should not use `${}` because it will be interpreted as strings.
+
+[[/media/step_loop.jpg]]
 
 #### Option `dynamic` (Not implemented)
 
@@ -940,6 +947,25 @@ input: 'input/*.fasta', dynamic=True
 
 This tells SoS that the input of this step can only be determined at runtime and will execute the step only after all its previous
 steps have been completed.
+
+
+#### Summary
+
+Options of step `input` are evaluated in the following orders:
+
+1. A list of input files, if specified, would replace `_step.input`, which is by default output from the previous step.
+2. Option `filetype` filters input files. **The output becomes `_step.input`**.
+3. Option `skip` optionally skip the step but does not change `_step.input`.
+4. Option `group_by` groups the files into several groups, named `_input`
+5. Option `for_each` repeat `_input` for each loop var, named `_loopvar` if `for_each='loopvar'`.
+6. Option `paired_with` pairs one or more variables with `_step.input`, variable `paired` is paired with `_step.input` 
+    and variable `_paired` is paired with `_input` in each loop if `paired_with='paired'`
+7. Option `pattern` extract variables from filenames in `_step.input`. Variable `extracted` is paired with `_step.input`
+    and variable `_extracted` is paired with `_input` in each loop if `pattern='{extracted}_other_part'`.
+
+The differences between looped and non-loop steps are sumarized in the following figure
+
+[[/media/step_loop.jpg]]
 
 
 ### Step output
