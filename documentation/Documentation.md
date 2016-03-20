@@ -27,8 +27,7 @@ That is to say, a SoS script contains **comments**, **statements**, an optional 
 ```
 step           = step_header,
                  {comment},
-                 {assignment},
-                 [input], [output], [depends], [runtime],
+                 {{assignment}, [input | output | depends | runtime]},
                  {statement}
 step_header    = "[", names, [":", names | options], "]", NEWLINE
 input          = "input", ":", [expressions], [",", options], NEWLINE
@@ -36,7 +35,8 @@ output         = "output", ":", [expressions], [",", options], NEWLINE
 depends        = "depends", ":", [expressions], [",", options], NEWLINE
 runtime        = "runtime", ":",  [options], NEWLINE
 names          = name, ["=", workflow], {",", name, ["=", workflow}
-workflow       = name, {"+", name}
+workflow       = name, ['_', steps], {"+", name, ['_', steps}
+assignment     = name, "=", expression, NEWLINW
 expressions    = expression, {",", expression}
 options        = option, {"," option}
 option         = name "=", expression
@@ -531,15 +531,20 @@ Although no item is required for a SoS step, a complete SoS step can have the fo
 # description of the step
 #
 
-step_variable=value
-
+var1=value
 input:    input files, opt1=value1, opt2=value2
+var2=value2
 output:	  output files, opt1=value1, opt2=value2
+var3=value3
 depends:  dependent files, opt1=value1, opt2=value2
+var3=value3
+runtime:  opt1=value1, opt2=value2
 
-python statements
+step process (python statements)
 
 ```
+
+That is to say, step process starts after the definition of step `input`, `output`, `depends`, and `runtime` (all optional). Variable definitions are allowed anywhere, other statements are only allowed in step process.
 
 ### Step options
 
