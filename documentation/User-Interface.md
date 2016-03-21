@@ -208,7 +208,7 @@ These features might be implemented in the future when needs arise.
 
 ## Command `sos-runner`
 
-Command `sos-runner` is a short cut for ``sos run`` so
+Command `sos-runner` is a shortcut for ``sos run`` so
 
 ```bash
 sos-runner script
