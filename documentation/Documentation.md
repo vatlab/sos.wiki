@@ -1078,13 +1078,13 @@ runtime: workdir=resource_dir
 run('wget a_url -O filename`)
 ```
 
-#### Option `concurrent`
+#### Option `concurrent` (Not implemented)
 
 Default to `True`.
 
 If the step process will be repeated (using input options `group_by` or `for_each`), the loop process is assumed to be parallel executable. If for some reason this assumption is wrong, you can set option `concurrent=False` to let the processes execute sequentially.
 
-#### Option `blocking`
+#### Option `blocking` (Not implemented)
 
 Default to `False`.
 
