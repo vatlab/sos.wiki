@@ -929,7 +929,6 @@ will produce 4 files: `a-processed-20.txt`, `b-processed-10.txt`, `a-20-txt.out`
 
 Please note that the sigil `{}` is exclusively used for named wildcards and you should not use `${}` because it will be interpreted as strings.
 
-[[/media/step_loop.jpg]]
 
 #### Option `dynamic` (Not implemented)
 
@@ -977,8 +976,10 @@ The differences between looped and non-loop steps are sumarized in the following
 
 #### Output files
 
-Output files of a step can be specified by item `output`. Whereas step `input` override or
-change SoS provided variable `step_input` to produce one or more variable `input`, the step `output` specify `step_output` which should be `[]` if no output is generated (or of interest). For example,
+Output files of a step can be specified by step `output`. Whereas step `input` override or
+change SoS provided variable `_step.input` to produce one or more variable `_input`,
+the step `output` specify `_step.output` which should be `[]` if no output is generated
+(or of interest). For example,
 
 ```python
 [10]
@@ -993,8 +994,8 @@ output:
 
 ```
 
-The step `output` and `input` are usually specified independently. However, if the output is derived from
-groups of input files, it can be easier for `output` to be derived from `input` files. For example, the following
+In case of `input` loop, step `output` actually generates variables `_output` for each input loop. `_step.output`
+is the sum of all `_output` with duplicated filenames removed. For example, the following
 step accepts one or more bam files and index them using command `samtools index`. The input files are passed one
 by one so generate multiple `output` files (`'${_input}.bai'`). The output of this step is then the collection of
 all such output files.
@@ -1011,18 +1012,14 @@ run('''samtools index ${_input} ''')
 
 ```
 
-Note that label and loop variables (variables in options `paired_with` and `for_each`) can also be used, and
-
-```python
-output: '${_input}.bai'
-```
-
-is equivalent, but preferred to
+Note that you can specify all output files, e.g.
 
 ```python
 output: [x + '.bai' for x in bamfiles]
 ```
-for this particular example.
+
+but specifying `_output` for each `_input` is usually easier and allows better execution of the repeated
+steps.
 
 #### Option `dynamic` (Not implemented)
 
