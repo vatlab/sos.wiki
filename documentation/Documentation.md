@@ -11,6 +11,7 @@ Specification of SoS format version 1.0
 * **Step dependencies**: Specifies the files that are required by the step
 * **Runtime options**: Specifies the runtime environment and requirements of the step
 * **Step process**: The process that a step executes to complete specified work, specified as one or more Python statements.
+* **Global process**: The process that is defined before any SoS step and will be executed before any step process.
 * **Action**: SoS or user-defined Python functions that can be called by step processes.
 
 The SoS syntax obeys the following grammar, given in extended Backus-Naur form (EBNF)
@@ -237,7 +238,7 @@ before `workflow3` is defined.
 
 ## Global process
 
-You can execute any Python statements before the definition of any SoS step. These are usually constant string variables such as version and date of the script, paths to various resources, and utility functions that will be used by later steps.
+You can import any Python modules and define any constant variables before any SoS step is defined. This process is called the **global process** and **will be executed repeatedly before each step process**. Global process should contain only constant variables such as version and date of the script, paths to various resources, and utility functions that will be used by later steps. **variables defined in global process is considered readonly** and change of these variables in later steps will trigger an error.
 
 In addition to user-defined global variables, SoS defines the following variables before any variables are defined
 
@@ -443,8 +444,6 @@ A_50-          # step 50 up
 A_-10          # up to step 10 of A
 ```
 
-**The global and parameters steps will always be executed before a subworkflow** even if only one step of a workflow is specified. This ensure that the subworkflow will be executed with proper global definition and user provided parameter.
-
 ### Combined workflow
 
 You can also combine subworkflows to execute multiple workflows one after another. For example,
@@ -455,13 +454,13 @@ A_0 + B        # step 0 of A, followed by B
 A_-50 + B + C  # up to step 50 of workflow A, followed by B, and C
 ```
 
-This syntax can be used from the command line (option `workflow`) or used to define [nested workflows](#nested-workflow) inside the SoS script. Again, the global and parameters steps of each subworkflow will be executed before them. For example,
+This syntax can be used from the command line (option `workflow`) or used to define [nested workflows](#nested-workflow) inside the SoS script. Again, the parameters steps of each subworkflow will be executed before it. For example,
 
 ```python
 A_0 + B
 ```
 
-will execute global process of `A`, parameters step of `A` (with command line arguments), step `0` of `A`, global process of `B`, parameters step of `B` (with command line argument), all steps of `B`. Command line arguments might be used multiple times and SoS is not be able to identify misspecified (and thus unused) arguments in this case.
+will execute parameters step of `A` (with command line arguments), step `0` of `A`, parameters step of `B` (with command line argument), all steps of `B`. Command line arguments might be used multiple times and SoS is not be able to identify misspecified (and thus unused) arguments in this case.
 
 It is worth noting that combined workflow might work differently from when they are executed individually (e.g. default input of `B` is changed from empty to output of `A_0`), and it is up to the user to resolve conflicts between them (e.g. the same parameters with different types might be used in the workflows). Running a combined workflow in `dryrun` mode is always a good idea to test complex workflows.
 
@@ -495,9 +494,9 @@ Nested workflow also allows you to define multiple mini-workflows and connect th
 [d_2=a+c]
 ```
 
-defines workflows `d` that will execute steps `d_1`, `a_1`, `a_2`, `b_0`, `d_2`,  `a_1`, `a_2`, and `c_0`. The global and parameters steps will be executed five times before all these steps except for `d_2` because they are executed before each subworkflow. This is why the global process should better contain only global variable and function definitions.
+defines workflows `d` that will execute steps `d_1`, `a_1`, `a_2`, `b_0`, `d_2`,  `a_1`, `a_2`, and `c_0`. The parameters step for each workflow will be executed before any step in the workflow is executed.
 
-A SoS step with nested workflow has its own `input`, `output`, and `step` (see later sections) and the nested workflow (excluding global and parameter sections) are executed after the step process. This powerful mechanism allows the nested workflow to be executed multiple times, for example
+A SoS step with nested workflow has its own `input`, `output`, and `step` (see later sections) and the nested workflow (excluding parameter sections) are executed after the step process. This powerful mechanism allows the nested workflow to be executed multiple times, for example
 
 ```
 [b_1]
@@ -513,13 +512,13 @@ output: '${_input}_${_parameters}.res'
 
 would execute the complete workflow `b` 20 times each with a different parameter. Similarly you can let the nested workflow process groups of input files.
 
-Finally, if all or part of a nested work is defined in another script, you can specify it using the `source` step option. For example, the following step defines a `default` workflow that combined two workflows defined in `call.sos` and `align.sos`. Because the global and parameters steps of the two workflows will be included automatically, you will able to specify additional command line parameters for the nested workflows.
+Finally, if all or part of a nested work is defined in another script, you can specify it using the `source` step option. For example, the following step defines a `default` workflow that combined two workflows defined in `call.sos` and `align.sos`. Because the parameters steps of the two workflows will be included automatically, you will able to specify additional command line parameters for the nested workflows.
 
 ```
 [default=call+align : source=["call.sos", "align.sos"]]
 ```
 
-The global and parameters steps of the current sos script and from `call.sos` and `align.sos` will be executed before `default`, `call` and `align` workflows, respectively.
+The parameters steps of the current sos script and from `call.sos` and `align.sos` will be executed before `default`, `call` and `align` workflows, respectively.
 
 ## Workflow steps
 
@@ -609,7 +608,7 @@ This option accepts name (and complete path if needed) of one or more SoS script
 [myworkflow=A+B : source="AB.sos"]
 ```
 
-defines a nested workflow with workflow `A` and/or `B` defined in `AB.sos`. The nested workflow is a combination of two workflows `A` and `B` with their own global and parameters sections.
+defines a nested workflow with workflow `A` and/or `B` defined in `AB.sos`. The nested workflow is a combination of two workflows `A` and `B` with their own parameters sections.
 
 ### Description of step
 The first comment block after the section head (`[]`) is the description of the section and will be displayed in the output of command `sos show script`.
@@ -1325,7 +1324,6 @@ that paradigm.
 
 Logically speaking, for a given script and workflow, SoS will
 
-* Evaluate global process defined before the first section
 * Evaluate parameters with either command line input or their default values
 * Evaluate the rest of steps in numeric order
 
