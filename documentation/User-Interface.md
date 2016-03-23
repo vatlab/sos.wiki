@@ -39,7 +39,7 @@ to get detailed description of a particular subcommand.
 
 ```
 $ sos run -h
-usage: sos run [-h] [-d] [-v {0,1,2,3,4}] SCRIPT [WORKFLOW] ...
+usage: SoS run [-h] [-j JOBS] [-d] [-v {0,1,2,3,4}] SCRIPT [WORKFLOW] ...
 
 positional arguments:
   SCRIPT                A SoS script that defines one or more workflows.
@@ -64,6 +64,13 @@ positional arguments:
 
 optional arguments:
   -h, --help            show this help message and exit
+  -j JOBS               Number of concurrent process allowed. A workflow is by
+                        default executed sequentially (-j 1). If a greater
+                        than 1 number is specified SoS will execute the
+                        workflow in parallel mode and execute up to specified
+                        processes concurrently. These include looped processes
+                        within a step (with runtime option `concurrent=True`)
+                        and steps with non-missing required files.
   -d                    Execute the workflow in dryrun mode in which step
                         processes are executed normally but with most SoS
                         actions return directly. SoS also produces diagnoistic
@@ -88,16 +95,8 @@ sos run -d myscript align        # run align workflow in dryrun mode
 The list of acceptable workflow options for `script` can be displayed using command
 
 ```bash
-sos run script [workflow] -h
-```
-
-or
-
-```bash
 sos show script workflow
 ```
-
-A `-j JOBS` option is under development to execute SoS scripts in parallel.
 
 ### subcommand `dryrun`
 

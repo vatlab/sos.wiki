@@ -82,7 +82,9 @@ so that it can be sent to the underlying interpreters as it is. Basically, SoS d
 On top of python string manipulation functions and similar to recently introduced (Python 3.6) format string, SoS uses string interpolation to replace variables and expressions within a string with their values. For example
 
 ```python
+resource_path = '~/.sos/resources'
 ref_genome = '${resource_path}/hg19/refGenome.fasta'
+sample_names = ['A', 'B', 'C']
 title = 'Sample ${sample_names[0]} results'
 all_names = 'Samples ${sample_names}'
 ```
@@ -95,6 +97,15 @@ Here the value of variable `resource_path` and expression `sample_names[0]` are 
   * list of strings will be automatically converted to a string by joining strings with a space or comma. (e.g. `${sample_names}` will be expanded to `sample1 sample2` if `sample_names=['sample1', 'sample2']`),
   * dictionary of strings will be automatically converted to a string by joining dictionary keys with no guarantee on the order of values (e.g. `${names!,}` will be expanded to `A,B` or `B,A` if `names={'A':'sample1', 'B':'sample2'}`).
 
+The above example, if put in a SoS script and executed with `-v3` (debug) flag, would yield
+
+```
+DEBUG: resource_path = '~/.sos/resources'
+DEBUG: ref_genome = '~/.sos/resources/hg19/refGenome.fasta'
+DEBUG: sample_names = ['A', 'B', 'C']
+DEBUG: title = 'Sample A results'
+DEBUG: all_names = 'Samples A B C'
+```
 
 SoS supports nested interpolation, for example
 
