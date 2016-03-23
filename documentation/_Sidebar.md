@@ -42,7 +42,7 @@
     - [Step dependencies](Documentation#step-dependencies)
     - [Step process](Documentation#step-process)
         - [Option `workdir`](Documentation#option-workdir)
-        - [Option `concurrent` (Not implemented)](Documentation#option-concurrent-not-implemented)
+        - [Option `concurrent`](Documentation#option-concurrent)
         - [Option `blocking` (Not implemented)](Documentation#option-blocking-not-implemented)
         - [Step action](Documentation#step-action)
         - [Action `run` and `bash`](Documentation#action-run-and-bash)
