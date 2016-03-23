@@ -1140,7 +1140,7 @@ process: workdir=resource_dir
 run('wget a_url -O filename`)
 ```
 
-#### Option `concurrent` (Not implemented)
+#### Option `concurrent`
 
 Default to `True`.
 
