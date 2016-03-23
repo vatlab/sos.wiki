@@ -9,9 +9,7 @@ Specification of SoS format version 1.0
 * **Step input**: Specifies the input files of the step
 * **Step output**: Specifies the output files of the step
 * **Step dependencies**: Specifies the files that are required by the step
-* **Runtime options**: Specifies the runtime environment and requirements of the step
-* **Step process**: The process that a step executes to complete specified work, specified as one or more Python statements.
-* **Global process**: The process that is defined before any SoS step and will be executed before any step process.
+* **Step process**: The process that a step executes to complete specified work, specified as one or more Python statements. Step processes are executed in separate processes outside of SoS.
 * **Action**: SoS or user-defined Python functions that can be called by step processes.
 
 The SoS syntax obeys the following grammar, given in extended Backus-Naur form (EBNF)
@@ -28,13 +26,13 @@ That is to say, a SoS script contains **comments**, **statements**, an optional 
 ```
 step           = step_header,
                  {comment},
-                 {{assignment}, [input | output | depends | runtime]},
-                 {statement}
+                 {{statement}, [input | output | depends ]},
+                 [process]
 step_header    = "[", names, [":", names | options], "]", NEWLINE
 input          = "input", ":", [expressions], [",", options], NEWLINE
 output         = "output", ":", [expressions], [",", options], NEWLINE
 depends        = "depends", ":", [expressions], [",", options], NEWLINE
-runtime        = "runtime", ":",  [options], NEWLINE
+process        = "process", ":",  [options], NEWLINE, {statement}
 names          = name, ["=", workflow], {",", name, ["=", workflow}
 workflow       = name, ['_', steps], {"+", name, ['_', steps}
 assignment     = name, "=", expression, NEWLINW
@@ -43,7 +41,7 @@ options        = option, {"," option}
 option         = name "=", expression
 ```
 
-A SoS step consists of a header with one or more names, optional options. The body of a SoS step consists of optional commands, assignments, input, output, or depends parameters, followed by arbitrary python statements.
+A SoS step consists of a header with one or more names, optional options. The body of a SoS step consists of optional comments, statements, input, output, or depends parameters, followed by step process.
 
 ## Language (Python)
 
@@ -236,14 +234,14 @@ before `workflow3` is defined.
 [workflow3_10]
 ```
 
-## Global process
+## Global definitions
 
-You can import any Python modules and define any constant variables before any SoS step is defined. This process is called the **global process** and **will be executed repeatedly before each step process**. Global process should contain only constant variables such as version and date of the script, paths to various resources, and utility functions that will be used by later steps. **variables defined in global process is considered readonly** and change of these variables in later steps will trigger an error.
+You can import any Python modules and define any constant variables before any SoS step is defined. This process is called the **global definitions** and **will be executed before each step process**. Global definitions should contain only constant variables such as version and date of the script, paths to various resources, and utility functions that will be used by later steps. **variables defined in global process is considered readonly** and change of these variables in later steps will trigger an error.
 
 In addition to user-defined global variables, SoS defines the following variables before any variables are defined
 
 * **`SOS_VERSION`**: version of SoS command.
-* **`SOS_PYTHON_VERSION`**: version of python interpreter that SoS uses, which is a tuple such as `(2, 7, 3)`.
+* **`SOS_PYTHON_VERSION` (TBD)**: version of python interpreter that SoS uses, which is a tuple such as `(2, 7, 3)`.
 
 Variable `SOS_PYTHON_VERSION` is useful because SoS can be compiled with different versions of python2 and python3, which supports slightly (sometimes greatly) different syntax. Although **it is strongly advised that users should not use python2 or python3-specific statements within SoS**, this variable allows users to write SoS scripts for different flavors of SoS.
 
@@ -530,20 +528,19 @@ Although no item is required for a SoS step, a complete SoS step can have the fo
 # description of the step
 #
 
-var1=value
+statements
 input:    input files, opt1=value1, opt2=value2
-var2=value2
+statements (executed in SoS)
 output:	  output files, opt1=value1, opt2=value2
-var3=value3
+statements (executed in SoS)
 depends:  dependent files, opt1=value1, opt2=value2
-var3=value3
-runtime:  opt1=value1, opt2=value2
-
-step process (python statements)
+statements (executed in SoS)
+process:  opt1=value1, opt2=value2
+statements (step process that will be executed in separate process)
 
 ```
 
-That is to say, step process starts after the definition of step `input`, `output`, `depends`, and `runtime` (all optional). Variable definitions are allowed anywhere, other statements are only allowed in step process.
+That is to say, step process starts after the definition of step `input`, `output`, `depends`, and `process` (all optional). Python statements are allowed anywhere, but statements defined in step `process` will be executed in a separate process.
 
 ### Step options
 
@@ -1059,7 +1056,62 @@ Similar to `output` options, dependent files can also be defined after `input` o
 dependent files determined from loop variables. Option `dynamic` is also available for `depends` options.
 
 
-### Runtime options
+The following figure summarizes the effect of `input`
+and `output` options and input options `group_by` and `for_each` on the flow
+of input and output files and related variables.
+
+[[/media/step_options.jpg]]
+
+### Step process
+
+A step processes consists of Python statements defined after the `process` keyword. Although arbitrary python statements are allowed before step process and can actually perform small tasks, they are executed in the main process. In contrast, **step process** is executed in a separate process and can potentially be executed in parallel.
+
+A step process can execute multiple commands,
+
+```python
+process:
+run('command1')
+run('command2')
+```
+
+make use of extra variables
+
+```python
+process:
+basename = [os.path.basename(x) for x in _input]
+run('command1 with ${basename} and ${_input}')
+```
+
+execute another action if one fails
+
+```python
+process:
+try:
+   action1()
+except RuntimeError:
+   action2()
+```
+
+and execute actions in a loop
+
+```python
+process:
+for par in ['-4', '-6']:
+   run('command with ${par}')
+
+```
+
+The last example is similar to
+
+```
+pars = ['-4', '-6']
+input: for_each=pars
+process:
+run('command with ${_pars}')
+```
+
+but the commands would not be able to be executed in parallel.
+
 
 SoS accepts a list of runtime options that controls how the step process is executed.
 
@@ -1072,7 +1124,7 @@ Option `workdir` controls the working directory of the process. For example, the
 ```python
 [10]
 
-runtime: workdir=resource_dir
+process: workdir=resource_dir
 
 run('wget a_url -O filename`)
 ```
@@ -1088,59 +1140,6 @@ If the step process will be repeated (using input options `group_by` or `for_eac
 Default to `False`.
 
 The step process can only be executed by one instance of SoS. All other SoS instances will wait until one instance complete this step. Option `blocking=True` should be used for processes such as the creation of file index and downloading of resources.
-
-The following figure summarizes the effect of `input`
-and `output` options and input options `group_by` and `for_each` on the flow
-of input and output files and related variables.
-
-[[/media/step_options.jpg]]
-
-### Step process
-
-Step process should be defined **after** step parameters (`input`, `output` etc). SoS considers any line before the next section head (`[]`) or
-the end of file as the process of the step. **Any python statements can be used**.
-
-For example, a step process can execute multiple commands,
-
-```python
-run('command1')
-run('command2')
-```
-
-make use of extra variables
-
-```python
-basename = [os.path.basename(x) for x in _input]
-run('command1 with ${basename} and ${_input}')
-```
-
-execute another action if one fails
-
-```python
-try:
-   action1()
-except RuntimeError:
-   action2()
-```
-
-and execute actions in a loop
-
-```python
-for par in ['-4', '-6']:
-   run('command with ${par}')
-
-```
-
-The last example is similar to
-
-```
-pars = ['-4', '-6']
-input: for_each=pars
-
-run('command with ${_pars}')
-```
-
-but the commands would not be able to be executed in parallel.
 
 #### Step action
 
