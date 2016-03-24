@@ -714,30 +714,6 @@ input:
 passes only files with the first line starting with string `##fileformat=VCF4.1``.
 
 
-#### Option `skip`
-
-Option `skip=True` will make SoS skip the execution of the current step. Using `skip=True` is not very useful so this option is often used with a SoS variable. For example
-
-```python
-[10]
-input:
-	fasta_files,
-	skip=len(fasta_failes) == 1
-
-output: 'merged.fasta'
-
-run('command to merge multiple fasta files.')
-
-fasta_files = _step.output
-```
-
-Here the `skip` option gets the value of `True` if there is only one input file. The command to merge multiple input files would then be skipped.
-
-This example also shows a trick on providing consistent input for later steps. When there is only one file in `fasta_files`, the step will be ignored so
-`fasta_files` is unchanged. If there are multiple files in `fasta_files`, the step will be executed and generates a new fasta file
-called `merged.fasta`. Statement `fasta_files = _step.output`  will save output to vaiable `fasta_files` so that the following
-steps will always get `fasta_files` with a single file.
-
 
 
 #### Option `group_by`
@@ -935,6 +911,43 @@ will produce 4 files: `a-processed-20.txt`, `b-processed-10.txt`, `a-20-txt.out`
 
 Please note that the sigil `{}` is exclusively used for named wildcards and you should not use `${}` because it will be interpreted as strings.
 
+#### Option `skip`
+
+Option `skip` takes either a constant (`True` or `False`) or a function. Option `skip=True`  will make SoS skip the execution of the current step. Using `skip=True` is not very useful so this option is often used with a SoS variable. For example
+
+```python
+[10]
+input:
+	fasta_files,
+	skip=len(fasta_failes) == 1
+
+output: 'merged.fasta'
+
+run('command to merge multiple fasta files.')
+
+fasta_files = _step.output
+```
+
+Here the `skip` option gets the value of `True` if there is only one input file. The command to merge multiple input files would then be skipped.
+
+This example also shows a trick on providing consistent input for later steps. When there is only one file in `fasta_files`, the step will be ignored so
+`fasta_files` is unchanged. If there are multiple files in `fasta_files`, the step will be executed and generates a new fasta file
+called `merged.fasta`. Statement `fasta_files = _step.output`  will save output to vaiable `fasta_files` so that the following
+steps will always get `fasta_files` with a single file.
+
+Another use of option `skip` is to assign it a function. In this case, this function will be applied 
+to each input group with `_input` as the first variable and all `paired_with`, `pattern`, `loop` variables (e.g. `_loopvar`) as keyword arguments. The input group will be skipped if this function returns `False`. For example,
+
+```
+[10]
+def filter_group(ifiles, **kwargs):
+    return all(os.path.getfile(x) > 0 for x in ifiles)
+
+input: group_by='combinations', skip=filter_group
+```
+
+will check all input groups and skip groups with one or two empty files (file size = 0).
+
 
 #### Option `dynamic` (Not implemented)
 
@@ -965,13 +978,13 @@ Options of step `input` are evaluated in the following orders:
 
 1. A list of input files, if specified, would replace `_step.input`, which is by default output from the previous step.
 2. Option `filetype` filters input files. **The output becomes `_step.input`**.
-3. Option `skip` optionally skip the step but does not change `_step.input`.
-4. Option `group_by` groups the files into several groups, named `_input`
-5. Option `for_each` repeat `_input` for each loop var, named `_loopvar` if `for_each='loopvar'`.
-6. Option `paired_with` pairs one or more variables with `_step.input`, variable `paired` is paired with `_step.input` 
+3. Option `group_by` groups the files into several groups, named `_input`
+4. Option `for_each` repeat `_input` for each loop var, named `_loopvar` if `for_each='loopvar'`.
+5. Option `paired_with` pairs one or more variables with `_step.input`, variable `paired` is paired with `_step.input` 
     and variable `_paired` is paired with `_input` in each loop if `paired_with='paired'`
-7. Option `pattern` extract variables from filenames in `_step.input`. Variable `extracted` is paired with `_step.input`
+6. Option `pattern` extract variables from filenames in `_step.input`. Variable `extracted` is paired with `_step.input`
     and variable `_extracted` is paired with `_input` in each loop if `pattern='{extracted}_other_part'`.
+7. Option `skip` optionally skip all or part of the input groups.
 
 The differences between looped and non-loop steps are sumarized in the following figure
 
