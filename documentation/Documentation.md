@@ -10,7 +10,7 @@ Specification of SoS format version 1.0.
 * **Step output**: Specifies the output files of the step
 * **Step dependencies**: Specifies the files that are required by the step
 * **Step process**: The process that a step executes to complete specified work, specified as one or more Python statements. Step processes are executed in separate processes outside of SoS.
-* **Action**: SoS or user-defined Python functions that can be called by step processes.
+* **Action**: SoS or user-defined Python functions. They differ from regular Python function in that they may behave differently in different running mode of SoS (e.g. ignore when executed in dryrun mode).
 
 The SoS syntax obeys the following grammar, given in extended Backus-Naur form (EBNF)
 
@@ -43,16 +43,18 @@ option         = name, "=", expression
 
 A SoS step consists of a header with one or more names, optional options. The body of a SoS step consists of optional comments, statements, input, output, or depends parameters, followed by step process.
 
+This documentation is a comprehensive reference to all SoS features. Please refer to this [SoS quick start tutorial](https://github.com/bpeng2000/SOS/wiki/Quick-Start) to learn some basics of SoS before diving into the details.
+
 ## Language (Python)
 
 SoS uses [Python](http://www.python.org) expressions and statements. If you are unfamiliar with Python, you can learn some basics of Python, usually in less than half a day, by reading some Python tutorials (e.g. [the official python tutorial](https://docs.python.org/2/tutorial/)). This [short introduction](https://docs.python.org/2/tutorial/introduction.html) is good enough for you to use SoS.
 
 SoS makes two modifications to standard Python syntax.
 
-* **String literals quoted by single triple quotes (`''' '''`) are considered to be raw strings**.
-* **String literals are format string that will be interpolated using SoS defined sigil**.
+* String literals quoted by single triple quotes (`''' '''`) are considered to be raw strings.
+* String literals are format string that will be interpolated using SoS defined sigil.
 
-These changes are made to make the inclusion of scripts easier in a SoS script. If you would like to execute a large piece of Python code in SoS and are concerned with changed syntax, you can enclose it in ```python(''' YOUR CODE ''')``` so that they can be executed by a standard python interpreter.
+These changes are made to make the inclusion of scripts easier in a SoS script and are only effective for Python statements in SoS scripts. Modules defined and imported in other python files are interpreted by a standard Python interpreter.
 
 ### Raw multi-line strings
 
@@ -79,23 +81,24 @@ so that it can be sent to the underlying interpreters as it is. Basically, SoS d
 
 ### String interpolation
 
-On top of python string manipulation functions and similar to recently introduced (Python 3.6) format string, SoS uses string interpolation to replace variables and expressions within a string with their values. For example
+On top of python string manipulation functions and similar to recently introduced (Python 3.6) format string, SoS uses string interpolation to replace variables and expressions within a string with their values. For example, expressions `resource_path`, `sample_names[0]` and `sample_names` would be replaced by their values in the following string definitions.
 
 ```python
 resource_path = '~/.sos/resources'
-ref_genome = '${resource_path}/hg19/refGenome.fasta'
-sample_names = ['A', 'B', 'C']
-title = 'Sample ${sample_names[0]} results'
-all_names = 'Samples ${sample_names}'
+ref_genome    = '${resource_path}/hg19/refGenome.fasta'
+
+sample_names  = ['A', 'B', 'C']
+title         = 'Sample ${sample_names[0]} results'
+all_names     = 'Samples ${sample_names}'
 ```
 
-Here the value of variable `resource_path` and expression `sample_names[0]` are replaced with their values when they are quoted between `${` and `}` in a string literal. Depending on the return type of the expression
+Depending on the return type of the expression
 
 * String representations (`repr(obj)`) are returned for objects in simple Python types (e.g. string, True, False, None, numeric numbers)
-* For objects with an iterator interface (e.g. Python `list`, `tuple`, `dict`, `set`), SoS join the string representation of each item by a space or comma as specified by conversion flag `!,` (see later). For example,
+* For objects with an iterator interface (e.g. Python `list`, `tuple`, `dict`, and `set`), SoS join the string representation of each item by a space or comma as specified by conversion flag `!,` (see [conversion and format](#conversion-and-format) for details). For example,
 
-  * list of strings will be automatically converted to a string by joining strings with a space or comma. (e.g. `${sample_names}` will be expanded to `sample1 sample2` if `sample_names=['sample1', 'sample2']`),
-  * dictionary of strings will be automatically converted to a string by joining dictionary keys with no guarantee on the order of values (e.g. `${names!,}` will be expanded to `A,B` or `B,A` if `names={'A':'sample1', 'B':'sample2'}`).
+  * list of strings will be converted to a string by joining strings with a space or comma. (e.g. `${sample_names}` will be expanded to `sample1 sample2` if `sample_names=['sample1', 'sample2']`).
+  * dictionary of strings will be converted to a string by joining dictionary keys with no guarantee on the order of values (e.g. `${names!,}` will be expanded to `A,B` or `B,A` if `names={'A':'sample1', 'B':'sample2'}`).
 
 The above example, if put in a SoS script and executed with `-v3` (debug) flag, would yield
 
@@ -113,30 +116,33 @@ SoS supports nested interpolation, for example
 '${_input[${index}]}'
 ```
 
-would evalulate `${index}` first and evaluate `${_input[?]}` where `?` is the result of `${index}`.
+would evalulate `${index}` and then `${_input[?]}` where `?` is the result of `${index}`.
 
-SoS will not interpolate a nested expression if it causes an error. For example, if `sigil='[ ]'`, SoS will
-not interpolate `[1]` in `"[['a', 'b', 'c'][1]]"` because `['a', 'b', 'c']1` is not a valid expression.
-It will instead keep `[1]`, evaluate `['a', 'b', 'c'][1]` and return `b` as the final result. It is
-of course much better to change to a different sigil than confusing yourself with such expressions.
-
-You can continue to use Python string functions such as
+Note that you can continue to use Python string functions such as
 
 ```python
 ref_genome = resource_path + '/hg19/refGenome.fasta'
-title = 'Result for the first sample {} is invalid'.format(sample_names[0])
+title      = 'Result for the first sample {} is invalid'.format(sample_names[0])
 ```
 
 but string interpolation is recommended for multi-line scripts because it is easier to read.
 
 ### Conversion and format
 
-SoS interpolation also support all string format specification as in the [Python string format specifier](https://docs.python.org/2/library/string.html#formatspec),
-that is to say, you can use `: specifier` at the end of the expression to control the format of the output. For example `'${1/3. :.2f}'` would produce `0.33`
-instead of its long representation `0.3333333333333333`.
+SoS interpolation also support all string format and conversion specification as in the [Python string format specifier](https://docs.python.org/2/library/string.html#formatspec), that is to say, you can use `: specifier` at the end of the expression to control the format of the output. For example
 
-SoS also supports string conversion as specified in [Python string format specifier](https://docs.python.org/2/library/string.html#formatspec).
-For example, the `!r` conversion return a properly quoted string so `${'string'!r}` would be `'string'` instead of `string`. `${_input!r}` is often preferred to `"${_input}"` in cases such as
+* `${1/3. :.2f}` in a string literal yields `0.33` instead of its long representation `0.3333333333333333`, and
+* `${filename!r}` in a string literal yields `'Article by "Jane Eyre"'` (note the quotation mark) if `filename='Article by "Jane Eyre"'`.
+
+The latter is interesting because SoS uses correct quotation marks for filenames with quotation marks, making 
+
+```python
+R('''
+read.csv(${_input!r})
+''')
+```
+
+a safer choice than
 
 ```python
 R('''
@@ -144,33 +150,40 @@ read.csv("${_input}")
 ''')
 ```
 
-because filenames can contain quotation marks so `read.csv("${_input}")` would fail if `input=['filename".txt']`. `read.csv(${_input:r})` would work in these cases because it will back quote special characters if needed.
-
 SoS supports `!q` (quoted) conversion that converts filenames to proper filenames that can be safely used in
-shell command. For example, if the name of your input file contains space, e.g. `input=['result/Bon Jovi.txt']`,
+shell command. For example, the following command 
 
-```python
-run('cat ${_input}`)
-```
-
-would fail because file `result/Bon` in command `cat result/Bon Jovi.txt` does not exist.
 
 ```python
 run('cat ${_input!q}`)
 ```
 
-would be translated to shell-recognizable format such as `cat 'result/Bon Jovi.txt'` or `cat result/Bon\ Jovi.txt` and work as expected.
+would execute
 
-SoS also supports a `,` conversion flag that can be appended to `!r`, `!q`, `!s` (for string representation of a Python object) or just `!`. This tells SoS to join items of sequences by comma instead of a space. For example
-
-```python
-files=['AB.txt', 'C D.txt']
-fname = '${files!q,}'            # AB.txt,C\D.txt or AB.txt,'C D.txt'
-numbers=[1, 2, 4, 5]
-nname = '${numbers!,}'           # 1,2,4,5
+```
+cat 'Bon Jovi.txt'
 ```
 
-will produce `fname='AB.txt,C\D.txt'` and `nname='1,2,4,5'`. The latter can be useful, for example, if you would like to pass a variable to a R script (e.g. `name=c(${numbers!,})`).
+instead of
+
+```
+cat Bon Jovi.txt
+```
+
+for `_input=['Bon Jovi.txt']`. 
+
+
+SoS also supports a `,` conversion flag that can be appended to `!r`, `!q`, `!s` (for string representation of a Python object) or just `!`. This tells SoS to join items of sequences by comma instead of a space. For example, sequences results in the following example are joint by `','`:
+
+```python
+items   = ['A', 'B', 'C']
+inames  = '${items}'               # A B C
+inames  = '${items!,}'             # A,B,C
+inames  = '${items!r,}'            # 'A','B','C'
+
+files   = ['AB.txt', 'C D.txt']
+fname   = '${files!q,}'            # AB.txt,C\D.txt or AB.txt,'C D.txt'
+```
 
 If the default sigil conflicts with the script used, an alternative sigil can be used. Please see section [option `sigil`](#option-sigil) for details.
 
@@ -183,66 +196,58 @@ A SoS script usually starts with lines
 #fileformat=SOS1.0
 ```
 
-The first line allows the script to be executed by command `sos-runner` if it is executed as
-an executable script. The second line tells SoS the format of the script. The `#fileformat`
-line does not have to be the first or second line but should be in the first comment block.
-SOS format 1.0 is assumed if no format line is present.
+The first line allows the script to be executed by command `sos-runner` if it is executed as an executable script. The second line tells SoS the format of the script. The `#fileformat` line does not have to be the first or second line but should be in the first comment block. SOS format 1.0 is assumed if no format line is present.
 
-Other lines in the first comment block are ignored. If you are a vi/vim user, it can be a good
-idea to add
+## Script, workflow and step descriptions
 
-```python
-# vim: set filetype=python: set expandtab : ts=4:
-```
+Comments in a SoS script are mostly meaningful, meaning that they will be displayed in output of commands such as `sos show script`. More specifically
 
-so that vim can highlight your script as a Python script.
+* Comment blocks after the shabang block and before any workflow description or SoS statement are **description of the entire SoS script**.
+* Comment blocks after a comment line with only workflow name and before any SoS statement are considered **workflow descriptions**. Workflow descriptions can be put at the front of the script or between sections.
+* Comments after section head and before the first SoS statement are **step description**
 
-Comment blocks after the shabang and format lines and before any workflow description and
-SoS statement are considered description of the entire SoS script.
-
-Comment blocks after a comment line with only workflow name and before any SoS statement
-are considered workflow descriptions. Workflow descriptions can be put at the front
-of the script or between sections.
-
-For example, the following SoS scripts defines three workflows with script description and
-descriptions of the first two workflows in the front, and the description of the last workflow
-before `workflow3` is defined.
+For example, the output of command `sos show test.sos` for the following script (named `test.sos`)
 
 ```python
+#!/usr/bin/env sos-runner
 #fileformat=SOS1.0
 
-# overall description
-# ...
+# This is a demo script for SoS comments.
 
-# overall description
-# ...
+# human
+# align raw reads to human genome
 
-# workflow1
-# description of workflow 1
-# ...
-# ...
+[*_1]
+# prepare index
+run:
+   command1
 
-# still belong to workflow 1
-# ...
+[human_2]
+# align reads to human genome
+run:
+   command2
 
-# workflow2
-# description of workflow 2
-# ...
+# mouse
+# align raw reads to mouse genome
+[mouse_2]
+# align reads to mouse genome
+run:
+   command3
+```
 
-# still description of workflow 2
+would be
 
-[workflow1_1]
-[workflow2_1]
+```
+This is a demo script for SoS comments.
 
-# ignored comment because it does not start with workflow name
-[workflow2_1]
+Available workflows: human, mouse
+Workflow human:  align raw reads to human genome
+  Step human_1:       prepare index
+  Step human_2:       align reads to human genome
 
-# workflow3
-# description
-[workflow3_0]
-
-# ignored comment
-[workflow3_10]
+Workflow mouse:  align raw reads to mouse genome
+  Step mouse_1:       prepare index
+  Step mouse_2:       align reads to mouse genome
 ```
 
 ## Global definitions
