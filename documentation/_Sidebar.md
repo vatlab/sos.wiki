@@ -7,6 +7,7 @@
     - [String interpolation](Documentation#string-interpolation)
     - [Conversion and format](Documentation#conversion-and-format)
 - [File header](Documentation#file-header)
+- [Script, workflow and step descriptions](Documentation#script-workflow-and-step-descriptions)
 - [Global definitions](Documentation#global-definitions)
 - [Command line options](Documentation#command-line-options)
     - [Optional arguments](Documentation#optional-arguments)
