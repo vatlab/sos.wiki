@@ -27,12 +27,12 @@ That is to say, a SoS script contains **comments**, **statements**, an optional 
 step           = step_header,
                  {comment},
                  {{statement}, [input | output | depends ]},
-                 [process]
+                 [process, NEWLINE, {script} ]
 step_header    = "[", names, [":", names | options], "]", NEWLINE
 input          = "input", ":", [expressions], [",", options], NEWLINE
 output         = "output", ":", [expressions], [",", options], NEWLINE
 depends        = "depends", ":", [expressions], [",", options], NEWLINE
-process        = "process", ":",  [options], NEWLINE, {statement}
+process        = "process" | name, ":",  [options]
 names          = name, ["=", workflow], {",", name, ["=", workflow}
 workflow       = name, ['_', steps], {"+", name, ['_', steps}
 assignment     = name, "=", expression, NEWLINW
@@ -437,7 +437,9 @@ reference = mouse_reference if _step.name == 'mouse' else human_reference
 input: fasta_files
 depends: reference
 
-run('''... ${reference}... ''')
+run:
+
+... ${reference}...
 ```
 
 Here the expression `mouse_reference if _step.name == 'mouse' else human_reference` returns `mouse_reference` if the workflow `mouse` is executed, and `human_reference` otherwise.
@@ -569,13 +571,14 @@ Because a SoS script can include scripts in different languages with different s
 [step_10: sigil=`%( )`]
 title = 'Sample %(sample_names[0]) results'
 
-run('''
+run:
+
 for file in *.fastq
 do
     echo Processing ${file} ...
     echo %(title)
 done
-''')
+
 ```
 
 uses a different sigil style because the embedded shell script uses `${ }`. In this example `${file}` keeps its meaning in the shell script while `%(sample_names[0])` and `%(title)` are replaced by SoS to their values.
@@ -1087,28 +1090,85 @@ of input and output files and related variables.
 
 ### Step process
 
-A step processes consists of Python statements defined after the `process` keyword. Although arbitrary python statements are allowed before step process and can actually perform small tasks, they are executed in the main process. In contrast, **step process** is executed in a separate process and can potentially be executed in parallel.
+SoS step process can be written in two formats -- *function format* and *script format*. In the function format, the actions
+are written as Python functions and the action can be executed as a separate process (with `process` keyword and options)
+or executed inline with SoS. For example, 
 
-A step process can execute multiple commands,
 
-```python
-process:
-run('command1')
-run('command2')
+```
+[10]
+input: group_by='single'
+
+process: concurrent=False
+
+run('''
+samtools index {_input}
+''')
 ```
 
-make use of extra variables
+calls a shell script in a separate process (with `concurrent` turned off) and 
 
-```python
-process:
-basename = [os.path.basename(x) for x in _input]
-run('command1 with ${basename} and ${_input}')
+```
+[10]
+input: group_by='single'
+
+R('''
+pdf('${input}')
+plot(0, 0)
+dev.off()
+''')
+
+```
+calls a R script.
+
+The script format replaces the `process` keyword with action name and put the script directly after the 
+action line. For example, the first example can be written as
+
+```
+[10]
+input: group_by='single'
+run: concurrent=False
+
+samtools index {_input}
 ```
 
-execute another action if one fails
+and the second example can be written as
+
+```
+[10]
+input: group_by='single'
+R: 
+
+pdf('${_input}')
+plot(0, 0)
+dev.off()
+
+```
+
+More actions can be written in this way but runtime options can only be specified in the first action. E.g.
+
+
+```
+[10]
+input: group_by='single'
+run: concurrent=False
+
+samtools index {_input}
+
+R: 
+
+pdf('${_input}.pdf')
+plot(0, 0)
+dev.off()
+
+```
+
+Whereas the script format is simpler to write, it is limited to actions that accept a single string as input.
+The function format can be used for all actions and gives more flexbility. For example, you can execute another action if one fails
 
 ```python
 process:
+
 try:
    action1()
 except RuntimeError:
@@ -1135,7 +1195,6 @@ run('command with ${_pars}')
 
 but the commands would not be able to be executed in parallel.
 
-
 SoS accepts a list of runtime options that controls how the step process is executed.
 
 #### Option `workdir`
@@ -1149,7 +1208,10 @@ Option `workdir` controls the working directory of the process. For example, the
 
 process: workdir=resource_dir
 
-run('wget a_url -O filename`)
+run:
+
+wget a_url -O filename
+
 ```
 
 #### Option `concurrent`
@@ -1219,11 +1281,12 @@ while
 [10]
 input: group_by='single'
 
-python('''
+python:
+
 with open(${input!r}) as data:
    result = ${input!r} + '.res'
    ...
-''')
+
 
 ```
 
@@ -1313,7 +1376,10 @@ step_input = [x[:-4] for x in step_output]
 input: group_by='single'
 
 # create ${_input}.bai from ${_input}
-run('samtools index ${_input}')
+run:
+
+samtools index ${_input}
+
 
 ```
 
