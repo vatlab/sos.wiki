@@ -1,4 +1,4 @@
-Specification of SoS format version 1.0
+Specification of SoS format version 1.0. 
 
 ## Terminology & Grammer
 
