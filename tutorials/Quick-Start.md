@@ -28,7 +28,7 @@ dev.off()
 # Organize your scripts as a SoS script
 The project completed successfully and you needed to archive the scripts for later reference. Instead of having two files lying around with perhaps another ``README`` file to describe what you have done, you can write a single SoS script named ``myanalysis.sos`` with content
 
-```python
+```
 #!/usr/bin/env sos-runner
 #fileformat=SOS1.0
 
@@ -79,7 +79,7 @@ if you give `myanalyis.sos` executable permission (`chmod +x myanalysis.sos`).
 After a while, before you almost forgot about this analysis, you needed to analyze another pair of samples. You could copy ``myanalysis.sos`` to ``myanalysis2.sos``, change filenames and run it, but an easier way is to change your SoS file to accommodate other input files. This can be done by
 defining a command line argument and passing files name to a **SoS variable**:
 
-```python
+```
 #!/usr/bin/env sos-runner
 #fileformat=SOS1.0
 
@@ -130,7 +130,7 @@ sos run myanalysis.sos --fasta_files control1.fasta control2.fasta
 
 Although the SoS script now accepts command line arguments, it is still no more than a compilation of scripts and you immediately realized that it is a waste of time to execute the first command each time. To solve this problem, you can convert the SoS script to a real workflow by telling SoS the input and output of each step:
 
-```python
+```
 #!/usr/bin/env sos-runner
 #fileformat=SOS1.0
 
@@ -192,7 +192,7 @@ SoS allows execution of workflows in parallel. Although the three steps of this 
 executed sequentially, the second step runs the `STAR` command twice on two input files, and can
 be executed in parallel. You can tell this to SoS by modifying the script as follows
 
-```python
+```
 #!/usr/bin/env sos-runner
 #fileformat=SOS1.0
 
