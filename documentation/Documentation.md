@@ -38,7 +38,7 @@ workflow       = name, ['_', steps], {"+", name, ['_', steps}
 assignment     = name, "=", expression, NEWLINW
 expressions    = expression, {",", expression}
 options        = option, {"," option}
-option         = name "=", expression
+option         = name, "=", expression
 ```
 
 A SoS step consists of a header with one or more names, optional options. The body of a SoS step consists of optional comments, statements, input, output, or depends parameters, followed by step process.
