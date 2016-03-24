@@ -903,8 +903,7 @@ run('process ${_input} with variables ${_mutated} and ${_sample_name}')
 
 ```
 
-but it is cleaner because you do not have to do this each time when `bam_files` is used.
-
+but it is cleaner because you do not have to do this each time when `bam_files` is used. If the variable is an attribute of an object (e.g. `aligned.output`), the iterator variable will be named without the attribute part (e.g. `_aligned` for `paired_with='aligned.output'`).
 
 #### Option `pattern`
 
