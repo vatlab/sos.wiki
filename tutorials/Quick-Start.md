@@ -38,29 +38,26 @@ The project completed successfully and you needed to archive the scripts for lat
 
 [1]
 # index reference genome
-run('''
+run:
 STAR --runMode genomeGenerate --genomeFastaFile human38.fasta --genomeDir STAR_index
-''')
 
 [2]
 # align reads to the reference genome
-run('''
+run:
 STAR --genomeDir STAR_index --outSAMtype BAM SortedByCoordinate  --readFilesIn control.fasta \
     --quantMode GeneCounts --outFileNamePrefix aligned/control
 STAR --genomeDir STAR_index --outSAMtype BAM SortedByCoordinate --readFilesIn mutated.fasta \
     --quantMode GeneCounts --outFileNamePrefix aligned/mutated
-''')
 
 [3]
 # compare expression values
-R('''
+R:
 control.count <- read.table('aligned/control.out.tab')
 mutated.count <- read.table('aligned/mutated.out.tab')
 # normalize, compare, output etc, ignored.
 pdf('myfigure.pdf')
 # plot results
 dev.off()
-''')
 
 ```
 
@@ -97,29 +94,26 @@ fasta_files=['control.fasta', 'mutated.fasta']
 
 [1]
 # index reference genome
-run('''
+run:
 STAR --runMode genomeGenerate --genomeFastaFile human38.fasta --genomeDir STAR_index
-''')
 
 [2]
 # align reads to the reference genome
-run('''
+run:
 STAR --genomeDir STAR_index --outSAMtype BAM SortedByCoordinate --readFilesIn ${fasta_files[0]}  \
     --quantMode GeneCounts --outFileNamePrefix aligned/control
 STAR --genomeDir STAR_index --outSAMtype BAM SortedByCoordinate --readFilesIn ${fasta_files[1]}  \
     --quantMode GeneCounts --outFileNamePrefix aligned/mutated
-''')
 
 [3]
 # compare expression values
-R('''
+R:
 control.count <- read.table('aligned/control.out.tab')
 mutated.count <- read.table('aligned/mutated.out.tab')
 # normalize, compare, output etc, ignored.
 pdf('myfigure.pdf')
 # plot results
 dev.off()
-''')
 ```
 A command line argument `fasta_files` is defined in the `[parameters]`
 section of the script. With this definition, you can pass two filenames to
@@ -152,37 +146,30 @@ fasta_files=['control.fasta', 'mutated.fasta']
 [1]
 # create a index for reference genome
 output: 'STAR_index/chrName.txt'
-
-run('''
+run:
 STAR --runMode genomeGenerate --genomeFastaFile human38.fasta --genomeDir STAR_index
-''')
 
 [2]
 # align the reads to the reference genome
 input:    fasta_files
 depends:  'STAR_index/chrName.txt'
 output:   ['aligned/control.out.tab', 'aligned/mutated.out.tab']
-
-run('''
+run:
 STAR --genomeDir STAR_index --outSAMtype BAM SortedByCoordinate  --readFilesIn ${_input[0]}  \
     --quantMode GeneCounts --outFileNamePrefix aligned/control
 STAR --genomeDir STAR_index --outSAMtype BAM SortedByCoordinate --readFilesIn ${_input[1]}  \
     --quantMode GeneCounts --outFileNamePrefix aligned/mutated
-''')
 
 [3]
 # compare expression values
 output: 'myfigure.pdf'
-
-R('''
+R:
 control.count <- read.table('${_input[0]}')
 mutated.count <- read.table('${_input[1]}')
 # normalize, compare, output etc, ignored.
 pdf('myfigure.pdf')
 # plot results
 dev.off()
-''')
-
 ```
 
 Here we
@@ -221,11 +208,8 @@ fasta_files=['control.fasta', 'mutated.fasta']
 [1]
 # create a index for reference genome
 output: 'STAR_index/chrName.txt'
-
-run('''
+run:
 STAR --runMode genomeGenerate --genomeFastaFile human38.fasta --genomeDir STAR_index
-''')
-
 
 [2]
 # align the reads to the reference genome
@@ -234,24 +218,20 @@ sample_type=['control', 'mutated']
 input:    fasta_files, group_by='single', paired_with='sample_type'
 depends:  'STAR_index/chrName.txt'
 output:   ['aligned/control.out.tab', 'aligned/mutated.out.tab']
-
-run('''
+run:
 STAR --genomeDir STAR_index --outSAMtype BAM SortedByCoordinate  --readFilesIn ${_input!q}  \
     --quantMode GeneCounts --outFileNamePrefix aligned/${_sample_type}
-''')
 
 [3]
 # compare expression values
 output: 'myfigure.pdf'
-
-R('''
+R:
 control.count <- read.table(${_input[0]})
 mutated.count <- read.table(${_input[1]})
 # normalize, compare, output etc, ignored.
 pdf('myfigure.pdf')
 # plot results
 dev.off()
-''')
 
 ```
 
