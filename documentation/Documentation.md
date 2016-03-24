@@ -1156,7 +1156,7 @@ R:
     dev.off()
 ```
 
-if you prefer.
+if you prefer. Because all SoS keywords starts from the first column, indentation can help avoid trouble if your script contains strings such as `[1]` and `option:`.
 
 More actions can be written in this way but runtime options can only be specified in the first action. For example, the following step calls two actions `run` and `R` in a step process.
 
