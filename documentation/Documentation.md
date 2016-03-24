@@ -1098,7 +1098,6 @@ or executed inline with SoS. For example,
 ```
 [10]
 input: group_by='single'
-
 process: concurrent=False
 
 run('''
@@ -1145,21 +1144,34 @@ dev.off()
 
 ```
 
-More actions can be written in this way but runtime options can only be specified in the first action. E.g.
+**The script is a string without quotation marks** and the normal string interpolation will take place. Also, SoS will dedent the text (remove all common leading white spaces) so you can write the example as
 
+```
+[10]
+input:
+    group_by='single'
+R: 
+    pdf('${_input}')
+    plot(0, 0)
+    dev.off()
+```
+
+if you prefer.
+
+More actions can be written in this way but runtime options can only be specified in the first action. For example, the following step calls two actions `run` and `R` in a step process.
 
 ```
 [10]
 input: group_by='single'
 run: concurrent=False
 
-samtools index {_input}
+    samtools index {_input}
 
 R: 
 
-pdf('${_input}.pdf')
-plot(0, 0)
-dev.off()
+    pdf('${_input}.pdf')
+    plot(0, 0)
+    dev.off()
 
 ```
 
