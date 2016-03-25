@@ -2,17 +2,17 @@ Specification of SoS format version 1.0.
 
 ## Terminology & Grammer
 
-* **Script**: A SoS script that defines one or more workflows
+* **Script**: A SoS script that defines one or more workflows.
 * **Workflow**: A sequence of processes that can be executed to complete certain task.
 * **Step**: A step of a workflow that perform one piece of the workflow.
 * **Step options**: Options of the step that assist the definition of the workflow.
-* **Step input**: Specifies the input files of the step
-* **Step output**: Specifies the output files of the step
-* **Step dependencies**: Specifies the files that are required by the step
+* **Step input**: Specifies the input files of the step.
+* **Step output**: Specifies the output files of the step.
+* **Step dependencies**: Specifies the files that are required by the step.
 * **Step process**: The process that a step executes to complete specified work, specified as one or more Python statements. Step processes are executed in separate processes outside of SoS.
 * **Action**: SoS or user-defined Python functions. They differ from regular Python function in that they may behave differently in different running mode of SoS (e.g. ignore when executed in dryrun mode).
 
-The SoS syntax obeys the following grammar, given in extended Backus-Naur form (EBNF)
+The SoS syntax obeys the following grammar, given in extended Backus-Naur form (EBNF):
 
 ```
 Script         = {comment}, {statement}, [parameter_step], {step};
