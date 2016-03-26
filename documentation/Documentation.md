@@ -1211,7 +1211,7 @@ Default to `False`.
 
 The step process can only be executed by one instance of SoS. All other SoS instances will wait until one instance complete this step. Option `blocking=True` should be used for processes such as the creation of file index and downloading of resources.
 
-#### Step action
+### Step action
 
 Although arbitrary python functions can be used in SoS step process, SoS defines some **`actions`** (e.g. the `run` function in the aforementioned examples)
 that can be used in a SoS script. The only difference between a SoS action and a regular Python function is that they can behave differently
