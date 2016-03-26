@@ -9,7 +9,7 @@ Specification of SoS format version 1.0.
 * **Step input**: Specifies the input files of the step.
 * **Step output**: Specifies the output files of the step.
 * **Step dependencies**: Specifies the files that are required by the step.
-* **Step process**: The process that a step executes to complete specified work, specified as one or more Python statements. Step processes are executed in separate processes outside of SoS.
+* **Step process**: The process that a step executes to complete specified work, specified as one or more Python statements.
 * **Action**: SoS or user-defined Python functions. They differ from regular Python function in that they may behave differently in different running mode of SoS (e.g. ignore when executed in dryrun mode).
 
 The SoS syntax obeys the following grammar, given in extended Backus-Naur form (EBNF):
@@ -21,7 +21,7 @@ parameter_step = "[parameters]", NEWLINE, {[comment], assignment}
 assignment     = name, "=", expression, NEWLINE
 ```
 
-That is to say, a SoS script contains **comments**, **statements**, an optional **parameter step** with multiple assignment statements, and one or more SoS **steps**. Here `name`, `expression` and `statement` are arbitrary [Python](http://www.python.org) names, expression and statements with added SoS features.
+That is to say, a SoS script contains **comments**, **statements**, an optional **parameter step** with multiple assignment statements, and one or more SoS **steps**. Here `name`, `expression` and `statement` are arbitrary [Python](http://www.python.org) names, expression and statements with added SoS features. **SoS requires Python 3 and does not support Python 2.x specific syntax**
 
 ```
 step           = step_header,
@@ -47,7 +47,7 @@ This documentation is a comprehensive reference to all SoS features. Please refe
 
 ## Language (Python)
 
-SoS uses [Python](http://www.python.org) expressions and statements. If you are unfamiliar with Python, you can learn some basics of Python, usually in less than half a day, by reading some Python tutorials (e.g. [the official python tutorial](https://docs.python.org/2/tutorial/)). This [short introduction](https://docs.python.org/2/tutorial/introduction.html) is good enough for you to use SoS.
+SoS uses [Python](http://www.python.org) expressions and statements. If you are unfamiliar with Python, you can learn some basics of Python, usually in less than half a day, by reading some Python tutorials (e.g. [the official python tutorial](https://docs.python.org/3/tutorial/)). This [short introduction](https://docs.python.org/3/tutorial/introduction.html) is good enough for you to use SoS.
 
 SoS makes two modifications to standard Python syntax.
 
@@ -116,7 +116,7 @@ SoS supports nested interpolation, for example
 '${_input[${index}]}'
 ```
 
-would evalulate `${index}` and then `${_input[?]}` where `?` is the result of `${index}`.
+would evaluate `${index}` and then `${_input[?]}` where `?` is the result of `${index}`.
 
 Note that you can continue to use Python string functions such as
 
@@ -267,7 +267,6 @@ Python functions, classes, variables can be defined or imported (`import`) befor
 In addition to user-defined global variables, SoS defines the following variables before any variables are defined
 
 * **`SOS_VERSION`**: version of SoS command.
-* **`SOS_PYTHON_VERSION` (TBD)**: version of python interpreter that SoS uses, which is a tuple such as `(2, 7, 3)`.
 
 Variable `SOS_PYTHON_VERSION` is useful because SoS can be compiled with different versions of python2 and python3, which supports slightly (sometimes greatly) different syntax. Although **it is strongly advised that users should not use python2 or python3-specific statements within SoS**, this variable allows users to write SoS scripts for different flavors of SoS.
 
@@ -597,7 +596,6 @@ run:
 		echo Processing ${file} ...
 		echo %(title)
 	done
-
 ```
 
 uses a different sigil style because the embedded shell script uses `${ }`. In this example `${file}` keeps its meaning in the shell script while `%(sample_names[0])` and `%(title)` are replaced by SoS to their values.
@@ -619,7 +617,6 @@ run('align ${_input}')
 [20]
 input: aligned
 ...
-
 ```
 
 #### Option `target` (Not implemented)
@@ -1015,7 +1012,6 @@ output:
 	'${_input}.bai'
 
 run('''samtools index ${_input} ''')
-
 ```
 
 Note that you can specify all output files, e.g.
@@ -1065,7 +1061,6 @@ output: 'results/*.bam', dynamic=True
 This effectively makes the output of this step (`step_output`) and any step that depends on it dynamic
 and be treated differently during the planning of the workflow.
 
-
 ### Step dependencies
 
 This item specifies files that are required for the step. Although not required, it is a good practice to list resource files and other dependency files for a particular step. For example
@@ -1083,7 +1078,6 @@ depends:
 Similar to `output` options, dependent files can also be defined after `input` options and consist of
 dependent files determined from loop variables. Option `dynamic` is also available for `depends` options.
 
-
 The following figure summarizes the effect of `input`
 and `output` options and input options `group_by` and `for_each` on the flow
 of input and output files and related variables.
@@ -1092,52 +1086,68 @@ of input and output files and related variables.
 
 ### Step process
 
-SoS step process can be written in two formats -- *function format* and *script format*. In the function format, the actions
-are written as Python functions and the action can be executed as a separate process (with `process` keyword and options)
-or executed inline with SoS. For example, 
-
+The `process` marks the beginning of step process, with optional runtime options to control its execution. For example,
 
 ```
 [10]
 input: group_by='single'
-process: concurrent=False
+process: concurrent=True
 
 run('''
 samtools index {_input}
 ''')
 ```
 
-calls a shell script in a separate process (with `concurrent` turned off) and 
+execute a shell script in parallel (with `concurrent=True`). The step process can consists of arbitrary python statements and execute multiple step actions. For example, 
+
+```python
+process:
+try:
+   action1()
+except RuntimeError:
+   action2()
+```
+
+execute `action1` and `action2` if `action1` raises an error. 
+
+```python
+process:
+for par in ['-4', '-6']:
+   run('command with ${par}')
+```
+
+executes commands in a loop. This is similar to
+
+```
+pars = ['-4', '-6']
+input: for_each=pars
+process:
+run('command with ${_pars}')
+```
+but the `for` loop version would not be able to be executed in parallel. Note that SoS actions can be used outside of `step process` but only statements specified after the `process` keyword can have runtime options and be executed in separate processes.
+
+#### Script format of step process
+
+SoS allows you to write `process step` in a special script format. For example,
 
 ```
 [10]
 input: group_by='single'
 
+process: concurrent=True
 R('''
 pdf('${input}')
 plot(0, 0)
 dev.off()
 ''')
-
 ```
-calls a R script.
 
-The script format replaces the `process` keyword with action name and put the script directly after the 
-action line. For example, the first example can be written as
+can be written as 
 
 ```
 [10]
 input: group_by='single'
-run: concurrent=False
-samtools index {_input}
-```
-
-and the second example can be written as
-
-```
-[10]
-input: group_by='single'
-R: 
+R: concurrent=True
 pdf('${_input}')
 plot(0, 0)
 dev.off()
@@ -1149,7 +1159,7 @@ dev.off()
 [10]
 input:
     group_by='single'
-R: 
+R: concurrent=True
     pdf('${_input}')
     plot(0, 0)
     dev.off()
@@ -1171,39 +1181,9 @@ R:
     dev.off()
 ```
 
-Whereas the script format is simpler to write, it is limited to actions that accept a single string as input.
-The function format can be used for all actions and gives more flexbility. For example, you can execute another action if one fails
-
-```python
-process:
-try:
-   action1()
-except RuntimeError:
-   action2()
-```
-
-and execute actions in a loop
-
-```python
-process:
-for par in ['-4', '-6']:
-   run('command with ${par}')
-
-```
-
-The last example is similar to
-
-```
-pars = ['-4', '-6']
-input: for_each=pars
-process:
-run('command with ${_pars}')
-```
-
-but the commands would not be able to be executed in parallel.
+Although the script format is more concise and easier to read, it is limited to actions that accept a single string as input and is less flexible (no flow control etc).
 
 SoS accepts a list of runtime options that controls how the step process is executed.
-
 #### Option `workdir`
 
 Default to current working directory.
@@ -1213,19 +1193,17 @@ Option `workdir` controls the working directory of the process. For example, the
 ```python
 [10]
 
-process: workdir=resource_dir
+run: workdir=resource_dir
 
-run:
-
-wget a_url -O filename
+  wget a_url -O filename
 
 ```
 
 #### Option `concurrent`
 
-Default to `True`.
+Default to `False`.
 
-If the step process will be repeated (using input options `group_by` or `for_each`), the loop process is assumed to be parallel executable. If for some reason this assumption is wrong, you can set option `concurrent=False` to let the processes execute sequentially.
+If the step process is repeated for different input files or parameters (using input options `group_by` or `for_each`), the loop process can be execute in parallel, up to the maximum number of concurrent jobs specified by command line option `-j`. 
 
 #### Option `blocking` (Not implemented)
 
