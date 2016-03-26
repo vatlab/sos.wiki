@@ -42,6 +42,7 @@
         - [Option `dynamic` (Not implemented)](Documentation#option-dynamic-not-implemented)
     - [Step dependencies](Documentation#step-dependencies)
     - [Step process](Documentation#step-process)
+        - [Script format of step process](Documentation#script-format-of-step-process)
         - [Option `workdir`](Documentation#option-workdir)
         - [Option `concurrent`](Documentation#option-concurrent)
         - [Option `blocking` (Not implemented)](Documentation#option-blocking-not-implemented)
