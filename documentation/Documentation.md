@@ -1086,6 +1086,8 @@ of input and output files and related variables.
 
 ### Step process
 
+#### Step `process`
+
 The `process` marks the beginning of step process, with optional runtime options to control its execution. For example,
 
 ```
@@ -1124,9 +1126,34 @@ input: for_each=pars
 process:
 run('command with ${_pars}')
 ```
-but the `for` loop version would not be able to be executed in parallel. Note that SoS actions can be used outside of `step process` but only statements specified after the `process` keyword can have runtime options and be executed in separate processes.
 
-#### Script format of step process
+but the `for` loop version would not be able to be executed in parallel. Note that SoS actions can be used outside of `step process` but only statements specified after the `process` keyword can have runtime options and be executed in separate processes. That is to say,
+
+```
+pars = ['-4', '-6']
+input: for_each=pars
+run('command with ${_pars}')
+```
+
+is equivalent to 
+
+```
+pars = ['-4', '-6']
+input: for_each=pars
+process:
+run('command with ${_pars}')
+```
+
+but the latter can have additional runtime options to run commands in parallel
+
+```
+pars = ['-4', '-6']
+input: for_each=pars
+process: concurrent=True
+run('command with ${_pars}')
+```
+
+#### Script format
 
 SoS allows you to write `process step` in a special script format. For example,
 
@@ -1172,7 +1199,7 @@ More actions can be written in this way but runtime options can only be specifie
 ```
 [10]
 input: group_by='single'
-run: concurrent=False
+run: concurrent=True
     samtools index {_input}
 
 R: 
