@@ -46,7 +46,7 @@
         - [Option `workdir`](Documentation#option-workdir)
         - [Option `concurrent`](Documentation#option-concurrent)
         - [Option `blocking` (Not implemented)](Documentation#option-blocking-not-implemented)
-        - [Step action](Documentation#step-action)
+    - [Step action](Documentation#step-action)
         - [Action `run` and `bash`](Documentation#action-run-and-bash)
         - [Action `python` and `python3`](Documentation#action-python-and-python3)
         - [Action `R`](Documentation#action-r)
