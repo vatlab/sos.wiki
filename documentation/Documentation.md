@@ -1353,6 +1353,32 @@ search_output('STAR --version', ['2.4.0', '2.5.0'])
 ```
 checks the output of command `STAR --version` and raises an error if it does not contain string `2.4.0` or `2.5.0`.
 
+
+## Utility functions
+
+### Function `expand_pattern`
+
+Function `expand_pattern` is the function alternative to output option `pattern`.
+
+```python
+output: expand_pattern('{a}_{b}.txt')
+```
+
+is equivalent to
+
+```python
+output: pattern='{a}_{b}.txt'
+```
+
+It can however be used if you would like to post-process outcome of the `pattern` option, for example,
+
+```
+output: [x for x in expand_pattern('{a}_{b}.txt') if '200' not in x]
+```
+
+removes output files if the output file contains `200`.
+
+
 ## Auxiliary workflow steps (Not implemented)
 
 Auxiliary steps are special steps that are used only when a target is needed but not available. Such steps are defined in the format of
@@ -1418,31 +1444,6 @@ You can even mix the forward, input-oriented style with backward, output-oriente
 designed to be helper steps that could be called multiple times during the execution of a workflow**. If you are strongly inclined
 to the makefile-like rule-based workflow system, make or snakemake should be better because they are specifically designed around
 that paradigm.
-
-### Utility functions
-
-#### Function `expand_pattern`
-
-Function `expand_pattern` is the function alternative to output option `pattern`.
-
-```python
-output: expand_pattern('{a}_{b}.txt')
-```
-
-is equivalent to
-
-```python
-output: pattern='{a}_{b}.txt'
-```
-
-It can however be used if you would like to post-process outcome of the `pattern` option, for example,
-
-```
-output: [x for x in expand_pattern('{a}_{b}.txt') if '200' not in x]
-```
-
-removes output files if the output file contains `200`.
-
 
 ## Execution of workflows
 
