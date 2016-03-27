@@ -1419,6 +1419,30 @@ designed to be helper steps that could be called multiple times during the execu
 to the makefile-like rule-based workflow system, make or snakemake should be better because they are specifically designed around
 that paradigm.
 
+### Utility functions
+
+#### Function `expand_pattern`
+
+Function `expand_pattern` is the function alternative to output option `pattern`.
+
+```python
+output: expand_pattern('{a}_{b}.txt')
+```
+
+is equivalent to
+
+```python
+output: pattern='{a}_{b}.txt'
+```
+
+It can however be used if you would like to post-process outcome of the `pattern` option, for example,
+
+```
+output: [x for x in expand_pattern('{a}_{b}.txt') if '200' not in x]
+```
+
+removes output files if the output file contains `200`.
+
 
 ## Execution of workflows
 
