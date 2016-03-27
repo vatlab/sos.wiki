@@ -1356,6 +1356,14 @@ checks the output of command `STAR --version` and raises an error if it does not
 
 ## Utility functions
 
+SoS exposes a few utility functions that can be helpful from time to time. They are by default not available to SoS scripts so you will have to explicitly import them from sos to use them. For example, 
+
+```
+from sos import expand_pattern
+```
+
+import function `expand_pattern` to your script.
+
 ### Function `expand_pattern`
 
 Function `expand_pattern` is the function alternative to output option `pattern`.
