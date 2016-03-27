@@ -57,6 +57,8 @@
         - [Action `warn_if`](Documentation#action-warn_if)
         - [Action `search_output`](Documentation#action-search_output)
 - [Auxiliary workflow steps (Not implemented)](Documentation#auxiliary-workflow-steps-not-implemented)
+    - [Utility functions](Documentation#utility-functions)
+        - [Function `expand_pattern`](Documentation#function-expand_pattern)
 - [Execution of workflows](Documentation#execution-of-workflows)
 
 **User Interface**
