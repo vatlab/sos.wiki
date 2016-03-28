@@ -427,18 +427,18 @@ or
 [fly_40]
 ```
 
-In the last case, step defined by `[*_30,fly_40]` will be expanded to ``mouse_30``, ``human_30``, ``fly_30``, and ``fly_50`` and will be executed twice for the `fly` workflow. Note that workflow steps can use variable `_step.workflow` to act (slightly) differently for different workflows. For example,
+In the last case, step defined by `[*_30,fly_40]` will be expanded to ``mouse_30``, ``human_30``, ``fly_30``, and ``fly_50`` and will be executed twice for the `fly` workflow. Note that workflow steps can use variable `step_name` to act (slightly) differently for different workflows. For example,
 
 ```python
 [mouse_20,human_20]
-reference = mouse_reference if _step.workflow == 'mouse' else human_reference
+reference = mouse_reference if step_name.startswith('mouse') else human_reference
 
 input: fasta_files
 depends: reference
 
 ```
 
-Here the expression `mouse_reference if _step.workflow == 'mouse' else human_reference` returns `mouse_reference` if the workflow `mouse` is executed, and `human_reference` otherwise. 
+Here the variable `step_name` is `mouse_20` or `human_20` depending on the workflow being executed, and expression `mouse_reference if step_name.startswith('mouse') else human_reference` returns `mouse_reference` if the workflow `mouse` is executed, and `human_reference` otherwise. 
 
 ### Subworkflow
 
@@ -514,7 +514,7 @@ A SoS step with nested workflow has its own `input` and `output` and the nested 
 [a=b]
 parameters = range(20)
 input: 'some.txt', for_each='parameters'
-output: '${_input}_${_parameters}.res'
+output: '${input}_${_parameters}.res'
 
 ```
 
@@ -587,14 +587,14 @@ uses a different sigil style because the embedded shell script uses `${ }`. In t
 
 #### Option `alias`
 
-SoS defines a variable `_step` that keeps the basic information of the step, including attributes `name`, `workflow`, `index`, `input`, `depends`, and `output`. If a name is specified by option `alias`, `_step` will become returned to the master process under that name and can be referred to by later steps. The value of this option should be a quoted string (e.g. `alias='align'`). For example, the following step assigns `index` (10), `input` (`fasta_files`), `output` (`['accepted_reads.bam', 'summary.stat']`) to variable `align` so that a later step can refer to it.
+SoS executes each step in a separate process and by default does not return any result to the master SoS process. If an option `alias` is specified with a name, a SoS step will return an object with specified name and attributes `name`, `input`, `depends`, and `output`. The value of this option should be a quoted string (e.g. `alias='align'`). For example, the following step assigns `index` (10), `input` (`fasta_files`), `output` (`['accepted_reads.bam', 'summary.stat']`) to variable `align` so that a later step can refer to it.
 
 ```python
 [10: alias='align']
 input: fasta_files
 output: 'accepted_reads.bam', 'summary.stat'
 
-run('align ${_input}')
+run('align ${input}')
 
 [20]
 input: align.output
@@ -758,8 +758,7 @@ input:
 	sorted([x for x in fastq_files if '_R2_' in x]),
 	group_by='pairs'
 
-run('echo ${_input}')
-
+run('echo ${input}')
 ```
 
 will take all input files and sort them by `_R1_` and `_R2_` and by filename, and pair them.
@@ -891,15 +890,9 @@ output: 'merged.fasta'
 
 run('command to merge multiple fasta files.')
 
-fasta_files = _step.output
 ```
 
 Here the `skip` option gets the value of `True` if there is only one input file. The command to merge multiple input files would then be skipped.
-
-This example also shows a trick on providing consistent input for later steps. When there is only one file in `fasta_files`, the step will be ignored so
-`fasta_files` is unchanged. If there are multiple files in `fasta_files`, the step will be executed and generates a new fasta file
-called `merged.fasta`. Statement `fasta_files = _step.output`  will save output to vaiable `fasta_files` so that the following
-steps will always get `fasta_files` with a single file.
 
 Another use of option `skip` is to assign it a function. In this case, this function will be applied 
 to each input group with `_input` as the first variable and all `paired_with`, `pattern`, `loop` variables (e.g. `_loopvar`) as keyword arguments. The input group will be skipped if this function returns `False`. For example,
@@ -942,13 +935,13 @@ steps have been completed.
 
 Options of step `input` are evaluated in the following orders:
 
-1. A list of input files, if specified, would replace `_step.input`, which is by default output from the previous step.
-2. Option `filetype` filters input files. **The output becomes `_step.input`**.
+1. A list of input files, if specified, would replace `input`, which is by default output from the previous step.
+2. Option `filetype` filters input files. **The output becomes `input`**.
 3. Option `group_by` groups the files into several groups, named `_input`
 4. Option `for_each` repeat `_input` for each loop var, named `_loopvar` if `for_each='loopvar'`.
-5. Option `paired_with` pairs one or more variables with `_step.input`, variable `paired` is paired with `_step.input` 
+5. Option `paired_with` pairs one or more variables with `input`, variable `paired` is paired with `input` 
     and variable `_paired` is paired with `_input` in each loop if `paired_with='paired'`
-6. Option `pattern` extract variables from filenames in `_step.input`. Variable `extracted` is paired with `_step.input`
+6. Option `pattern` extract variables from filenames in `input`. Variable `extracted` is paired with `input`
     and variable `_extracted` is paired with `_input` in each loop if `pattern='{extracted}_other_part'`.
 7. Option `skip` optionally skip all or part of the input groups.
 
@@ -962,8 +955,8 @@ The differences between looped and non-loop steps are sumarized in the following
 #### Output files
 
 Output files of a step can be specified by step `output`. Whereas step `input` override or
-change SoS provided variable `_step.input` to produce one or more variable `_input`,
-the step `output` specify `_step.output` which should be `[]` if no output is generated
+change SoS provided variable `input` to produce one or more variable `_input`,
+the step `output` specify `output` which should be `[]` if no output is generated
 (or of interest). For example,
 
 ```python
@@ -979,7 +972,7 @@ output:
 
 ```
 
-In case of `input` loop, step `output` actually generates variables `_output` for each input loop. `_step.output`
+In case of `input` loop, step `output` actually generates variables `_output` for each input loop. `output`
 is the sum of all `_output` with duplicated filenames removed. For example, the following
 step accepts one or more bam files and index them using command `samtools index`. The input files are passed one
 by one so generate multiple `output` files (`'${_input}.bai'`). The output of this step is then the collection of
