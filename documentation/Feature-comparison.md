@@ -20,6 +20,6 @@ The following is a brief comparison between features of major workflow systems, 
 | Sub and combined workflow | Yes | No | No | No |
 | Nested workflow | Yes | No | No | No |
 | #include | Yes | Yes | ? | ? |
-| Unique features | | | | |
+| **Unique features** | | | | |
 | make-file, rule based | | yes | | |
 | tempfile | |Yes | | |
