@@ -101,9 +101,11 @@ STAR --runMode genomeGenerate --genomeFastaFile human38.fasta --genomeDir STAR_i
 # align reads to the reference genome
 run:
 STAR --genomeDir STAR_index --outSAMtype BAM SortedByCoordinate \
-    --readFilesIn ${fasta_files[0]} --quantMode GeneCounts --outFileNamePrefix aligned/control
+    --readFilesIn ${fasta_files[0]} --quantMode GeneCounts \
+    --outFileNamePrefix aligned/control
 STAR --genomeDir STAR_index --outSAMtype BAM SortedByCoordinate \
-    --readFilesIn ${fasta_files[1]} --quantMode GeneCounts --outFileNamePrefix aligned/mutated
+    --readFilesIn ${fasta_files[1]} --quantMode GeneCounts \
+    --outFileNamePrefix aligned/mutated
 
 [3]
 # compare expression values
