@@ -23,3 +23,5 @@ The following is a brief comparison between features of major workflow systems u
 | **Unique features** | | | | |
 | make-file, rule based | | yes | | |
 | tempfile | |Yes | | |
+| direct script inclusion | Yes | ? | | |
+
