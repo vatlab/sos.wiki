@@ -17,11 +17,13 @@ The following is a brief comparison between features of major workflow systems u
 | **Workflow features** | | | | |
 | Create workflow from executed jobs| | | | Yes |
 | Workflow repository |No |Yes (github)|? |Yes|
-| Sub and combined workflow | Yes | No | No | No |
+| Sub workflow | Yes | Yes | No | No |
+| Combined workflow | Yes | No | No | No |
 | Nested workflow | Yes | No | No | No |
 | #include | Yes | Yes | ? | ? |
 | **Unique features** | | | | |
 | make-file, rule based | | yes | | |
 | tempfile | |Yes | | |
 | direct script inclusion | Yes | ? | | |
+| Report (HTML) | | Yes | |  |
 
