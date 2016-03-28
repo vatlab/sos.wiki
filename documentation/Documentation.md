@@ -100,6 +100,8 @@ Depending on the return type of the expression
   * List of strings will be converted to a string by joining strings with a space or comma.
   * Dictionary of strings will be converted to a string by joining dictionary keys with no guarantee on the order of values.
 
+If you are unhappy with the string conversion, you can always format your object using python expressions such as `${repr(obj)}` and `${', '.join(x for x in obj)}`.
+
 SoS supports nested interpolation, for example
 
 ```python
