@@ -6,6 +6,7 @@
 **Documentation**
 
 * [[Documentation|Documentation]]
+* [[Feature Comparison|Feature-comparison]]
 * [[User Interface|User-Interface]]
 
 **Tutorials**
