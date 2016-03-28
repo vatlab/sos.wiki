@@ -155,17 +155,17 @@ input:    fasta_files
 depends:  'STAR_index/chrName.txt'
 output:   ['aligned/control.out.tab', 'aligned/mutated.out.tab']
 run:
-STAR --genomeDir STAR_index --outSAMtype BAM SortedByCoordinate  --readFilesIn ${_input[0]}  \
+STAR --genomeDir STAR_index --outSAMtype BAM SortedByCoordinate  --readFilesIn ${input[0]}  \
     --quantMode GeneCounts --outFileNamePrefix aligned/control
-STAR --genomeDir STAR_index --outSAMtype BAM SortedByCoordinate --readFilesIn ${_input[1]}  \
+STAR --genomeDir STAR_index --outSAMtype BAM SortedByCoordinate --readFilesIn ${input[1]}  \
     --quantMode GeneCounts --outFileNamePrefix aligned/mutated
 
 [3]
 # compare expression values
 output: 'myfigure.pdf'
 R:
-control.count <- read.table('${_input[0]}')
-mutated.count <- read.table('${_input[1]}')
+control.count <- read.table('${input[0]}')
+mutated.count <- read.table('${input[1]}')
 # normalize, compare, output etc, ignored.
 pdf('myfigure.pdf')
 # plot results
@@ -177,7 +177,7 @@ Here we
 - Use **output directive** to specify the expected output of all steps2.
 - Use **input directive** to specify the input of step 2. Step 1 by default has no input and input for step 3 by default is the output of step 2, its previous step.
 - Use **depends directive** to let step 2 depend on the output of step 1.
-- Use `${_input[0]}` and `${_input[1]}` in step 2 and 3 because these steps now have properly-defined `input`. This variable is defined by step input and is named with a leading underscore because it is a temporary variable local to the step.
+- Use `${input[0]}` and `${input[1]}` in step 2 and 3 because these steps now have properly-defined `input`. This variable is defined by step input as the input file of the step.
 
 With such information, when you run the same command
 
@@ -226,8 +226,8 @@ STAR --genomeDir STAR_index --outSAMtype BAM SortedByCoordinate  --readFilesIn $
 # compare expression values
 output: 'myfigure.pdf'
 R:
-control.count <- read.table(${_input[0]})
-mutated.count <- read.table(${_input[1]})
+control.count <- read.table(${input[0]})
+mutated.count <- read.table(${input[1]})
 # normalize, compare, output etc, ignored.
 pdf('myfigure.pdf')
 # plot results
@@ -237,7 +237,7 @@ dev.off()
 
 Here we
 
-1. Use option `group_by='single'` to pass input one by one to action. The action will be executed twice with `input` set to the first and second input file respectively.
+1. Use option `group_by='single'` to pass input one by one to action. The action will be executed twice with `_input` set to the first and second input file respectively.
 2. Define a variable `sample_type` and pair it with input files (option `paired_with`). This will generate a variable `_sample_type` for each input file so `_sample_type` will be `control` for the first input file, and `mutated` for the second.
 3. Use `${_input!q}` instead of `${_input}` in the script. This is a small trick to shell-quote filenames so that filenames with spaces and other special characters can be properly quoted in shell commands.
 
