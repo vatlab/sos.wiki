@@ -10,7 +10,7 @@ Specification of SoS format version 1.0.
 * **Step output**: Specifies the output files of the step.
 * **Step dependencies**: Specifies the files that are required by the step.
 * **Step process**: The process that a step executes to complete specified work, specified as one or more Python statements.
-* **Action**: SoS or user-defined Python functions. They differ from regular Python function in that they may behave differently in different running mode of SoS (e.g. ignore when executed in dryrun mode).
+* **Action**: SoS or user-defined Python functions. They differ from regular Python functions in that they may behave differently in different running mode of SoS (e.g. ignore when executed in dryrun mode).
 
 The SoS syntax obeys the following grammar, given in extended Backus-Naur form (EBNF):
 
@@ -52,7 +52,7 @@ SoS uses [Python](http://www.python.org) expressions and statements. If you are 
 SoS makes two modifications to standard Python syntax.
 
 * String literals quoted by single triple quotes (`''' '''`) are considered to be raw strings.
-* String literals are format string that will be interpolated using SoS defined sigil.
+* String literals are format string that will be [interpolated](#string-interpolation) using SoS defined sigil.
 
 These changes are made to make the inclusion of scripts easier in a SoS script and are only effective for Python statements in SoS scripts. Modules defined and imported in other python files are interpreted by a standard Python interpreter.
 
@@ -67,14 +67,14 @@ and newline'''
 
 would be treated as
 
-```
-A multiline string with \n\nand newline
+```python
+'A multiline string with \n\nand newline'
 ```
 
 SoS will treat it as
 
-```
-A multiline string with \\n\nand newline
+```python
+'A multiline string with \\n\nand newline'
 ```
 
 so that it can be sent to the underlying interpreters as it is. Basically, SoS does not require the raw string prefix `r` for multiple line strings quoted by triple single quotation marks.
@@ -85,30 +85,20 @@ On top of python string manipulation functions and similar to recently introduce
 
 ```python
 resource_path = '~/.sos/resources'
-ref_genome    = '${resource_path}/hg19/refGenome.fasta'
+ref_genome    = '${resource_path}/hg19/refGenome.fasta'     # '~/.sos/resources/hg19/refGenome.fasta'
 
-sample_names  = ['A', 'B', 'C']
-title         = 'Sample ${sample_names[0]} results'
-all_names     = 'Samples ${sample_names}'
+sample_names  = ['A', 'B', 'C'] 
+title         = 'Sample ${sample_names[0]} results'         # 'Sample A results'
+all_names     = 'Samples ${sample_names}'                   # 'Samples A B C'
 ```
 
 Depending on the return type of the expression
 
 * String representations (`repr(obj)`) are returned for objects in simple Python types (e.g. string, True, False, None, numeric numbers)
-* For objects with an iterator interface (e.g. Python `list`, `tuple`, `dict`, and `set`), SoS join the string representation of each item by a space or comma as specified by conversion flag `!,` (see [conversion and format](#conversion-and-format) for details). For example,
+* For objects with an iterator interface (e.g. Python `list`, `tuple`, `dict`, and `set`), SoS join the string representation of each item by a space or comma as specified by conversion flag `!,` (see [conversion and format](#conversion-and-format) for details). More specifically,
 
-  * list of strings will be converted to a string by joining strings with a space or comma. (e.g. `${sample_names}` will be expanded to `sample1 sample2` if `sample_names=['sample1', 'sample2']`).
-  * dictionary of strings will be converted to a string by joining dictionary keys with no guarantee on the order of values (e.g. `${names!,}` will be expanded to `A,B` or `B,A` if `names={'A':'sample1', 'B':'sample2'}`).
-
-The above example, if put in a SoS script and executed with `-v3` (debug) flag, would yield
-
-```
-DEBUG: resource_path = '~/.sos/resources'
-DEBUG: ref_genome = '~/.sos/resources/hg19/refGenome.fasta'
-DEBUG: sample_names = ['A', 'B', 'C']
-DEBUG: title = 'Sample A results'
-DEBUG: all_names = 'Samples A B C'
-```
+  * List of strings will be converted to a string by joining strings with a space or comma.
+  * Dictionary of strings will be converted to a string by joining dictionary keys with no guarantee on the order of values.
 
 SoS supports nested interpolation, for example
 
@@ -150,15 +140,16 @@ read.csv("${_input}")
 ''')
 ```
 
-SoS supports `!q` (quoted) conversion that converts filenames to proper filenames that can be safely used in
-shell command. For example, the following command 
+because `${_input}` might contain quotation marks. 
+
+SoS supports `!q` (quoted) conversion that converts filenames to proper filenames that can be safely used in shell command. For example, the following command 
 
 
 ```python
 run('cat ${_input!q}`)
 ```
 
-would execute
+would produce the correct command and execute
 
 ```
 cat 'Bon Jovi.txt'
@@ -170,7 +161,7 @@ instead of
 cat Bon Jovi.txt
 ```
 
-for `_input=['Bon Jovi.txt']`. 
+for `_input=['Bon Jovi.txt']`.
 
 
 SoS also supports a `,` conversion flag that can be appended to `!r`, `!q`, `!s` (for string representation of a Python object) or just `!`. This tells SoS to join items of sequences by comma instead of a space. For example, sequences results in the following example are joint by `','`:
@@ -198,7 +189,7 @@ A SoS script usually starts with lines
 
 The first line allows the script to be executed by command `sos-runner` if it is executed as an executable script. The second line tells SoS the format of the script. The `#fileformat` line does not have to be the first or second line but should be in the first comment block. SOS format 1.0 is assumed if no format line is present.
 
-## Script, workflow and step descriptions
+## Comments
 
 Comments in a SoS script are mostly meaningful, meaning that they will be displayed in output of commands such as `sos show script`. More specifically
 
@@ -207,7 +198,7 @@ Comments in a SoS script are mostly meaningful, meaning that they will be displa
 * **Step description**: Comments after section head and before the first SoS statement are step descriptions/
 * **Parameter description**: Comments before each parameter in the [parameters section](#command-line-options) are parameter descriptions.
 
-For example, the output of command `sos show test.sos` for the following script (named `test.sos`)
+For example, 
 
 ```python
 #!/usr/bin/env sos-runner
@@ -217,7 +208,6 @@ For example, the output of command `sos show test.sos` for the following script 
 
 # human
 # align raw reads to human genome
-
 [parameters]
 # path to STAR
 star_path = '~/bin/STAR'
@@ -240,7 +230,7 @@ run:
    command3
 ```
 
-would be
+defines two workflows (`human` and `mouse`). Assuming the sos script is named `test.sos`, the output of command `sos show test.sos` would be
 
 ```
 This is a demo script for SoS comments.
@@ -257,18 +247,16 @@ Workflow mouse:  align raw reads to mouse genome
     star_path         path to STAR  (default: '~/bin/STAR' )
   Step mouse_1:       prepare index
   Step mouse_2:       align reads to mouse genome
-
 ```
 
 ## Global definitions
 
-Python functions, classes, variables can be defined or imported (`import`) before any SoS step is defined. These definitions usually contains variables such as version and date of the script, paths to various resources, and utility functions that will be used by later steps. **They will be executed before each step process**. In addition, **variables defined globally are readonly** and change of these variables in later steps will trigger an error.
+Python functions, classes, variables can be defined or imported (using Python `import` statement) before any SoS step is defined. These definitions usually contains variables such as version and date of the script, paths to various resources, and utility functions that will be used by later steps. **They will be executed before each step process**. In addition, **variables defined globally are readonly** and change of these variables in later steps will trigger an error.
 
 In addition to user-defined global variables, SoS defines the following variables before any variables are defined
 
 * **`SOS_VERSION`**: version of SoS command.
-
-Variable `SOS_PYTHON_VERSION` is useful because SoS can be compiled with different versions of python2 and python3, which supports slightly (sometimes greatly) different syntax. Although **it is strongly advised that users should not use python2 or python3-specific statements within SoS**, this variable allows users to write SoS scripts for different flavors of SoS.
+* (TBD)
 
 ## Command line options
 
@@ -347,10 +335,9 @@ As you can see, the workflow steps can be specified in any order and do not have
 [20]
 [10]
 [100]
-
 ```
 
-Workflows specified in this way is the `default` step and actually called `default` in SoS output. If you want to give it a meaningful name, you can specify the steps as
+Workflows specified in this way is the `default` workflow and are actually called `default` in SoS output. If you want to give it a meaningful name, you can specify the steps as
 
 ```
 [mapping_5]
@@ -440,19 +427,18 @@ or
 [fly_40]
 ```
 
-In the last case, step defined by `[*_30,fly_40]` will be expanded to ``mouse_30``, ``human_30``, ``fly_30``, and ``fly_50`` and will be executed twice for the `fly` workflow. Note that
-workflow steps can use variable `_step.name` to act (slightly) differently for different workflows. For example,
+In the last case, step defined by `[*_30,fly_40]` will be expanded to ``mouse_30``, ``human_30``, ``fly_30``, and ``fly_50`` and will be executed twice for the `fly` workflow. Note that workflow steps can use variable `_step.workflow` to act (slightly) differently for different workflows. For example,
 
 ```python
 [mouse_20,human_20]
-reference = mouse_reference if _step.name == 'mouse' else human_reference
+reference = mouse_reference if _step.workflow == 'mouse' else human_reference
 
 input: fasta_files
 depends: reference
 
 ```
 
-Here the expression `mouse_reference if _step.name == 'mouse' else human_reference` returns `mouse_reference` if the workflow `mouse` is executed, and `human_reference` otherwise.
+Here the expression `mouse_reference if _step.workflow == 'mouse' else human_reference` returns `mouse_reference` if the workflow `mouse` is executed, and `human_reference` otherwise. 
 
 ### Subworkflow
 
@@ -463,6 +449,7 @@ A              # complete workflow A
 A_5-10         # step 5 to 10 of A
 A_50-          # step 50 up
 A_-10          # up to step 10 of A
+A_10           # step 10 of workflow A can be considered a subworkflow
 ```
 
 ### Combined workflow
@@ -481,7 +468,7 @@ This syntax can be used from the command line (option `workflow`, e.g. `sos-runn
 A_0 + B
 ```
 
-will execute parameters step of `A` (with command line arguments), step `0` of `A`, parameters step of `B` (with command line argument), all steps of `B`. Command line arguments might be used multiple times and SoS is not be able to identify misspecified (and thus unused) arguments in this case.
+will execute parameters step of `A` (with command line arguments), step `0` of `A`, parameters step of `B` (with command line argument), and all steps of `B`. Command line arguments might be used multiple times and SoS is not be able to identify misspecified (and thus unused) arguments in this case.
 
 It is worth noting that combined workflow might work differently from when they are executed individually (e.g. default input of `B` is changed from empty to output of `A_0`), and it is up to the user to resolve conflicts between them (e.g. the same parameters with different types might be used in the workflows). Running a combined workflow in `dryrun` mode is always a good idea to test complex workflows.
 
@@ -533,7 +520,7 @@ output: '${_input}_${_parameters}.res'
 
 would execute the complete workflow `b` 20 times each with a different parameter. Similarly you can let the nested workflow process groups of input files.
 
-Finally, if all or part of a nested work is defined in another script, you can specify it using the `source` step option. For example, the following step defines a `default` workflow that combined two workflows defined in `call.sos` and `align.sos`. Because the parameters steps of the two workflows will be included automatically, you will able to specify additional command line parameters for the nested workflows.
+Finally, if all or part of a nested work is defined in another script, you can specify it using the `source` step option. For example, the following step defines a `default` workflow that combined two workflows defined in `call.sos` and `align.sos`.
 
 ```
 [default=call+align : source=["call.sos", "align.sos"]]
@@ -563,14 +550,15 @@ depends:  dependent files, opt1=value1, opt2=value2
 statements (executed in SoS)
 process/action:  opt1=value1, opt2=value2
 
-statements or script
+statements or script (can executed in separate process)
 
 action:
 script
 
 ```
 
-Basically, a step can have `input`, `output`, `depends`, `process` keywords with their options, with arbitrary Python statements before and in between, followed by a step process with one or more step actions. 
+Basically, a step can have `input`, `output`, `depends`, `process` keywords with their options, with arbitrary Python statements before and in between, followed by a step process with one or more step actions.
+
 
 ### Step options
 
@@ -586,11 +574,8 @@ Because a SoS script can include scripts in different languages with different s
 
 ```python
 [step_10: sigil=`%( )`]
-
 title = 'Sample %(sample_names[0]) results'
-
 run:
-
 	for file in *.fastq
 	do
 		echo Processing ${file} ...
@@ -602,20 +587,17 @@ uses a different sigil style because the embedded shell script uses `${ }`. In t
 
 #### Option `alias`
 
-SoS keeps temporary variable `_step` that keeps the index, input, and output of the step. If another name is specified by option `alias`, `_step` will become perminant and can be referred to by later steps. The value of this option should be a quoted string (e.g. `alias='align'`). For example, the following step assigns `index` (10), `input` (`fasta_files`), `output` (`['accepted_reads.bam', 'summary.stat']`) to variable `align`. This example also split `align.output` to two variables.
+SoS defines a variable `_step` that keeps the basic information of the step, including attributes `name`, `workflow`, `index`, `input`, `depends`, and `output`. If a name is specified by option `alias`, `_step` will become returned to the master process under that name and can be referred to by later steps. The value of this option should be a quoted string (e.g. `alias='align'`). For example, the following step assigns `index` (10), `input` (`fasta_files`), `output` (`['accepted_reads.bam', 'summary.stat']`) to variable `align` so that a later step can refer to it.
 
 ```python
 [10: alias='align']
 input: fasta_files
 output: 'accepted_reads.bam', 'summary.stat'
 
-aligned, summary = align.output
-
 run('align ${_input}')
 
-
 [20]
-input: aligned
+input: align.output
 ...
 ```
 
@@ -625,13 +607,13 @@ This option turns the step into an [auxillary step](Format-Specification#auxilia
 
 #### Option `source`
 
-This option accepts name (and complete path if needed) of one or more SoS scripts and import specified steps from it to build a [nested workflow](#nested-workflow). For example,
+This option accepts name of one or more SoS scripts and import specified steps from it to build a [nested workflow](#nested-workflow). For example,
 
 ```
 [myworkflow=A+B : source="AB.sos"]
 ```
 
-defines a nested workflow with workflow `A` and/or `B` defined in `AB.sos`. The nested workflow is a combination of two workflows `A` and `B` with their own parameters sections.
+defines a nested workflow with workflow `A` and/or `B` defined in `AB.sos`. The nested workflow is a combination of two workflows `A` and `B` with their own parameters sections. SoS searches the current working directory and the directory of the master script if relative filenames are specified.
 
 ### Step input
 
@@ -647,33 +629,25 @@ Examples of input specification are as follows:
 ```
 input: []
 
-input:
-    'file1.fasta', 'file2.fasta'
+input: 'file1.fasta', 'file2.fasta'
 
-input:
-    'file*.fasta', 'filename with space.fasta'
+input: 'file*.fasta', 'filename with space.fasta'
 
 input:
     'file*.txt',
     'directory/file2.txt'
 
-input:
-    aligned_reads
+input: aligned_reads
 
-input:
-    aligned_reads, reference_genome
+input: aligned_reads, reference_genome
 
-input:
-    aligned_reads[2:]
+input: aligned_reads[2:]
 
-input:
-    'data/*.fastq'
+input: 'data/*.fastq'
 
-input:
-    '*/GXT*.fastq'
+input: '*/GXT*.fastq'
 
-input:
-    func(parameter)
+input: func(parameter)
 ```
 
 It is worth noting that
@@ -687,7 +661,7 @@ with different `_input`. Here `_input` is a temporary variable that is available
 
 #### Option `filetype`
 
-Input options are appended to input file list as comma separated lists.
+SoS allows the specification of input options, which are appended to input file list as comma separated `name=value` pairs.
 
 Option `filetype` accepts one or more filetypes or a lambda function. For example,
 
@@ -720,7 +694,6 @@ If you need more refined control over the selection of files, you can use lambda
 input:
 	input_files,
 	filetype=lambda x: open(x).readline().startswith('##fileformat=VCF4.1')
-
 ```
 
 passes only files with the first line starting with string `##fileformat=VCF4.1``.
@@ -728,23 +701,53 @@ passes only files with the first line starting with string `##fileformat=VCF4.1`
 
 #### Option `group_by`
 
-SoS by default passes all input files to step process as a single list. Option `group_by` pass input files in groups. For example,
+SoS by default passes all input files to step process as a single list. Option `group_by` pass input files in groups, each time with a subset of input files named `_input`. SoS allows you to group input by individual file (`single`), `pairs`, `pairwise`, and `combinations`. For example, with the following sos script
 
 ```
-[step]
-input:
-	'file1', 'file2', 'file3', 'file4',
-	group_by='single'
+[parameters]
+# how to group input files
+group = 'all'
 
-run('echo ${_input}')
+[0]
+print('group_by=${group}')
+input: 'file1', 'file2', 'file3', 'file4', group_by=group
+print('${_index}: ${_input}')
 ```
-will execute `run('echo ${_input}')` four times, with `input` set to `['file1']`, `['file2']`, `['file3']` and `['file4']` respectively.
 
-Other supported values of `group_by` includes
+The output of commands are
 
-* `'pairwise'`: yields two groups `['file1', 'file2']`, `['file2', 'file3']`, and `['file3', 'file4']`.
-* `'combinations'`: yields six groups `['file1', 'file2']`, `['file1', 'file3']`,  `['file1', 'file4']`, `['file2', 'file3']`, `['file2', 'file4']` and `['file3', 'file4']`.
-* ``pairs``: yields `['file1', 'file3']` and `['file2', 'file4']`. It basically split the input files in half and match files in the first half with files in the second half.
+```
+$ sos dryrun test.sos  -v0
+group_by=all
+0: file1 file2 file3 file4
+
+$ sos dryrun test.sos --group 'single' -v0
+group_by=single
+0: file1
+1: file2
+2: file3
+3: file4
+
+$ sos dryrun test.sos --group 'pairwise' -v0
+group_by=pairwise
+0: file1 file2
+1: file2 file3
+2: file3 file4
+
+$ sos dryrun test.sos --group 'pairs' -v0
+group_by=pairs
+0: file1 file3
+1: file2 file4
+
+$ sos dryrun test.sos --group 'combinations' -v0
+group_by=combinations
+0: file1 file2
+1: file1 file3
+2: file1 file4
+3: file2 file3
+4: file2 file4
+5: file3 file4
+```
 
 Obviously, the output of the `pairs` cases depends on the order of files. If you need to pair files in any particular order, you can control it in input. For example
 
@@ -759,111 +762,90 @@ run('echo ${_input}')
 
 ```
 
-will take all input files and sort them by `_R1_` and `_R2_` and by filename. For example, four files
-`FEB_R1_1.txt FEB_R2_2.txt FEB_R1_2.txt FEB_R2_1.txt` will be sorted as
-`FEB_R1_1.txt FEB_R1_2.txt FEB_R2_1.txt FEB_R2_2.txt` and be sent to step process in two groups `['FEB_R1_1.txt', 'FEB_R2_1.txt']` and `['FEB_R1_2.txt', 'FEB_R2_2.txt']`.
-
+will take all input files and sort them by `_R1_` and `_R2_` and by filename, and pair them.
 
 #### Option `for_each`
 
-Option `for_each` allows you to repeat step process for each value of a variable. For example, if
+Option `for_each` allows you to repeat step process for each value of a variable. For example,
+
+```
+[0]
+method = ['m1', 'm2']
+input: 'file1', 'file2', for_each='method'
+print('${_index}: ${_input} ${_method}')
+```
+
+will repeat the step with each item of variable `method`
+
+```
+$ sos dryrun test.sos -v0
+0: file1 file2 m1
+1: file1 file2 m2
+```
+
+Note that the SoS automatically creates a loop variable `_method` for variable `method`. If the variable is an attribute of an object (e.g. `aligned.output`), the iterator variable will be named without the attribute part.
+
+Nested loops are also allowed. For example,
 
 ```python
-method=['method1', 'method2']
+[0]
+method = ['m1', 'm2']
+pars = [1, 2]
+input: 'file1', 'file2', for_each=['method', 'pars']
+print('${_index}: _input=${_input} _method=${_method}, _pars=${_pars}')
 ```
 
-You can repeat the analysis with each method using
+would produce
 
 ```
-[step]
-input:
-	bam_files,
-	for_each='method'
-
-run('Analyze ${_input} with method ${_method}')
+$ sos dryrun test.sos -v0
+0: _input=file1 file2 _method=m1, _pars=1
+1: _input=file1 file2 _method=m2, _pars=1
+2: _input=file1 file2 _method=m1, _pars=2
+3: _input=file1 file2 _method=m2, _pars=2
 ```
 
-The step process will be executed twice with value of parameter `_method` set to `'method1'` and `'method2'` respectively. If the variable is an attribute of an object (e.g. `aligned.output`), the iterator variable will be named without the attribute part.
+If you would like to loop the process with several parameters, you can put them into the same level by 'var1,var2'. For example,
 
-Nested loops are also allowed. For example, if
 
 ```python
-method=['method1', 'method2']
-parameters=['-5', '-9']
+[0]
+method = ['m1', 'm2']
+pars = [1, 2]
+input: 'file1', 'file2', for_each='method,pars'
+print('${_index}: _input=${_input} _method=${_method}, _pars=${_pars}')
 ```
 
-You can execute
+would produce
 
 ```
-[step]
-input:
-	bam_files,
-	for_each=['method', 'parameter']
-
-run('Analyze ${_input} with method ${_method} and parameter ${_parameter}')
+$ sos dryrun test.sos -v0
+0: _input=file1 file2 _method=m1, _pars=1
+1: _input=file1 file2 _method=m2, _pars=2
 ```
-
-with parameters
-
-* `_methods='method1', _parameter='-5'`
-* `_methods='method1', _parameter='-9'`
-* `_methods='method2', _parameter='-5'`
-* `_methods='method2', _parameter='-9'`
-
-If you would like to loop the process with several parameters, you can put them into the same level using
-
-```
-[step]
-input:
-	bam_files,
-	for_each='method,parameter'
-
-run('Analyze ${_input} with method ${_method} and parameter ${_parameter}')
-```
-
-The process will then be executed twice with parameters
-
-* `_methods='method1', _parameter='-5'`
-* `_methods='method2', _parameter='-9'`
-
-Finally, option `for_each` assumes that the steps can be executed independently and concurrently and will
-try to execute the process in parallel if the script is executed in parallel mode (option `-j`). If for some
-reason this assumption is wrong and the step needs to be executed sequentially, you should use the
-`concurrent=False` runtime option to execute processes sequentially.
-
 
 #### Option `paired_with`
 
-Input files might might come with additional information such as sample type, and sample name, and you can pair these information to input files using the `paired_with` option. For example, if you have input files `bam_files` with values
+Input files might might come with additional information such as sample type, and sample name, and you can pair these information to input files using the `paired_with` option. For example, `bam_files` in the following example have matched `mutated` and `sample_name`, you can atteched these information to groups of input files `_input` with looped paired with variables. 
 
-```python
-bam_files = ['case/A1.bam', 'case/A2.bam', 'ctrl/A1.bam', 'ctrl/A2.bam']
 ```
-
-and these files have the following corresponding information
-
-```python
+[0]
+bam_files = ['case/A1.bam', 'case/A2.bam', 'ctrl/A1.bam', 'ctrl/A2.bam']
 mutated = ['case', 'case', 'ctrl', 'ctrl']
 sample_name = ['A1', 'A2', 'A1', 'A2']
+
+input: bam_files, paired_with=['mutated', 'sample_name'], group_by='pairs'
+
+print('${_index}: _input=${_input} _mutated=${_mutated}, _sample_name=${_sample_name}')
 ```
 
-Then, if you are processing these files individually, or in pairs, you can use these variables as follows:
-
-
-```python
-[step]
-input:
-	bam_files,
-	group_by='pairs', paired_with=['mutated', 'sample_name']
-
-run('process ${_input} with variables ${_mutated} and ${_sample_name}')
+Output:
 
 ```
-
-Here `bam_files` will be passed in pairs with file paired_with set to variables with `_` prefixed to their names. More specifically,
-
-* Group1: `input = ['case/A1.bam', 'ctrl/A1.bam']`, `_mutated=['case', 'ctrl']`, `_sample_name=['A1', 'A1']`
-* Group2: `input = ['case/A2.bam', 'ctrl/A2.bam']`, `_mutated=['case', 'ctrl']`, `_sample_name=['A2', 'A2']`
+$ sos dryrun test.sos -v0
+0: _input=case/A1.bam ctrl/A1.bam _mutated=case ctrl, _sample_name=A1 A1
+1: _input=case/A2.bam ctrl/A2.bam _mutated=case ctrl, _sample_name=A2 A2
+```
 
 Similar to option `for_each`, if the variable is an attribute of an object (e.g. `aligned.output`), the iterator variable will be named without the attribute part (e.g. `_aligned` for `paired_with='aligned.output'`).
 
