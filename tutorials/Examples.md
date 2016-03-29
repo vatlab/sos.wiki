@@ -1,5 +1,19 @@
 SoS provides a long list of features. Reading through the long [[format specification|Documentation]] can be a boring and even daunting experience. This document tries to address this problem by providing a list of features cross-linked to a number of real-world examples, with links to relevant sections of the format specification. Hopefully this can provide a quick reference to most frequently used features.
 
+```python
+[mse_1: alias = 'mse']
+output_suffix = 'rds'
+input_files   = get_input((simulate.output, estimate.output))
+input:   input_files, group_by = 'pairs', pattern = '{base}.{ext}'
+output:  get_md5(expand_pattern('exec=MSE.R.{_base}.${output_suffix}'))
+R:       workdir = './'
+    R script ignored
+
+[DSC_1=simulate_1+estimate_1+mse_1]
+reps = range(100)
+input:   for_each='reps'
+process: concurrent=True
+```
 
 ## Feature list
 
