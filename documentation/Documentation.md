@@ -859,16 +859,23 @@ Similar to option `for_each`, if the variable is an attribute of an object (e.g.
 
 This option uses named wildcards to match pattern to all input files, and creates step variables for these wildcard objects. For example,
 
-```
+```python
 [step]
 input:  'a-20.txt', 'b-10.txt', pattern = '{name}-{par}.txt'
 output: pattern = '{name}-processed-{par}.txt'
-run('echo ${_output}; touch ${_output}')
+run('echo ${output}; touch ${output}')
 ```
 
 will take all input files and extract `name` and `par` from each file name as variables `name` and `par`. It is then used to create output file names adding the word `processed` in between these wildcard objects. The outcome of the SoS script above is creation of files `a-processed-10.txt` and `b-processed-20.txt`.
 
-When wildcard objects are accessed as step variables, both variable names with and without `_` prefix is avaiable, e.g. in this example, both `_name` and `name`, `_par` and `par` are avaiable and are the same. The two conventions will only differ when [`group_by`](Documentation#option-group_by) or ['for_each'](Documentation#option-for_each) is also used.
+When wildcard objects are accessed as step variables, both variable names with and without `_` prefix is available, e.g. in this example, both `_name` and `name`, `_par` and `par` are avaiable and are the same. The two conventions will only differ when [`group_by`](Documentation#option-group_by) or ['for_each'](Documentation#option-for_each) is also used.
+
+```python
+[step]
+input:  'a-20.txt', 'b-10.txt', pattern = '{name}-{par}.txt', group_by='single'
+output: pattern = '{_name}-processed-{_par}.txt'
+run('echo ${_output}; touch ${_output}')
+```
 
 Option `pattern` supports multiple pattern matching with different wildcards. For example:
 
