@@ -9,7 +9,7 @@ output:  get_md5(expand_pattern('exec=MSE.R.{_base}.${output_suffix}'))
 R:       workdir = './'
     R script ignored
 
-[DSC_1=simulate_1+estimate_1+mse_1]
+[DSC_1=simulate_1+estimate_1+mse_1: source='simulate.sos']
 reps = range(100)
 input:   for_each='reps'
 process: concurrent=True
