@@ -93,7 +93,46 @@ default:
   default_3:          Commit and push changes
 ```
 
-## Example 2: Use wildcards to derive output file names
+## Example 2: String interpolation
+
+This example demonstrate some features of SoS string interpolation.
+
+```python
+# features of SoS
+
+[0]
+index     = 1
+resources = '~/.sos/resource'
+files     = ['fileA.txt', 'file"B".txt', 'file C.txt']
+
+print('${resources}/hg19/refgenome.fasta')
+print('Index is ${index+2}')
+print('All files ${files}')
+print('wc -l ${files[0]:>20}')
+print('wc -l ${files[0]!r}')
+print('wc -l ${files!r}')
+print('wc -l ${files!q}')
+print('Second file = ${files[${index}]}')
+```
+Executing this script will yield
+
+```
+$ sos run interpolation.sos 
+INFO: Execute default_0: 
+INFO: input:   []
+~/.sos/resource/hg19/refgenome.fasta
+Index is 3
+All files fileA.txt file"B".txt file C.txt
+wc -l            fileA.txt
+wc -l 'fileA.txt'
+wc -l 'fileA.txt' 'file"B".txt' 'file C.txt'
+wc -l fileA.txt 'file"B".txt' 'file C.txt'
+Second file = file"B".txt
+INFO: output:  []
+```
+[[tutorials/interpolation.sos]]
+
+## Example 3: Use wildcards to derive output file names
 ```python
 #!/usr/bin/env sos-runner
 #vim: set filetype=python: set expandtab : ts=4:
