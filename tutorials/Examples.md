@@ -119,7 +119,7 @@ run('''touch ${_output}''')
 z = [10, 20]
 output_prefix = 'B'
 output_suffix = 'txt'
-input: pattern = '{base}.{ext}', for_each = ['z']
+input: pattern = '{base}.{ext}', for_each = 'z'
 output: pattern = '${output_prefix}_${_z}_{base}.${output_suffix}'
 run('''touch ${_output}''')
 ```
