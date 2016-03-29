@@ -177,7 +177,7 @@ A_1_100.txt  B_10_A_1_100.txt  B_20_A_1_100.txt
 ```python
 [10: alias='flagstat']
 input:   sorted_bam
-output:  ${input}.flagstat
+output:  '${input}.flagstat'
 run:
     samtools flagstat ${input} > ${output}
 
