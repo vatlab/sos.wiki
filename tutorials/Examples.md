@@ -192,3 +192,14 @@ check_command('samtools')
 process:
 run('samtools flagstat ${input} > ${output}')
 ```
+
+
+```python
+[10: alias='flagstat']
+input:   sorted_bam
+output:  '${input}.flagstat'
+
+check_command('samtools')
+run:
+    samtools flagstat ${input} > ${output}
+```
