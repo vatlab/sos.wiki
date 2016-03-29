@@ -589,19 +589,24 @@ uses a different sigil style because the embedded shell script uses `${ }`. In t
 
 #### Option `alias`
 
-SoS executes each step in a separate process and by default does not return any result to the master SoS process. If an option `alias` is specified with a name, a SoS step will return an object with specified name and attributes `name`, `input`, `depends`, and `output`. The value of this option should be a quoted string (e.g. `alias='align'`). For example, the following step assigns `index` (10), `input` (`fasta_files`), `output` (`['accepted_reads.bam', 'summary.stat']`) to variable `align` so that a later step can refer to it.
+SoS executes each step in a separate process and by default does not return any result to the master SoS process. If an option `alias` is specified with a name, a SoS step will return an object with specified name and attributes `name`, `input`, `depends`, `output`, and all variables defined in the step. The value of this option should be a quoted string (e.g. `alias='align'`). For example, the following step assigns `index` (10), `input` (`fasta_files`), `output` (`['accepted_reads.bam', 'summary.stat']`) to variable `align` so that a later step can refer to it.
 
 ```python
 [10: alias='align']
 input: fasta_files
 output: 'accepted_reads.bam', 'summary.stat'
 
+result='success'
 run('align ${input}')
 
 [20]
 input: align.output
-...
+
+if align.result == 'success':
+  # do something
 ```
+
+Note that **the returned object is readonly** and cannot be changed in another step. 
 
 #### Option `target` (Not implemented)
 
