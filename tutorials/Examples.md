@@ -13,6 +13,8 @@ R:       workdir = './'
 reps = range(100)
 input:   for_each='reps'
 process: concurrent=True
+import random
+seed = random.randint(0, 2**64-1)
 ```
 
 ## Feature list
