@@ -215,12 +215,11 @@ STAR --runMode genomeGenerate --genomeFastaFile human38.fasta --genomeDir STAR_i
 
 [2]
 # align the reads to the reference genome
-sample_type=['control', 'mutated']
-
+sample_type = ['control', 'mutated']
 input:    fasta_files, group_by='single', paired_with='sample_type'
 depends:  'STAR_index/chrName.txt'
 output:   ['aligned/control.out.tab', 'aligned/mutated.out.tab']
-run:
+run:      concurrent=True
 STAR --genomeDir STAR_index --outSAMtype BAM SortedByCoordinate  --readFilesIn ${_input!q}  \
     --quantMode GeneCounts --outFileNamePrefix aligned/${_sample_type}
 
@@ -234,7 +233,6 @@ mutated.count <- read.table(${input[1]})
 pdf('myfigure.pdf')
 # plot results
 dev.off()
-
 ```
 
 Here we
