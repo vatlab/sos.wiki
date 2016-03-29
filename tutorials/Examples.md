@@ -1,9 +1,5 @@
 SoS provides a long list of features. Reading through the long [[format specification|Documentation]] can be a boring and even daunting experience. This document tries to address this problem by providing a list of features cross-linked to a number of real-world examples, with links to relevant sections of the format specification. Hopefully this can provide a quick reference to most frequently used features.
 
-```
-sos run test.sos test+align+call
-```
-
 ## Feature list
 
 * Scripts in SoS script
