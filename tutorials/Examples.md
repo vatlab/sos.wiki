@@ -98,7 +98,10 @@ default:
 This example demonstrate some features of SoS string interpolation.
 
 ```python
-# features of SoS
+#!/usr/bin/env sos-runner
+#fileformat=SOS1.0
+
+# This example demonstrates string interpolation# features of SoS
 
 [0]
 index     = 1
@@ -130,7 +133,6 @@ wc -l fileA.txt 'file"B".txt' 'file C.txt'
 Second file = file"B".txt
 INFO: output:  []
 ```
-[interpolation.sos](/tutorials/interpolation.sos)
 
 ## Example 3: Use wildcards to derive output file names
 ```python
