@@ -54,21 +54,13 @@ touch ${_output}
 
 [mse_1: alias = 'mse']
 output_suffix = 'rds'
-input_files = get_input((simulate.output, estimate.output))
-input: input_files, group_by = 'pairs', pattern = '{base}.{ext}'
+input_files   = get_input((simulate.output, estimate.output))
+input:  input_files, group_by = 'pairs', pattern = '{base}.{ext}'
 output: get_md5(expand_pattern('exec=MSE.R.{_base}.${output_suffix}'))
-process: workdir = './'
-run('''
-echo R/scores/MSE.R
-echo Input:
-echo ${_input}
-echo Parameters:
+R:      workdir = './'
 
-echo Output:
-echo "	output: ${_output!r}"
-touch ${_output}
-''')
-
+    R script ignored  
+    
 [DSC_1=simulate_1+estimate_1+mse_1]
 ```
 
