@@ -971,19 +971,16 @@ The differences between looped and non-loop steps are sumarized in the following
 Output files of a step can be specified by step `output`. Whereas step `input` override or
 change SoS provided variable `input` to produce one or more variable `_input`,
 the step `output` specify `output` which should be `[]` if no output is generated
-(or of interest). For example,
+(or of interest). Similar to `input`, step output accepts strings, variables, expressions, and allows wildcard characters. For example, the following are acceptable output files
 
 ```python
-[10]
-input:
-	fasta_files
+output:  []
 
-depends:
-	reference_seq
+output:  'accepted_hits.bam'
 
-output:
-	'output/aligned.bam'
+output:  aligned_reads, bam_stats
 
+output:  'aligned/*.bam'
 ```
 
 In case of `input` loop, step `output` actually generates variables `_output` for each input loop. `output`
