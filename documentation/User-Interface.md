@@ -110,8 +110,12 @@ This command execute the script in dryrun mode. It is alias to command `sos run 
 ### subcommand `show`
 
 ```bash
-$ sos show -h
-usage: sos show [-h] [-v {0,1,2,3,4}] SCRIPT [WORKFLOW] ...
+usage: sos show [-h] [-v {0,1,2,3,4}] SCRIPT [WORKFLOW]
+
+The show command displays details of all workflows defined in a script,
+including description of script, workflow, steps, and command line parameters.
+The output can be limited to a specified workflow (which can be a subworkflow
+or a combined workflow) if a workflow is specified.
 
 positional arguments:
   SCRIPT                A SoS script that defines one or more workflows.
@@ -125,14 +129,6 @@ positional arguments:
                         step `n` to `m`), and `n-` (from step `n`)), and a
                         combined workflow executes to multiple (sub)workflows
                         combined by `+` (e.g. `A_0+B+B`).
-  WORKFLOW_OPTIONS      Arbitrary parameters defined by the [parameters] step
-                        of the script, and [parameters] steps of other scripts
-                        if nested workflows are defined in other SoS files
-                        (option `source`). The name, default and type of the
-                        parameters are specified in the script. Single value
-                        parameters should be passed using option `--name
-                        value` and multi-value parameters should be passed
-                        using option `--name value1 value2`.
 
 optional arguments:
   -h, --help            show this help message and exit
