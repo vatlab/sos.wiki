@@ -7,8 +7,6 @@ Compared to maintaining multiple scripts, or using more specialized workflow sys
 * **SoS is input driven instead of output driven**. SoS will execute all steps in a workflow even if some steps do not produce any output (but can for example check input files and stop the execution if an error occurs). 
 * **SoS helps you execute your scripts with advanced workflow features**. The workflow features of SoS is easy to use yet very powerful in helping you execute your pipelines efficiently not only locally, but also on cluster and cloud systems.
 
-If you are afraid of being tied to a new workflow tool, rest assured that SoS allows you to **[export SoS scripts](doc/commandline.md#subcommand-export)** to a series of scripts called by a master python script. This would allow you to execute your workflow in an environment without SoS installed.
-
 Please refer to this **[tutorial](Quick-Start)** for a quick start on SoS and the rest of the wiki for more details.
 
 ## Limitations
