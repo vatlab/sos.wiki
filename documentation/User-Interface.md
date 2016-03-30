@@ -9,18 +9,20 @@ You can use command
 
 ```bash
 $ sos -h
-usage: sos [-h] [--version] {run,show} ...
+usage: sos [-h] [--version] {run,dryrun,show} ...
 
-A workflow system for the execution of commands and scripts.
+A workflow system for the execution of commands and scripts in different
+languages.
 
 optional arguments:
-  -h, --help  show this help message and exit
-  --version   show program's version number and exit
+  -h, --help         show this help message and exit
+  --version          show program's version number and exit
 
 subcommands:
-  {run,show}
-    run       Execute a SoS script
-    show      Show details of a SoS script
+  {run,dryrun,show}
+    run              Execute a SoS script
+    dryrun           Execute a SoS script in dryrun mode
+    show             Show details of a SoS script
 
 Use 'sos cmd -h' for details about each subcommand. Please contact Bo Peng
 (bpeng at mdanderson.org) if you have any question.
@@ -39,7 +41,9 @@ to get detailed description of a particular subcommand.
 
 ```
 $ sos run -h
-usage: SoS run [-h] [-j JOBS] [-d] [-v {0,1,2,3,4}] SCRIPT [WORKFLOW] ...
+usage: sos run [-h] [-j JOBS] [-d] [-f] [-v {0,1,2,3,4}] SCRIPT [WORKFLOW]
+
+Execute a workflow defined in script
 
 positional arguments:
   SCRIPT                A SoS script that defines one or more workflows.
@@ -53,14 +57,6 @@ positional arguments:
                         step `n` to `m`), and `n-` (from step `n`)), and a
                         combined workflow executes to multiple (sub)workflows
                         combined by `+` (e.g. `A_0+B+B`).
-  WORKFLOW_OPTIONS      Arbitrary parameters defined by the [parameters] step
-                        of the script, and [parameters] steps of other scripts
-                        if nested workflows are defined in other SoS files
-                        (option `source`). The name, default and type of the
-                        parameters are specified in the script. Single value
-                        parameters should be passed using option `--name
-                        value` and multi-value parameters should be passed
-                        using option `--name value1 value2`.
 
 optional arguments:
   -h, --help            show this help message and exit
@@ -75,10 +71,19 @@ optional arguments:
                         processes are executed normally but with most SoS
                         actions return directly. SoS also produces diagnoistic
                         warning messages in this mode.
+  -f                    Ignore saved runtime signature and re-execution the
+                        workflow
   -v {0,1,2,3,4}, --verbosity {0,1,2,3,4}
                         Output error (0), warning (1), info (2), debug (3) and
                         trace (4) information to standard output (default to
                         2).
+
+Arbitrary parameters defined by the [parameters] step of the script, and
+[parameters] steps of other scripts if nested workflows are defined in other
+SoS files (option `source`). The name, default and type of the parameters are
+specified in the script. Single value parameters should be passed using option
+`--name value` and multi-value parameters should be passed using option
+`--name value1 value2`.
 ```
 
 Examples of the `sos run` include
