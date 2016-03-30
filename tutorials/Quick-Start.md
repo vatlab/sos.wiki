@@ -169,7 +169,7 @@ R:
 control.count <- read.table('${input[0]}')
 mutated.count <- read.table('${input[1]}')
 # normalize, compare, output etc, ignored.
-pdf('myfigure.pdf')
+pdf('${output}')
 # plot results
 dev.off()
 ```
@@ -230,7 +230,7 @@ R:
 control.count <- read.table(${input[0]})
 mutated.count <- read.table(${input[1]})
 # normalize, compare, output etc, ignored.
-pdf('myfigure.pdf')
+pdf('${output}')
 # plot results
 dev.off()
 ```
