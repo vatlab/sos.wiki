@@ -181,7 +181,7 @@ Other options include
 * `-o`: write a report to specified file
   
 
-### subcommand `export` (Not implemented)
+### subcommand `export` (Not sure if it is useful)
 
 ```bash
 sos export script [workflow:steps] [workflow-options] [-d OUTPUT_DIR] [-f] [-h]
