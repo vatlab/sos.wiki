@@ -1250,9 +1250,9 @@ def my_action(parameters):
 `run_mode='run'` can also be `run_mode=('dryrun', 'run')` or `run_mode='dryrun'` indicating in which mode the function will be executed (instead of returning 0 directly).
 
 
-#### Action `run` and `bash`
+#### Action `run`, `bash`, `sh`, `csh`, `tcsh`, `zsh`
 
-Actions `run(script)` and `bash(script)` accepts a shell script and execute it using `bash`.
+Actions `run(script)` and `bash(script)` accepts a shell script and execute it using `bash`. `sh`, `csh`, `tcsh`, `zsh` uses respective shell to execute the provided script.
 
 #### Action `python` and `python3`
 
@@ -1292,14 +1292,17 @@ composes a Python script for each input file and calls separate Python interpret
 the Python statement in the first example will always be executed, the statements in `python` will not be executed
 in `dryrun` mode.
 
+#### Action `R` and `check_R_library`
 
-#### Action `R`
+Action `R(script)` exexute the passed script using `Rscript` command. Action `check_R_library` accept one or more libraries (e.g. `'edgeR'` or `['edgeR', 'init']`). If the libraries are not available, it will try to install it from [CRAN](https://cran.r-project.org/) and from [bioconductor](https://www.bioconductor.org/) if the library is not available from CRAN.
 
-Action `R(script)` exexute the passed script using `Rscript` command.
+#### Action `perl`, `ruby`
 
-#### Action `perl`
+Action `perl(script)` execute the passed script using `perl` interpreter. Action `ruby(script)` execute the passed script using `ruby` interpreter.
 
-Action `perl(script)` execute the passed script using `perl` interpreter.
+#### Action `node`, `JavaScript`
+
+Action `node(script)` and `JavaScript(script)` execute the passed script using `node` interpreter. 
 
 #### Action `check_command`
 
