@@ -1294,7 +1294,7 @@ in `dryrun` mode.
 
 #### Action `R` and `check_R_library`
 
-Action `R(script)` exexute the passed script using `Rscript` command. Action `check_R_library` accept one or more libraries (e.g. `'edgeR'` or `['edgeR', 'init']`). If the libraries are not available, it will try to install it from [CRAN](https://cran.r-project.org/) and from [bioconductor](https://www.bioconductor.org/) if the library is not available from CRAN.
+Action `R(script)` exexute the passed script using `Rscript` command. Action `check_R_library` accept one or more libraries (e.g. `'edgeR'` or `['edgeR', 'init']`). If the libraries are not available, it will try to install it from [CRAN](https://cran.r-project.org/) and from [bioconductor](https://www.bioconductor.org/) if the library is not available from CRAN. Action `check_R_library` is available in both `run` and `dryrun` mode.
 
 #### Action `perl`, `ruby`
 
