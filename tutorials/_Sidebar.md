@@ -3,7 +3,8 @@
 **Examples**
 - [Feature list](Examples#feature-list)
 - [Example 1: Update sidebars of SoS Wiki](Examples#example-1-update-sidebars-of-sos-wiki)
-- [Example 2: Use wildcards to derive output file names](Examples#example-2-use-wildcards-to-derive-output-file-names)
+- [Example 2: String interpolation](Examples#example-2-string-interpolation)
+- [Example 3: Use wildcards to derive output file names](Examples#example-3-use-wildcards-to-derive-output-file-names)
 
 **Quick Start**
 - [Organize your scripts as a SoS script](Quick-Start#organize-your-scripts-as-a-sos-script)
