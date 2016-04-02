@@ -5,11 +5,11 @@
 
 **Documentation**
 
-* [[Documentation|Documentation]]
 * [[Feature Comparison|Feature-comparison]]
+* [[Documentation|Documentation]]
 * [[User Interface|User-Interface]]
 
 **Tutorials**
 
-* [[Examples|Examples]]
 * [[Quick Start|Quick-Start]]
+* [[Examples|Examples]]

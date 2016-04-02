@@ -56,7 +56,6 @@
         - [Action `check_command`](Documentation#action-check_command)
         - [Action `fail_if`](Documentation#action-fail_if)
         - [Action `warn_if`](Documentation#action-warn_if)
-        - [Action `search_output`](Documentation#action-search_output)
 - [Utility functions](Documentation#utility-functions)
     - [Function `expand_pattern`](Documentation#function-expand_pattern)
 - [Auxiliary workflow steps (Not implemented)](Documentation#auxiliary-workflow-steps-not-implemented)
