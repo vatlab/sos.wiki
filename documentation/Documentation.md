@@ -1,4 +1,4 @@
-Specification of SoS format version 1.0. 
+Specification of SoS format version 1.0.
 
 ## Terminology & Grammer
 
@@ -87,7 +87,7 @@ On top of python string manipulation functions and similar to recently introduce
 resource_path = '~/.sos/resources'
 ref_genome    = '${resource_path}/hg19/refGenome.fasta'     # '~/.sos/resources/hg19/refGenome.fasta'
 
-sample_names  = ['A', 'B', 'C'] 
+sample_names  = ['A', 'B', 'C']
 title         = 'Sample ${sample_names[0]} results'         # 'Sample A results'
 all_names     = 'Samples ${sample_names}'                   # 'Samples A B C'
 ```
@@ -126,7 +126,7 @@ SoS interpolation also support all string format and conversion specification as
 * `${1/3. :.2f}` in a string literal yields `0.33` instead of its long representation `0.3333333333333333`, and
 * `${filename!r}` in a string literal yields `'Article by "Jane Eyre"'` (note the quotation mark) if `filename='Article by "Jane Eyre"'`.
 
-The latter is interesting because SoS uses correct quotation marks for filenames with quotation marks, making 
+The latter is interesting because SoS uses correct quotation marks for filenames with quotation marks, making
 
 ```python
 R('''
@@ -142,9 +142,9 @@ read.csv("${_input}")
 ''')
 ```
 
-because `${_input}` might contain quotation marks. 
+because `${_input}` might contain quotation marks.
 
-SoS supports `!q` (quoted) conversion that converts filenames to proper filenames that can be safely used in shell command. For example, the following command 
+SoS supports `!q` (quoted) conversion that converts filenames to proper filenames that can be safely used in shell command. For example, the following command
 
 
 ```python
@@ -200,7 +200,7 @@ Comments in a SoS script are mostly meaningful, meaning that they will be displa
 * **Step description**: Comments after section head and before the first SoS statement are step descriptions/
 * **Parameter description**: Comments before each parameter in the [parameters section](#command-line-options) are parameter descriptions.
 
-For example, 
+For example,
 
 ```python
 #!/usr/bin/env sos-runner
@@ -390,7 +390,7 @@ If you would like to define a ``default`` and a named workflow, you can define t
 The `default` workflow will be executed by default using command
 
 ```bash
-sos run myscript.sos 
+sos run myscript.sos
 ```
 
 The `test` workflow will be executed if its name is specified from the command line
@@ -440,7 +440,7 @@ depends: reference
 
 ```
 
-Here the variable `step_name` is `mouse_20` or `human_20` depending on the workflow being executed, and expression `mouse_reference if step_name.startswith('mouse') else human_reference` returns `mouse_reference` if the workflow `mouse` is executed, and `human_reference` otherwise. 
+Here the variable `step_name` is `mouse_20` or `human_20` depending on the workflow being executed, and expression `mouse_reference if step_name.startswith('mouse') else human_reference` returns `mouse_reference` if the workflow `mouse` is executed, and `human_reference` otherwise.
 
 ### Subworkflow
 
@@ -606,7 +606,7 @@ if align.result == 'success':
   # do something
 ```
 
-Note that **the returned object is readonly** and cannot be changed in another step. 
+Note that **the returned object is readonly** and cannot be changed in another step.
 
 #### Option `target` (Not implemented)
 
@@ -832,7 +832,7 @@ $ sos dryrun test.sos -v0
 
 #### Option `paired_with`
 
-Input files might might come with additional information such as sample type, and sample name, and you can pair these information to input files using the `paired_with` option. For example, `bam_files` in the following example have matched `mutated` and `sample_name`, you can atteched these information to groups of input files `_input` with looped paired with variables. 
+Input files might might come with additional information such as sample type, and sample name, and you can pair these information to input files using the `paired_with` option. For example, `bam_files` in the following example have matched `mutated` and `sample_name`, you can atteched these information to groups of input files `_input` with looped paired with variables.
 
 ```
 [0]
@@ -908,7 +908,7 @@ run('command to merge multiple fasta files.')
 
 Here the `skip` option gets the value of `True` if there is only one input file. The command to merge multiple input files would then be skipped.
 
-Another use of option `skip` is to assign it a function. In this case, this function will be applied 
+Another use of option `skip` is to assign it a function. In this case, this function will be applied
 to each input group with `_input` as the first variable and all `paired_with`, `pattern`, `loop` variables (e.g. `_loopvar`) as keyword arguments. The input group will be skipped if this function returns `False`. For example,
 
 ```
@@ -953,7 +953,7 @@ Options of step `input` are evaluated in the following orders:
 2. Option `filetype` filters input files. **The output becomes `input`**.
 3. Option `group_by` groups the files into several groups, named `_input`
 4. Option `for_each` repeat `_input` for each loop var, named `_loopvar` if `for_each='loopvar'`.
-5. Option `paired_with` pairs one or more variables with `input`, variable `paired` is paired with `input` 
+5. Option `paired_with` pairs one or more variables with `input`, variable `paired` is paired with `input`
     and variable `_paired` is paired with `_input` in each loop if `paired_with='paired'`
 6. Option `pattern` extract variables from filenames in `input`. Variable `extracted` is paired with `input`
     and variable `_extracted` is paired with `_input` in each loop if `pattern='{extracted}_other_part'`.
@@ -1011,7 +1011,7 @@ steps.
 
 #### Option `pattern`
 
-Option pattern treats variables in `{}` in the passed patterns (more than one pattern is allowed) as wildcard variables and generate output filenames from items of these variables. For example, if `samples=['A', 'B', 'C']` and `temp=[10, 20, 20]`, 
+Option pattern treats variables in `{}` in the passed patterns (more than one pattern is allowed) as wildcard variables and generate output filenames from items of these variables. For example, if `samples=['A', 'B', 'C']` and `temp=[10, 20, 20]`,
 
 ```
 pattern='{}-{}-result.txt'
@@ -1025,7 +1025,7 @@ B-20-result.txt
 C-20-result.txt
 ```
 
-This feature is usually used with [input pattern](Documentation#option-pattern) to derive output files from input files. 
+This feature is usually used with [input pattern](Documentation#option-pattern) to derive output files from input files.
 
 #### Option `dynamic` (Not implemented)
 
@@ -1086,7 +1086,7 @@ samtools index {_input}
 ''')
 ```
 
-execute a shell script in parallel (with `concurrent=True`). The step process can consists of arbitrary python statements and execute multiple step actions. For example, 
+execute a shell script in parallel (with `concurrent=True`). The step process can consists of arbitrary python statements and execute multiple step actions. For example,
 
 ```python
 process:
@@ -1096,7 +1096,7 @@ except RuntimeError:
    action2()
 ```
 
-execute `action1` and `action2` if `action1` raises an error. 
+execute `action1` and `action2` if `action1` raises an error.
 
 ```python
 process:
@@ -1121,7 +1121,7 @@ input: for_each=pars
 run('command with ${_pars}')
 ```
 
-is equivalent to 
+is equivalent to
 
 ```
 pars = ['-4', '-6']
@@ -1155,7 +1155,7 @@ dev.off()
 ''')
 ```
 
-can be written as 
+can be written as
 
 ```
 [10]
@@ -1188,7 +1188,7 @@ input: group_by='single'
 run: concurrent=True
     samtools index {_input}
 
-R: 
+R:
     pdf('${_input}.pdf')
     plot(0, 0)
     dev.off()
@@ -1216,7 +1216,7 @@ run: workdir=resource_dir
 
 Default to `False`.
 
-If the step process is repeated for different input files or parameters (using input options `group_by` or `for_each`), the loop process can be execute in parallel, up to the maximum number of concurrent jobs specified by command line option `-j`. 
+If the step process is repeated for different input files or parameters (using input options `group_by` or `for_each`), the loop process can be execute in parallel, up to the maximum number of concurrent jobs specified by command line option `-j`.
 
 #### Option `blocking` (Not implemented)
 
@@ -1294,7 +1294,32 @@ in `dryrun` mode.
 
 #### Action `R` and `check_R_library`
 
-Action `R(script)` exexute the passed script using `Rscript` command. Action `check_R_library` accept one or more libraries (e.g. `'edgeR'` or `['edgeR', 'init']`). If the libraries are not available, it will try to install it from [CRAN](https://cran.r-project.org/) and from [bioconductor](https://www.bioconductor.org/) if the library is not available from CRAN. Action `check_R_library` is available in both `run` and `dryrun` mode.
+Action `R(script)` exexute the passed script using `Rscript` command. Action `check_R_library` accept an R library and optionally can check for required versions. If the libraries are not available, it will try to install it from [CRAN](https://cran.r-project.org/), [bioconductor](https://www.bioconductor.org/), or [github](https://github.com/). Github package name should be formatted as `repo/pkg`. Action `check_R_library` is available in both `run` and `dryrun` mode.
+
+For example, `check_R_library('edgeR')` will check and install (if necessary) `edgeR` from bioconductor. `check_R_library('stephens999/ashr')` will check and install `ashr` package from a github repository https://github.com/stephens999/ashr.
+
+`check_R_library` can also be used to check for required version of packages. For example:
+
+```
+check_R_library('edgeR', '3.12.0')
+```
+will result in a warning if edgeR version is not 3.12.0, and
+
+```
+check_R_library('edgeR', '3.12.0', strict_versioning = True)
+```
+will result in an error if edgeR version is not 3.12.0. Multiple versions is allowed, for example:
+```
+check_R_library('edgeR', ['3.12.0', '3.12.1'])
+```
+Or, simply:
+```
+check_R_library('edgeR', '3.12.0+')
+```
+It is also possible to restrict package to old version, for example:
+```
+check_R_library('ggplot2', '1.0.0-', strict_versioning = True)
+```
 
 #### Action `perl`, `ruby`
 
@@ -1302,12 +1327,11 @@ Action `perl(script)` execute the passed script using `perl` interpreter. Action
 
 #### Action `node`, `JavaScript`
 
-Action `node(script)` and `JavaScript(script)` execute the passed script using `node` interpreter. 
+Action `node(script)` and `JavaScript(script)` execute the passed script using `node` interpreter.
 
 #### Action `check_command`
 
-Action `check_command(cmd)` check the output of one command or a list of commands, and raise an exception if
-one or the commands is not found. This action works in both dyrun and run mode so it can be used to check the
+Action `check_command(cmd)` check existance of command. This action works in both dyrun and run mode so it can be used to check the
 existence of command in dryrun mode.
 
 For example, if a script contains step
@@ -1321,6 +1345,15 @@ run('tophat ...')
 Command 'sos run script -d' would check the existence of command `tophat` without actually running
 the `tophat ...` command.
 
+Action `check_command(cmd, pattern)` execute specified `cmd` and searches specified pattern in its output. `pattern`  should be one or a list of python regular expressions (see [Python re module](https://docs.python.org/2/library/re.html), especially the `search` function for details). It raises an exception if the output does not match any of the patterns. This function is usually used to check the version of command.
+
+For example, action
+
+```
+check_command('STAR --version', ['2.4.0', '2.5.0'])
+```
+checks the output of command `STAR --version` and raises an error if it does not contain string `2.4.0` or `2.5.0`.
+
 
 #### Action `fail_if`
 
@@ -1331,21 +1364,9 @@ is not caught) if `expr` returns True. This is SoS's version of  CWL's `requirem
 
 Action `warn_if(expr, msg)` yields a warning message `msg` if `expr` is evaluate to be true.
 
-#### Action `search_output`
-
-Action `search_output(cmd, pattern)` execute specified `cmd` and searches specified pattern in its output. `pattern`  should be one or a list of python regular expressions (see [Python re module](https://docs.python.org/2/library/re.html), especially the `search` function for details). It raises an exception if the output does not match any of the patterns. This function is usually used to check the version of command.
-
-For example, action
-
-```
-search_output('STAR --version', ['2.4.0', '2.5.0'])
-```
-checks the output of command `STAR --version` and raises an error if it does not contain string `2.4.0` or `2.5.0`.
-
-
 ## Utility functions
 
-SoS exposes a few utility functions that can be helpful from time to time. They are by default not available to SoS scripts so you will have to explicitly import them from sos to use them. For example, 
+SoS exposes a few utility functions that can be helpful from time to time. They are by default not available to SoS scripts so you will have to explicitly import them from sos to use them. For example,
 
 ```
 from sos import expand_pattern
