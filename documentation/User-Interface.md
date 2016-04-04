@@ -41,7 +41,8 @@ to get detailed description of a particular subcommand.
 
 ```
 $ sos run -h
-usage: sos run [-h] [-j JOBS] [-d] [-f] [-v {0,1,2,3,4}] SCRIPT [WORKFLOW]
+usage: sos run [-h] [-j JOBS] [-c CONFIG_FILE] [-d] [-f] [-v {0,1,2,3,4}]
+               SCRIPT [WORKFLOW]
 
 Execute a workflow defined in script
 
@@ -67,6 +68,9 @@ optional arguments:
                         processes concurrently. These include looped processes
                         within a step (with runtime option `concurrent=True`)
                         and steps with non-missing required files.
+  -c CONFIG_FILE        A configuration file in the format of YAML/JSON. The
+                        content of the configuration file will be available as
+                        a dictionary CONF in the SoS script being executed.
   -d                    Execute the workflow in dryrun mode in which step
                         processes are executed normally but with most SoS
                         actions return directly. SoS also produces diagnoistic
