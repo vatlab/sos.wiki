@@ -107,7 +107,7 @@ The list of acceptable workflow options for `script` can be displayed using comm
 sos show script workflow
 ```
 
-#### Use of YAML/JSON configuration file
+#### Use of configuration file (option `-c`)
 
 The `-c` option allows the specification of a configuration file in YAML format. YAML is a superset of JSON so any configuration file in JSON format should also be acceptable. Variables defined in the configuration file are available in SoS script as a dictionary `CONFIG`. For example
 
