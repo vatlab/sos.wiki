@@ -107,6 +107,32 @@ The list of acceptable workflow options for `script` can be displayed using comm
 sos show script workflow
 ```
 
+#### Use of YAML/JSON configuration file
+
+The `-c` option allows the specification of a configuration file in YAML format. YAML is a superset of JSON so any configuration file in JSON format should also be acceptable. Variables defined in the configuration file are available in SoS script as a dictionary `CONFIG`. For example
+
+```
+gatk_path = CONFIG['gatk_path']
+```
+
+requires a configuration file with `gatk_path` defined. If you do not want to require a configuration file, you can define `gatk_path` as
+
+```
+gatk_path = CONFIG.get('gatk_path', '/path/to/default/gatk')
+```
+
+In this way, a default path would be used if no configuration file is specified (so `CONFIG` is an empty dictionary) or if `gatk_path` is not defined in the specified configuration file.
+
+If you would further want to allow modification of this value from command line, you can place this definition in the `[parameters]` section
+
+```
+[parameters]
+# path to gatk executable
+gatk_path = CONFIG.get('gatk_path', '/path/to/default/gatk')
+```
+
+In this way, users have the freedom to use the default value, define a value in a configuration file, and provide another value from command line. 
+
 ### subcommand `dryrun`
 
 This command execute the script in dryrun mode. It is alias to command `sos run -d`.
