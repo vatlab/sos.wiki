@@ -64,6 +64,7 @@
 **User Interface**
 - [Command `sos`](User-Interface#command-sos)
     - [subcommand `run`](User-Interface#subcommand-run)
+        - [Use of configuration file (option `-c`)](User-Interface#use-of-configuration-file-option-c)
     - [subcommand `dryrun`](User-Interface#subcommand-dryrun)
     - [subcommand `show`](User-Interface#subcommand-show)
     - [subcommand `analyze` (or `summarize`) (Not Implemented)](User-Interface#subcommand-analyze-or-summarize-not-implemented)
