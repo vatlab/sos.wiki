@@ -258,7 +258,7 @@ Python functions, classes, variables can be defined or imported (using Python `i
 In addition to user-defined global variables, SoS defines the following variables before any variables are defined
 
 * **`SOS_VERSION`**: version of SoS command.
-* **`CONFIG`**: A dictionary of configurations specified by command line option `-c config_file`. The configuration file should be in the format of [`YAML`](http://yaml.org/) or its subset format ['JSON'](http://json-schema.org/implementations.html).
+* **`CONFIG`**: A dictionary of configurations specified by command line option `-c config_file`. The configuration file should be in the format of [`YAML`](http://yaml.org/) or its subset format ['JSON'](http://json-schema.org/implementations.html). Inside SoS script you can access these variables via, for example, either `CONFIG['gatk_path']` or `CONFIG.gatk_path`.
 
 ## Command line options
 
@@ -292,9 +292,16 @@ defines a variable `sample_name` with default value `[]`. And
 gatk_path=CONFIG['gatk_path']
 ```
 
-uses `gatk_path` from a YAML/JSON-based configuration file (specified from command line using option `-c`) as default value. 
+uses `gatk_path` from a YAML/JSON-based configuration file (specified from command line using option `-c`) as default value. You can set default value for `CONFIG` inside SoS script via:
 
-The default values not only determines the values of variable when they are not specified from command line, but also determines the type of input these parameters accept. For example, with the above definitions for command arguments `--gatk_path` and `--sample_names`, you can pass values to these variables from command line,
+```python
+# path to gatk
+gatk_path=CONFIG.get('gatk_path', '/default/path/to/gatk')
+```
+
+so that if configuration files are not supplied the default value `/default/path/to/gatk` will be used.
+
+The default values not only determines the values of variable when they are not specified from command line or configuration files, but also determines the type of input these parameters accept. For example, with the above definitions for command arguments `--gatk_path` and `--sample_names`, you can pass values to these variables from command line,
 
 ```bash
 sos run myscript.sos --gatk_path /path/to/gatk --sample_names A1 A2 A3
