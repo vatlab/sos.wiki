@@ -1227,7 +1227,7 @@ If the step process is repeated for different input files or parameters (using i
 
 #### Option `docker_image`
 
-If a docker image is specified (either a name or a Id), the action is assumed to be executed in the specified docker. The image will be automatically downloaded (pulled) if it is not available locally. Note that this option only affect script executing actions such as `run`, `python` and `perl` so other actions such as `check_command` will be executed on the host machine even if it is included in the step process.
+If a docker image is specified (either a name, an Id, or a file), the action is assumed to be executed in the specified docker. The image will be automatically downloaded (pulled) or loaded (if a `.tar` or `.tar.gz` file is specified`) if it is not available locally. Note that this option only affect script executing actions such as `run`, `python` and `perl` so other actions such as `check_command` will be executed on the host machine even if it is included in the step process.
 
 For example, executing the following script 
 
