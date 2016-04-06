@@ -47,6 +47,7 @@
         - [Option `workdir`](Documentation#option-workdir)
         - [Option `concurrent`](Documentation#option-concurrent)
         - [Option `docker_image`](Documentation#option-docker_image)
+        - [Option `docker_file`](Documentation#option-docker_file)
         - [Option `docker_volumes`](Documentation#option-docker_volumes)
         - [Option `blocking` (Not implemented)](Documentation#option-blocking-not-implemented)
     - [Step action](Documentation#step-action)
