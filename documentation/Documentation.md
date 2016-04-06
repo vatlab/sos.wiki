@@ -1225,6 +1225,30 @@ Default to `False`.
 
 If the step process is repeated for different input files or parameters (using input options `group_by` or `for_each`), the loop process can be execute in parallel, up to the maximum number of concurrent jobs specified by command line option `-j`.
 
+#### Option `docker_image`
+
+If a docker image is specified (either a name or a Id), the action is assumed to be executed in the specified docker. The image will be automatically downloaded (pulled) if it is not available locally. Note that this option only affect script executing actions such as `run`, `python` and `perl` so other actions such as `check_command` will be executed on the host machine even if it is included in the step process.
+
+For example, executing the following script 
+
+```
+[10]
+python3: docker_image='python'
+  set = {'a', 'b'}
+  print(set)
+```
+
+under a docker terminal (that is connected to the docker daemon) will
+
+1. Pull docker image `python`,  which is the official docker image for Python 2 and 3.
+2. Create a python script with the specified content
+2. Run the docker container `python` and make the script available inside the container
+3. Use the `python3` command inside the container to execute the script.
+
+#### Option `docker_volumes`
+
+To be documented.
+
 #### Option `blocking` (Not implemented)
 
 Default to `False`.
