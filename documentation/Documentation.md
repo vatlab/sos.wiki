@@ -1245,6 +1245,10 @@ under a docker terminal (that is connected to the docker daemon) will
 2. Run the docker container `python` and make the script available inside the container
 3. Use the `python3` command inside the container to execute the script.
 
+#### Option `docker_file`
+
+This option allows you to import a docker from specified `docker_file`, which can be an archive file (`.tar`, `.tar.gz`, `.tgz`, `.bzip`, `.tar.xz`, `.txz`) or a URL to an archive file (e.g. `http://example.com/exampleimage.tgz`). SoS will use command `docker import` to import the `docker_file`. However, because SoS does not know the repository and tag names of the imported docker file, you will still need to use option `docker_image` to specify the image to use.
+
 #### Option `docker_volumes`
 
 To be documented.
