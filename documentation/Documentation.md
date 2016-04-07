@@ -619,7 +619,7 @@ The second format takes a value, which is usually an expression that will be eva
 # tool suite to align the reads
 quality_check = True
 
-[10: skip= quality_check is False]
+[10: skip= not quality_check]
 ```
 
 Step 10 will be skipped if option `--quality_check no` is specified from command line.
