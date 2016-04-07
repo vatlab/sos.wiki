@@ -115,6 +115,12 @@ The `-c` option allows the specification of a configuration file in YAML format.
 gatk_path = CONFIG['gatk_path']
 ```
 
+or equivalently
+
+```
+gatk_path = CONFIG.gatk_path
+```
+
 requires a configuration file with `gatk_path` defined. If you do not want to require a configuration file, you can define `gatk_path` as
 
 ```
