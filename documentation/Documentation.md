@@ -598,7 +598,31 @@ Basically, a step can have `input`, `output`, `depends`, `process` keywords with
 
 #### Option `skip`
 
+Option `skip` takes two formats, the first format has no value
+
+```
+[10: skip]
+```
+
+and is equivalent to
+
+```
+[10: skip=True]
+```
+
 The whole step will be skipped as if it is not defined at all in the script. This option provides a quick method to disable a step.
+
+The second format takes a value, which is usually an expression that will be evaluated when the step is executed. For example, in the following workflow,
+
+```
+[parameters]
+# tool suite to align the reads
+quality_check = True
+
+[10: skip= quality_check is False]
+```
+
+Step 10 will be skipped if option `--quality_check no` is specified from command line.
 
 #### Option `sigil`
 
@@ -616,6 +640,8 @@ run:
 ```
 
 uses a different sigil style because the embedded shell script uses `${ }`. In this example `${file}` keeps its meaning in the shell script while `%(sample_names[0])` and `%(title)` are replaced by SoS to their values.
+
+Option `sigil` accept only a constant string (not a variable or expression).
 
 #### Option `alias`
 
