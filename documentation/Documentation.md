@@ -33,7 +33,7 @@ input          = "input", ":", [expressions], [",", options], NEWLINE
 output         = "output", ":", [expressions], [",", options], NEWLINE
 depends        = "depends", ":", [expressions], [",", options], NEWLINE
 process        = "process" | name, ":",  [options]
-names          = name, ["=", workflow], {",", name, ["=", workflow}
+names          = name, {",", name}
 workflow       = name, ['_', steps], {"+", name, ['_', steps}
 assignment     = name, "=", expression, NEWLINW
 expressions    = expression, {",", expression}
@@ -471,7 +471,7 @@ A_0 + B        # step 0 of A, followed by B
 A_-50 + B + C  # up to step 50 of workflow A, followed by B, and C
 ```
 
-This syntax can be used from the command line (option `workflow`, e.g. `sos-runner myscript.sos align+call`) or used to define [nested workflows](#nested-workflow) inside the SoS script. Note that parameters steps of each subworkflow will be executed before it. For example,
+This syntax can be used from the command line (option `workflow`, e.g. `sos-runner myscript.sos align+call`) or used to execute [nested workflows](#nested-workflow) inside the SoS script. Note that parameters steps of each subworkflow will be executed before it. For example,
 
 ```python
 A_0 + B
@@ -484,21 +484,23 @@ It is worth noting that combined workflow might work differently from when they 
 ### Nested workflow
 
 SoS also supports nested workflow in which a complete workflow is treated as part of a step process.
-The workflow is assigned to one step of another workflow in the format of `step=workflow`, e.g.
+The workflow is execute by SoS action `sos_run`, e.g.
 
 ```
-C_1 = A        # workflow A assigned to step 1 of workflow C
-D = A + B      # workflow D (no index, so only one step is allowed) is A plus B
-E = D:-10 + C  # workflow E consist of up to step 10 of D and workflow C
+sos_run('A')                       # execute workflow A
+sos_run('A + B')                   # execute workflow B after A
+sos_run('D:-10 + C')               # execute up to step 10 of D and workflow C
+sos_run('${aligner} + ${caller}')  # execute user-specified aligner and caller workflows
 ```
 
 In its simplest form, nested workflow allows you to define another workflow from existing ones. For example,
 
 ```python
-[default=align+call]
+[default]
+sos_run('align+call')
 ```
 
-define a nested workflow that combines workflows `align` and `call` so that the workflow will by default execute two workflows, but can also execute one of them as separate workflows `align` and `call`.
+defines a nested workflow that combines workflows `align` and `call` so that the workflow will by default execute two workflows, but can also execute one of them as separate workflows `align` and `call`.
 
 Nested workflow also allows you to define multiple mini-workflows and connect them freely. For example
 
@@ -507,32 +509,53 @@ Nested workflow also allows you to define multiple mini-workflows and connect th
 [a_2]
 [b]
 [c]
-[d_1=a+b]
-[d_2=a+c]
+[d_1]
+sos_run('a+b')
+[d_2]
+sos_run('a+c')
 ```
 
 defines workflows `d` that will execute steps `d_1`, `a_1`, `a_2`, `b_0`, `d_2`,  `a_1`, `a_2`, and `c_0`. The parameters step for each workflow will be executed before any step in the workflow is executed.
 
-A SoS step with nested workflow has its own `input` and `output` and the nested workflow are executed after the step process. This powerful mechanism allows the nested workflow to be executed multiple times, for example
+Nested workflows, like other SoS actions, can be executed repeatedly, for example,
 
 ```
 [b_1]
 [b_2]
 [b_3]
 
-[a=b]
+[a]
 parameters = range(20)
 input: 'some.txt', for_each='parameters'
 output: '${input}_${_parameters}.res'
-
+sos_run('b')
 ```
 
 would execute the complete workflow `b` 20 times each with a different parameter. Similarly you can let the nested workflow process groups of input files.
 
+Nested workflows can also be used to compose workflows from user-provided options through command line arguments, configuration files, and even results from previous steps. For example, the following example
+
+```
+[parameters]
+# aligner steps to use to align the reads 
+aligner = CONFIG.get('aligner', 'bwa')
+
+[bwa_1]
+[bwa_2]
+[novaalign_1]
+[novaalign_2]
+
+[align]
+sos_run(aligner)
+```
+
+defines workflows `bwa` and `novaalign` to align raw reads. The `align` workflow is a master workflow that executes `bwa` or `novaalign` determined by option `aligner` defined in a configuration file (command line option `-c`) and command line option `--aligner`.
+
 Finally, if all or part of a nested work is defined in another script, you can specify it using the `source` step option. For example, the following step defines a `default` workflow that combined two workflows defined in `call.sos` and `align.sos`.
 
 ```
-[default=call+align : source=["call.sos", "align.sos"]]
+[default]
+sos_run('call+align', source=["call.sos", "align.sos"])
 ```
 
 The parameters steps of the current sos script and from `call.sos` and `align.sos` will be executed before `default`, `call` and `align` workflows, respectively.
@@ -618,16 +641,6 @@ Note that **the returned object is readonly** and cannot be changed in another s
 #### Option `target` (Not implemented)
 
 This option turns the step into an [auxillary step](Format-Specification#auxiliary-workflow-steps-and-makefile-style-dependency-rules) that is not part of the workflow but will be called if the target file is not required but does not exist.
-
-#### Option `source`
-
-This option accepts name of one or more SoS scripts and import specified steps from it to build a [nested workflow](#nested-workflow). For example,
-
-```
-[myworkflow=A+B : source="AB.sos"]
-```
-
-defines a nested workflow with workflow `A` and/or `B` defined in `AB.sos`. The nested workflow is a combination of two workflows `A` and `B` with their own parameters sections. SoS searches the current working directory and the directory of the master script if relative filenames are specified.
 
 ### Step input
 
@@ -1284,6 +1297,16 @@ def my_action(parameters):
 
 `run_mode='run'` can also be `run_mode=('dryrun', 'run')` or `run_mode='dryrun'` indicating in which mode the function will be executed (instead of returning 0 directly).
 
+#### Action `sos_run`
+
+Action `sos_run(workflow, source)` executes a specified workflow. The workflow can be a single workflow, a subworkflow (e.g. `A_-10`), or a combined workflow (e.g. `A + B`). The workflow can be defined in the current script, or in other SoS scripts, in which case the name or full path of the SoS script should be provided to parameter `source`. For example,
+
+```
+[myworkflow]
+sos_run('A+B', source="AB.sos")
+```
+
+defines a nested workflow with workflow `A` and/or `B` defined in `AB.sos`. The nested workflow is a combination of two workflows `A` and `B` with their own parameters sections. SoS searches the current working directory and the directory of the master script if relative filenames are specified.
 
 #### Action `run`, `bash`, `sh`, `csh`, `tcsh`, `zsh`
 
