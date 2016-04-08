@@ -1416,6 +1416,32 @@ Action `perl(script)` execute the passed script using `perl` interpreter. Action
 
 Action `node(script)` and `JavaScript(script)` execute the passed script using `node` interpreter.
 
+#### Action `download`
+
+Action `download(URLs, dest)` download files from specified URLs, which should be tab, space or newline separated. The URL should have the last portion as the filename to download. For example,
+
+```
+[10]
+GATK_RESOURCE_DIR = '/path/to/resource'
+GATK_URL = 'ftp://gsapubftp-anonymous@ftp.broadinstitute.org/bundle/2.8/hg19/'
+
+download:   dest=GATK_RESOURCE_DIR
+    ${GATK_URL}/1000G_omni2.5.hg19.sites.vcf.gz
+    ${GATK_URL}/1000G_omni2.5.hg19.sites.vcf.gz.md5
+    ${GATK_URL}/1000G_omni2.5.hg19.sites.vcf.idx.gz
+    ${GATK_URL}/1000G_omni2.5.hg19.sites.vcf.idx.gz.md5
+    ${GATK_URL}/dbsnp_138.hg19.vcf.gz
+    ${GATK_URL}/dbsnp_138.hg19.vcf.gz.md5
+    ${GATK_URL}/dbsnp_138.hg19.vcf.idx.gz
+    ${GATK_URL}/dbsnp_138.hg19.vcf.idx.gz.md5
+    ${GATK_URL}/hapmap_3.3.hg19.sites.vcf.gz
+    ${GATK_URL}/hapmap_3.3.hg19.sites.vcf.gz.md5
+    ${GATK_URL}/hapmap_3.3.hg19.sites.vcf.idx.gz
+    ${GATK_URL}/hapmap_3.3.hg19.sites.vcf.idx.gz.md5
+```
+
+download the specified files to `GATK_RESOURCE_DIR`. The 
+
 #### Action `check_command`
 
 Action `check_command(cmd, pattern)` check existence of command or the output of the command. This action works in both dyrun and run mode so it can be used to check the existence of command in dryrun mode.
@@ -1635,7 +1661,14 @@ will execute the command in `dryrun`, `prepare` and `run` mode, although an erro
 
 ### Configuration file
 
-SoS allows you to create a file `~/.sos/config.json` as the global configuration file for all SoS scripts. The content of this file will be read before the execution of any SoS script and be available in the `CONFIG` variable. Currently SoS uses variable `sos_dryrun_timeout` to determine how long sos should wait for the completion of a SoS statement or action in dryrun mode before it terminates the execution. The default value of 5 seconds is usually good enough but you can set it to a longer time if you are working on a machine with, for example, slow disk access. To change this option, you will need to
+SoS allows you to create a file `~/.sos/config.json` as the global configuration file for all SoS scripts. The content of this file will be read before the execution of any SoS script and be available in the `CONFIG` variable. 
+
+SoS currently support the following configuration variables
+
+* `sos_dryrun_timeout` (default to `5`): Time in seconds SoS waits for the completion of a SoS statement or action in `dryrun` mode before it terminates the execution
+* `sos_download_processes` (default to `5`): Number of download processes to download files specified in action `download`.
+
+The default value of 5 seconds for option `sos_dryrun_timeout` is usually good enough but you can set it to a longer time if you are working on a machine with, for example, slow disk access. To change this option, you will need to
 
 * Create a file `~/.sos/config.json' if does not exist.
 * Replace the content of the file with the following or add the key to the file
