@@ -56,6 +56,7 @@
         - [Action `R` and `check_R_library`](Documentation#action-r-and-check_r_library)
         - [Action `perl`, `ruby`](Documentation#action-perl-ruby)
         - [Action `node`, `JavaScript`](Documentation#action-node-javascript)
+        - [Action `download`](Documentation#action-download)
         - [Action `check_command`](Documentation#action-check_command)
         - [Action `fail_if`](Documentation#action-fail_if)
         - [Action `warn_if`](Documentation#action-warn_if)
