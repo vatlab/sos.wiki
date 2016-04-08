@@ -1645,9 +1645,11 @@ SoS allows you to create a file `~/.sos/config.json` as the global configuration
 # global sos configuration file
 #
 {
-    'sos_dryrun_timeout': 10
+    "sos_dryrun_timeout": 10
 }
 ```
+
+(Note that JSON requires double quote for strings)
 
 You can put machine-dependent settings in this file (e.g. password to a MySQL database) to be used by all SoS script but please keep in mind that your script might depend on such settings and become less portable.
 
