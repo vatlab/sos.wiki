@@ -1557,7 +1557,7 @@ that paradigm.
 
 ### `dryrun`, `prepare`, and `run` mode
 
-A sos script can be executed in `dryrun`, `prepare` and `run` mode. Although all modes execute the complete SoS script, the behave quite differently. More specifically,
+A sos script can be executed in `dryrun`, `prepare` and `run` mode. Although all modes execute the complete SoS script, they behave quite differently. More specifically,
 
 * Actions are designed to be executed in some or all these modes. For example, 
   * script-executing actions such as `run` and `python` only execute in `run` mode
@@ -1571,11 +1571,11 @@ A sos script can be executed in `dryrun`, `prepare` and `run` mode. Although all
 Because of these properties, it is highly recommended that
 
 * Time-consuming operations should be executed only in `run` mode.
-* Run a script in `dryrun` mode to check syntax errors and environment problems, and run the script in `prepare` mode to download resources and docker images, before executing the script in full power. This is because `dryrun` mode can report, for example, all missing commands in one output, and `prepare` mode can download all docker images even if some of them fails.
+* Run a script in `dryrun` mode to check syntax errors and environment problems, and run the script in `prepare` mode to download resources and docker images, before executing the script in full power. This is because `dryrun` mode can report, for example, all missing commands in one output, and `prepare` mode can download all docker images even if some of them fail to download.
 
 For example, with the following (incomplete) script
 
-```
+```python
 [0]
 download('hg19 reference genome')
 
@@ -1600,7 +1600,7 @@ Running the script
 * in `run` mode will execute everything, but terminate at the first error.
 
 You can execute a script in different mode using different subcommands
-```
+```bash
 sos dryrun script
 sos prepare script
 sos run script
@@ -1608,7 +1608,7 @@ sos run script
 
 or using options of the `run` subcommand
 
-```
+```bash
 # dryrun mode
 sos run -d script   
 # prepare mode
@@ -1619,7 +1619,7 @@ sos run script
 
 or using the `sos-runner` command
 
-```
+```bash
 sos-runner -d script   
 sos-runner -p script
 sos-runner script
@@ -1627,7 +1627,7 @@ sos-runner script
 
 You can also run the script in different modes in one command. For example,
 
-```
+```bash
 sos run -dpr script
 ```
 
@@ -1640,7 +1640,7 @@ SoS allows you to create a file `~/.sos/config.json` as the global configuration
 * Create a file `~/.sos/config.json' if does not exist.
 * Replace the content of the file with the following or add the key to the file
 
-```
+```json
 #
 # global sos configuration file
 #
