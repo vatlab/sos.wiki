@@ -1555,6 +1555,85 @@ that paradigm.
 
 ## Execution of workflows
 
+### `dryrun`, `prepare`, and `run` mode
+
+A sos script can be executed in `dryrun`, `prepare` and `run` mode. Although all modes execute the complete SoS script, the behave quite differently. More specifically,
+
+* Actions are designed to be executed in some or all these modes. For example, 
+  * script-executing actions such as `run` and `python` only execute in `run` mode
+  * environment checking actions such as `check_command` execute in all modes, and
+  * environment preparation action such as `download` execute in `prepare` and `run` mode.
+
+* Syntax and basic execution errors are collected in `dryrun` and `prepare` mode to be reported only once, whereas these errors will terminate the execution of script in `run` mode. 
+
+* All expressions and statements will be terminated after 5 seconds in `dryrun` mode. This ensures that the script can be executed quickly in `dryrun` mode, for efficient error reporting and execution planning.
+
+Because of these properties, it is highly recommended that
+
+* Time-consuming operations should be executed only in `run` mode.
+* Run a script in `dryrun` mode to check syntax errors and environment problems, and run the script in `prepare` mode to download resources and docker images, before executing the script in full power. This is because `dryrun` mode can report, for example, all missing commands in one output, and `prepare` mode can download all docker images even if some of them fails.
+
+For example, with the following (incomplete) script
+
+```
+[0]
+download('hg19 reference genome')
+
+[10]
+check_command('fastqc')
+run:
+    fastqc ...
+
+[20]
+run: docker_image='ubuntu'
+  script running in docker
+
+[30]
+check_command('tophat')
+run:
+   tophat ...
+```
+
+Running the script
+* in `dryrun` mode will check the existence of commands `fastqc` and `tophat` and terminate if any of the command does not exist.
+* in `prepare` mode execute `download` action to download hg19 reference genome and pull the `ubuntu` docker image.
+* in `run` mode will execute everything (but terminate at the first error)
+
+You can execute a script in different mode using different subcommands
+```
+sos dryrun script
+sos prepare script
+sos run script
+```
+
+or using options of the `run` subcommand
+
+```
+# dryrun mode
+sos run -d script   
+# prepare mode
+sos run -p script
+# run mode (default)
+sos run script
+```
+
+or using the `sos-runner` command
+
+```
+sos-runner -d script   
+sos-runner -p script
+sos-runner script
+```
+
+You can also run the script in different modes in one command. For example,
+
+```
+sos run -dpr script
+```
+
+will execute the command in `dryrun`, `prepare` and `run` mode, although an error in any mode would stop later runs. Here the `-r` option is needed to specify `run` mode with the presence of option `-d` or `-p`.
+
+### Parallel execution
 Logically speaking, for a given script and workflow, SoS will
 
 * Evaluate parameters with either command line input or their default values
