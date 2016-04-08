@@ -1566,7 +1566,7 @@ A sos script can be executed in `dryrun`, `prepare` and `run` mode. Although all
 
 * Syntax and basic execution errors are collected in `dryrun` and `prepare` mode to be reported only once, whereas these errors will terminate the execution of script in `run` mode. 
 
-* All expressions and statements will be terminated after 5 seconds in `dryrun` mode. This ensures that the script can be executed quickly in `dryrun` mode, for efficient error reporting and execution planning.
+* All expressions and statements will be terminated after 5 seconds in `dryrun` mode. This ensures that the script can be executed quickly in `dryrun` mode, for efficient error reporting and execution planning. If you are on a particularly slow machine, you can relax this by setting an option `sos_dryrun_timeout` in `~/.sos/config.json` (see section [configuration file](#configuration-file) for details.
 
 Because of these properties, it is highly recommended that
 
@@ -1595,9 +1595,9 @@ run:
 ```
 
 Running the script
-* in `dryrun` mode will check the existence of commands `fastqc` and `tophat` and terminate if any of the command does not exist.
-* in `prepare` mode execute `download` action to download hg19 reference genome and pull the `ubuntu` docker image.
-* in `run` mode will execute everything (but terminate at the first error)
+* in `dryrun` mode will check the existence of commands `fastqc` and `tophat` and terminate if any of the commands does not exist.
+* in `prepare` mode will execute `download` action to download hg19 reference genome and pull the `ubuntu` docker image.
+* in `run` mode will execute everything, but terminate at the first error.
 
 You can execute a script in different mode using different subcommands
 ```
@@ -1632,6 +1632,24 @@ sos run -dpr script
 ```
 
 will execute the command in `dryrun`, `prepare` and `run` mode, although an error in any mode would stop later runs. Here the `-r` option is needed to specify `run` mode with the presence of option `-d` or `-p`.
+
+### Configuration file
+
+SoS allows you to create a file `~/.sos/config.json` as the global configuration file for all SoS scripts. The content of this file will be read before the execution of any SoS script and be available in the `CONFIG` variable. Currently SoS uses variable `sos_dryrun_timeout` to determine how long sos should wait for the completion of a SoS statement or action in dryrun mode before it terminates the execution. The default value of 5 seconds is usually good enough but you can set it to a longer time if you are working on a machine with, for example, slow disk access. To change this option, you will need to
+
+* Create a file `~/.sos/config.json' if does not exist.
+* Replace the content of the file with the following or add the key to the file
+
+```
+#
+# global sos configuration file
+#
+{
+    'sos_dryrun_timeout': 10
+}
+```
+
+You can put machine-dependent settings in this file (e.g. password to a MySQL database) to be used by all SoS script but please keep in mind that your script might depend on such settings and become less portable.
 
 ### Parallel execution
 Logically speaking, for a given script and workflow, SoS will
