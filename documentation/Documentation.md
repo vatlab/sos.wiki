@@ -1440,7 +1440,7 @@ download:   dest=GATK_RESOURCE_DIR
     ${GATK_URL}/hapmap_3.3.hg19.sites.vcf.idx.gz.md5
 ```
 
-download the specified files to `GATK_RESOURCE_DIR`. The `.md5` files will be automatically used to validate the content of the associated files.
+download the specified files to `GATK_RESOURCE_DIR`. The `.md5` files will be automatically used to validate the content of the associated files. Note that the `download` action uses up to 5 processes to download files. You can change this number by adjusting system configuration `sos_download_processes`.
 
 #### Action `check_command`
 
