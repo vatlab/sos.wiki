@@ -63,6 +63,8 @@
     - [Function `expand_pattern`](Documentation#function-expand_pattern)
 - [Auxiliary workflow steps (Not implemented)](Documentation#auxiliary-workflow-steps-not-implemented)
 - [Execution of workflows](Documentation#execution-of-workflows)
+    - [`dryrun`, `prepare`, and `run` mode](Documentation#dryrun-prepare-and-run-mode)
+    - [Parallel execution](Documentation#parallel-execution)
 
 **User Interface**
 - [Command `sos`](User-Interface#command-sos)
