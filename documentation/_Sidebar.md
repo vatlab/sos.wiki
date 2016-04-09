@@ -71,11 +71,12 @@
 **User Interface**
 - [Command `sos`](User-Interface#command-sos)
     - [subcommand `run`](User-Interface#subcommand-run)
+        - [Run modes (option `-d`, `-p`, `-r` and `-f`)](User-Interface#run-modes-option-d-p-r-and-f)
         - [Use of configuration file (option `-c`)](User-Interface#use-of-configuration-file-option-c)
     - [subcommand `dryrun`](User-Interface#subcommand-dryrun)
+    - [subcommand `prepare`](User-Interface#subcommand-prepare)
     - [subcommand `show`](User-Interface#subcommand-show)
     - [subcommand `analyze` (or `summarize`) (Not Implemented)](User-Interface#subcommand-analyze-or-summarize-not-implemented)
-    - [subcommand `export` (Not sure if it is useful)](User-Interface#subcommand-export-not-sure-if-it-is-useful)
     - [TBD Features (Not Implemented)](User-Interface#tbd-features-not-implemented)
 - [Command `sos-runner`](User-Interface#command-sos-runner)
 
