@@ -1421,7 +1421,7 @@ Action `node(script)` and `JavaScript(script)` execute the passed script using `
 Action `download(URLs, dest_dir='.', dest_file=None, decompress=False)` download files from specified URLs, which should be tab, space or newline separated. 
 
 * If `dest_file` is specified, only one URL is allowed and the URL can have any form.
-* Otherwise all files will be downloaded to `dest_dir`. Filenames are determined from URLs so the URLs must have the last portion as the filename to download. 
+* Otherwise all files will be downloaded to `dest_dir`. Filenames are determined from URLs so the URLs must have the last portion as the filename to save. 
 * If `decompress` is True, `.zip` file, compressed or plan `tar` (e.g. `.tar.gz`) files, and `.gz` files will be decompressed to the same directory as the downloaded file.
 
 For example,
@@ -1446,7 +1446,10 @@ download:   dest=GATK_RESOURCE_DIR
     ${GATK_URL}/hapmap_3.3.hg19.sites.vcf.idx.gz.md5
 ```
 
-download the specified files to `GATK_RESOURCE_DIR`. The `.md5` files will be automatically used to validate the content of the associated files. Note that the `download` action uses up to 5 processes to download files. You can change this number by adjusting system configuration `sos_download_processes`.
+download the specified files to `GATK_RESOURCE_DIR`. The `.md5` files will be automatically used to validate the content of the associated files. Note that 
+
+* SoS automatically save signature of downloaded and decompressed files so the files will not be re-downloaded if the action is called multiple times.
+* The `download` action uses up to 5 processes to download files. You can change this number by adjusting system configuration `sos_download_processes`.
 
 #### Action `check_command`
 
