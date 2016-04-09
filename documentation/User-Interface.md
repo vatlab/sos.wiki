@@ -120,6 +120,8 @@ sos run -d myscript align        # run align workflow in dryrun mode
 sos run -dpr myscript            # run a workflow in dryrun, prepare and then run mode 
 ```
 
+Please refer to [documentation](Documentation#dryrun-prepare-and-run-mode) for details on executing a SoS script in `dryrun`, `prepare` and `run` mode.
+
 The list of acceptable workflow options for `script` can be displayed using command
 
 ```bash
