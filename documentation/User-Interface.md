@@ -9,20 +9,21 @@ You can use command
 
 ```bash
 $ sos -h
-usage: sos [-h] [--version] {run,dryrun,show} ...
+usage: sos [-h] [--version] {run,dryrun,prepare,show} ...
 
 A workflow system for the execution of commands and scripts in different
 languages.
 
 optional arguments:
-  -h, --help         show this help message and exit
-  --version          show program's version number and exit
+  -h, --help            show this help message and exit
+  --version             show program's version number and exit
 
 subcommands:
-  {run,dryrun,show}
-    run              Execute a SoS script
-    dryrun           Execute a SoS script in dryrun mode
-    show             Show details of a SoS script
+  {run,dryrun,prepare,show}
+    run                 Execute a SoS script
+    dryrun              Execute a SoS script in dryrun mode
+    prepare             Execute a SoS script in prepare mode
+    show                Show details of a SoS script
 
 Use 'sos cmd -h' for details about each subcommand. Please contact Bo Peng
 (bpeng at mdanderson.org) if you have any question.
@@ -41,7 +42,8 @@ to get detailed description of a particular subcommand.
 
 ```
 $ sos run -h
-usage: sos run [-h] [-j JOBS] [-c CONFIG_FILE] [-d] [-f] [-v {0,1,2,3,4}]
+usage: sos run [-h] [-j JOBS] [-c CONFIG_FILE] [-d] [-p] [-r] [-f]
+               [-v {0,1,2,3,4}]
                SCRIPT [WORKFLOW]
 
 Execute a workflow defined in script
@@ -71,16 +73,32 @@ optional arguments:
   -c CONFIG_FILE        A configuration file in the format of YAML/JSON. The
                         content of the configuration file will be available as
                         a dictionary CONF in the SoS script being executed.
-  -d                    Execute the workflow in dryrun mode in which step
-                        processes are executed normally but with most SoS
-                        actions return directly. SoS also produces diagnoistic
-                        warning messages in this mode.
-  -f                    Ignore saved runtime signature and re-execution the
-                        workflow
   -v {0,1,2,3,4}, --verbosity {0,1,2,3,4}
                         Output error (0), warning (1), info (2), debug (3) and
                         trace (4) information to standard output (default to
                         2).
+
+Run mode options:
+  SoS scripts are by default executed in run mode where all steps are
+  executed. If one or more of the runmode options are specified (e.g. '-d'
+  or '-dpr'), SoS will execute the script in dryrun mode, preparation mode,
+  and run mode if respective options are specified, but will stop if an
+  error occurs at one mode. This allows you to detect problems and download
+  resources before running a script in full power.
+
+  -d                    Execute the workflow in dryrun mode in which step
+                        processes are executed normally but with most SoS
+                        actions return directly. SoS also produces diagnoistic
+                        warning messages in this mode.
+  -p                    Execute the workflow in preparation mode in which SoS
+                        prepare the execution of workflow by, for example,
+                        download required resources and docker images.
+  -r                    Execute the workflow in run mode in which all SoS
+                        steps will be executed.
+  -f                    Execute the workflow in a special run mode that
+                        ignores saved runtime signatures and re-execute all
+                        the steps. This option overrides '-r' if both are
+                        specified.
 
 Arbitrary parameters defined by the [parameters] step of the script, and
 [parameters] steps of other scripts if nested workflows are defined in other
@@ -99,12 +117,13 @@ sos run myscript align           # run workflow align defined in myscript
 sos run myscript align+call      # run a combined workflow align+call
 sos run myscript align -h        # help message for the align workflow defined in myscript
 sos run -d myscript align        # run align workflow in dryrun mode 
+sos run -dpr myscript            # run a workflow in dryrun, prepare and then run mode 
 ```
 
 The list of acceptable workflow options for `script` can be displayed using command
 
 ```bash
-sos show script workflow
+sos show script
 ```
 
 #### Use of configuration file (option `-c`)
@@ -142,6 +161,10 @@ In this way, users have the freedom to use the default value, define a value in 
 ### subcommand `dryrun`
 
 This command execute the script in dryrun mode. It is alias to command `sos run -d`.
+
+### subcommand `prepare`
+
+This command execute the script in prepare mode. It is alias to command `sos run -p`.
 
 ### subcommand `show`
 
@@ -234,6 +257,9 @@ Export `steps` of `workflow` defined in `script` to `script_dir`. This command w
 
 * subcommand **`convert`**:
   It might be useful to convert SoS scripts to other workflow language, at least partially. A complete translation is unlikely to be possible so SoS might simply export the SoS script to shell scripts (`sos export`) and create a pipeline for the master shell script.
+
+* subcommand **`export`**:
+  export the script to a set of scripts executable in an environment without SoS.
 
 * subcommand **`admin`**:
   Reserved for miscellaneous adminstrative actions such as the setting of user options.
