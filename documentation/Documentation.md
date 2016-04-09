@@ -1418,7 +1418,13 @@ Action `node(script)` and `JavaScript(script)` execute the passed script using `
 
 #### Action `download`
 
-Action `download(URLs, dest)` download files from specified URLs, which should be tab, space or newline separated. The URL should have the last portion as the filename to download. For example,
+Action `download(URLs, dest_dir='.', dest_file=None, decompress=False)` download files from specified URLs, which should be tab, space or newline separated. 
+
+* If `dest_file` is specified, only one URL is allowed and the URL can have any form.
+* Otherwise all files will be downloaded to `dest_dir`. Filenames are determined from URLs so the URLs must have the last portion as the filename to download. 
+* If `decompress` is True, `.zip` file, compressed or plan `tar` (e.g. `.tar.gz`) files, and `.gz` files will be decompressed to the same directory as the downloaded file.
+
+For example,
 
 ```
 [10]
