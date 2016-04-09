@@ -1702,8 +1702,8 @@ SoS currently support the following configuration variables
 
 The default value of 5 seconds for option `sos_dryrun_timeout` is usually good enough but you can set it to a longer time if you are working on a machine with, for example, slow disk access. To change this option, you will need to
 
-* Create a file `~/.sos/config.json' if does not exist.
-* Replace the content of the file with the following or add the key to the file
+* Create a file `~/.sos/config.json` if it does not exist.
+* Replace the content of the file with the following or add the key to the file. Note that JSON requires double quote for strings so `'sos_dryrun_timeout'` is not allowed.
 
 ```json
 #
@@ -1714,9 +1714,7 @@ The default value of 5 seconds for option `sos_dryrun_timeout` is usually good e
 }
 ```
 
-(Note that JSON requires double quote for strings)
-
-You can put machine-dependent settings in this file (e.g. password to a MySQL database) to be used by all SoS script but please keep in mind that your script might depend on such settings and become less portable.
+You can put machine-dependent settings in this file (e.g. password to a MySQL database) to be used by all SoS scripts but please keep in mind that your script will become less portable with these global settings.
 
 ### Parallel execution
 Logically speaking, for a given script and workflow, SoS will
