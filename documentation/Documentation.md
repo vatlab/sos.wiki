@@ -598,7 +598,31 @@ Basically, a step can have `input`, `output`, `depends`, `process` keywords with
 
 #### Option `skip`
 
+Option `skip` takes two formats, the first format has no value
+
+```
+[10: skip]
+```
+
+and is equivalent to
+
+```
+[10: skip=True]
+```
+
 The whole step will be skipped as if it is not defined at all in the script. This option provides a quick method to disable a step.
+
+The second format takes a value, which is usually an expression that will be evaluated when the step is executed. For example, in the following workflow,
+
+```
+[parameters]
+# tool suite to align the reads
+quality_check = True
+
+[10: skip= not quality_check]
+```
+
+Step 10 will be skipped if option `--quality_check no` is specified from command line.
 
 #### Option `sigil`
 
@@ -616,6 +640,8 @@ run:
 ```
 
 uses a different sigil style because the embedded shell script uses `${ }`. In this example `${file}` keeps its meaning in the shell script while `%(sample_names[0])` and `%(title)` are replaced by SoS to their values.
+
+Option `sigil` accept only a constant string (not a variable or expression).
 
 #### Option `alias`
 
@@ -1390,6 +1416,64 @@ Action `perl(script)` execute the passed script using `perl` interpreter. Action
 
 Action `node(script)` and `JavaScript(script)` execute the passed script using `node` interpreter.
 
+#### Action `download`
+
+Action `download(URLs, dest_dir='.', dest_file=None, decompress=False)` download files from specified URLs, which can be a list of URLs, or a string with tab, space or newline separated URLs. 
+
+* If `dest_file` is specified, only one URL is allowed and the URL can have any form.
+* Otherwise all files will be downloaded to `dest_dir`. Filenames are determined from URLs so the URLs must have the last portion as the filename to save. 
+* If `decompress` is True, `.zip` file, compressed or plan `tar` (e.g. `.tar.gz`) files, and `.gz` files will be decompressed to the same directory as the downloaded file.
+
+For example,
+
+```
+[10]
+GATK_RESOURCE_DIR = '/path/to/resource'
+GATK_URL = 'ftp://gsapubftp-anonymous@ftp.broadinstitute.org/bundle/2.8/hg19/'
+
+download:   dest=GATK_RESOURCE_DIR
+    ${GATK_URL}/1000G_omni2.5.hg19.sites.vcf.gz
+    ${GATK_URL}/1000G_omni2.5.hg19.sites.vcf.gz.md5
+    ${GATK_URL}/1000G_omni2.5.hg19.sites.vcf.idx.gz
+    ${GATK_URL}/1000G_omni2.5.hg19.sites.vcf.idx.gz.md5
+    ${GATK_URL}/dbsnp_138.hg19.vcf.gz
+    ${GATK_URL}/dbsnp_138.hg19.vcf.gz.md5
+    ${GATK_URL}/dbsnp_138.hg19.vcf.idx.gz
+    ${GATK_URL}/dbsnp_138.hg19.vcf.idx.gz.md5
+    ${GATK_URL}/hapmap_3.3.hg19.sites.vcf.gz
+    ${GATK_URL}/hapmap_3.3.hg19.sites.vcf.gz.md5
+    ${GATK_URL}/hapmap_3.3.hg19.sites.vcf.idx.gz
+    ${GATK_URL}/hapmap_3.3.hg19.sites.vcf.idx.gz.md5
+```
+
+download the specified files to `GATK_RESOURCE_DIR`. The `.md5` files will be automatically used to validate the content of the associated files. Note that 
+
+SoS automatically save signature of downloaded and decompressed files so the files will not be re-downloaded if the action is called multiple times. You can however still still specifies input and output of the step to use step signature
+
+
+```
+[10]
+GATK_RESOURCE_DIR = '/path/to/resource'
+GATK_URL = 'ftp://gsapubftp-anonymous@ftp.broadinstitute.org/bundle/2.8/hg19/'
+RESOUCE_FILES =  '''1000G_omni2.5.hg19.sites.vcf.gz
+    1000G_omni2.5.hg19.sites.vcf.gz.md5
+    1000G_omni2.5.hg19.sites.vcf.idx.gz
+    1000G_omni2.5.hg19.sites.vcf.idx.gz.md5
+    dbsnp_138.hg19.vcf.gz
+    dbsnp_138.hg19.vcf.gz.md5
+    dbsnp_138.hg19.vcf.idx.gz
+    dbsnp_138.hg19.vcf.idx.gz.md5
+    hapmap_3.3.hg19.sites.vcf.gz
+    hapmap_3.3.hg19.sites.vcf.gz.md5
+    hapmap_3.3.hg19.sites.vcf.idx.gz
+    hapmap_3.3.hg19.sites.vcf.idx.gz.md5'''.split() 
+input: []
+output:  [os.path.join(GATK_RESOURCE_DIR, x) for x in GATK_RESOURCE_FILES]
+download(['${GATK_URL}/${x}' for x in GATK_RESOURCE_FILES], dest=GATK_RESOURCE_DIR)
+```
+
+Note that the `download` action uses up to 5 processes to download files. You can change this number by adjusting system configuration `sos_download_processes`.
+
 #### Action `check_command`
 
 Action `check_command(cmd, pattern)` check existence of command or the output of the command. This action works in both dyrun and run mode so it can be used to check the existence of command in dryrun mode.
@@ -1529,6 +1613,112 @@ that paradigm.
 
 ## Execution of workflows
 
+### `dryrun`, `prepare`, and `run` mode
+
+A sos script can be executed in `dryrun`, `prepare` and `run` mode. Although all modes execute the complete SoS script, they behave quite differently. More specifically,
+
+* Actions are designed to be executed in some or all these modes. For example, 
+  * script-executing actions such as `run` and `python` only execute in `run` mode
+  * environment checking actions such as `check_command` execute in all modes, and
+  * environment preparation action such as `download` execute in `prepare` and `run` mode.
+
+* Syntax and basic execution errors are collected in `dryrun` and `prepare` mode to be reported only once, whereas these errors will terminate the execution of script in `run` mode. 
+
+* All expressions and statements will be terminated after 5 seconds in `dryrun` mode. This ensures that the script can be executed quickly in `dryrun` mode, for efficient error reporting and execution planning. If you are on a particularly slow machine, you can relax this by setting an option `sos_dryrun_timeout` in `~/.sos/config.json` (see section [configuration file](#configuration-file) for details.
+
+Because of these properties, it is highly recommended that
+
+* Time-consuming operations should be executed only in `run` mode.
+* Run a script in `dryrun` mode to check syntax errors and environment problems, and run the script in `prepare` mode to download resources and docker images, before executing the script in full power. This is because `dryrun` mode can report, for example, all missing commands in one output, and `prepare` mode can download all docker images even if some of them fail to download.
+
+For example, with the following (incomplete) script
+
+```python
+[0]
+download('hg19 reference genome')
+
+[10]
+check_command('fastqc')
+run:
+    fastqc ...
+
+[20]
+run: docker_image='ubuntu'
+  script running in docker
+
+[30]
+check_command('tophat')
+run:
+   tophat ...
+```
+
+Running the script
+* in `dryrun` mode will check the existence of commands `fastqc` and `tophat` and terminate if any of the commands does not exist.
+* in `prepare` mode will execute `download` action to download hg19 reference genome and pull the `ubuntu` docker image.
+* in `run` mode will execute everything, but terminate at the first error.
+
+You can execute a script in different mode using different subcommands
+```bash
+sos dryrun script
+sos prepare script
+sos run script
+```
+
+or using options of the `run` subcommand
+
+```bash
+# dryrun mode
+sos run -d script   
+# prepare mode
+sos run -p script
+# run mode (default)
+sos run script
+```
+
+or using the `sos-runner` command
+
+```bash
+sos-runner -d script   
+sos-runner -p script
+sos-runner script
+```
+
+You can also run the script in different modes in one command. For example,
+
+```bash
+sos run -dpr script
+```
+
+will execute the command in `dryrun`, `prepare` and `run` mode, although an error in any mode would stop later runs. Here the `-r` option is needed to specify `run` mode with the presence of option `-d` or `-p`.
+
+### Configuration file
+
+SoS allows you to create a file `~/.sos/config.json` as the global configuration file for all SoS scripts. The content of this file will be read before the execution of any SoS script and be available in the `CONFIG` variable. 
+
+SoS currently support the following configuration variables
+
+* `sos_dryrun_timeout` (default to `5`): Time in seconds SoS waits for the completion of a SoS statement or action in `dryrun` mode before it terminates the execution
+* `sos_download_processes` (default to `5`): Number of download processes to download files specified in action `download`.
+
+The default value of 5 seconds for option `sos_dryrun_timeout` is usually good enough but you can set it to a longer time if you are working on a machine with, for example, slow disk access. To change this option, you will need to
+
+* Create a file `~/.sos/config.json' if does not exist.
+* Replace the content of the file with the following or add the key to the file
+
+```json
+#
+# global sos configuration file
+#
+{
+    "sos_dryrun_timeout": 10
+}
+```
+
+(Note that JSON requires double quote for strings)
+
+You can put machine-dependent settings in this file (e.g. password to a MySQL database) to be used by all SoS script but please keep in mind that your script might depend on such settings and become less portable.
+
+### Parallel execution
 Logically speaking, for a given script and workflow, SoS will
 
 * Evaluate parameters with either command line input or their default values

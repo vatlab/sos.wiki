@@ -56,6 +56,7 @@
         - [Action `R` and `check_R_library`](Documentation#action-r-and-check_r_library)
         - [Action `perl`, `ruby`](Documentation#action-perl-ruby)
         - [Action `node`, `JavaScript`](Documentation#action-node-javascript)
+        - [Action `download`](Documentation#action-download)
         - [Action `check_command`](Documentation#action-check_command)
         - [Action `fail_if`](Documentation#action-fail_if)
         - [Action `warn_if`](Documentation#action-warn_if)
@@ -63,6 +64,9 @@
     - [Function `expand_pattern`](Documentation#function-expand_pattern)
 - [Auxiliary workflow steps (Not implemented)](Documentation#auxiliary-workflow-steps-not-implemented)
 - [Execution of workflows](Documentation#execution-of-workflows)
+    - [`dryrun`, `prepare`, and `run` mode](Documentation#dryrun-prepare-and-run-mode)
+    - [Configuration file](Documentation#configuration-file)
+    - [Parallel execution](Documentation#parallel-execution)
 
 **User Interface**
 - [Command `sos`](User-Interface#command-sos)
