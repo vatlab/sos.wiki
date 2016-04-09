@@ -120,13 +120,15 @@ sos run -d myscript align        # run align workflow in dryrun mode
 sos run -dpr myscript            # run a workflow in dryrun, prepare and then run mode 
 ```
 
-Please refer to [documentation](Documentation#dryrun-prepare-and-run-mode) for details on executing a SoS script in `dryrun`, `prepare` and `run` mode.
-
 The list of acceptable workflow options for `script` can be displayed using command
 
 ```bash
 sos show script
 ```
+
+#### Run modes (option `-d`, `-p`, `-r` and `-f`)
+
+Please refer to [documentation](Documentation#dryrun-prepare-and-run-mode) for details on executing a SoS script in `dryrun`, `prepare` and `run` mode.
 
 #### Use of configuration file (option `-c`)
 
@@ -242,18 +244,6 @@ Other options include
 * `-o`: write a report to specified file
   
 
-### subcommand `export` (Not sure if it is useful)
-
-```bash
-sos export script [workflow:steps] [workflow-options] [-d OUTPUT_DIR] [-f] [-h]
-```
-
-Export `steps` of `workflow` defined in `script` to `script_dir`. This command will write `workflow_step.ext` for each `step` exported with appropriate file extension `ext` (e.g. `.R` for [R](https://www.r-project.org/) script) and `workflow.sh` to execute all the steps. Options of this command include
-
-*  `-d` (output directory): directory to which scripts are written. Default to current directory.
-*  `-f` (force): overwrite existing files with different content silently. If unspecified, the command will fail with an error message in such cases.
-* `-h` (help): display help message.
-
 
 ### TBD Features (Not Implemented)
 
@@ -261,7 +251,12 @@ Export `steps` of `workflow` defined in `script` to `script_dir`. This command w
   It might be useful to convert SoS scripts to other workflow language, at least partially. A complete translation is unlikely to be possible so SoS might simply export the SoS script to shell scripts (`sos export`) and create a pipeline for the master shell script.
 
 * subcommand **`export`**:
-  export the script to a set of scripts executable in an environment without SoS.
+
+```bash
+sos export script [workflow:steps] [workflow-options] [-d OUTPUT_DIR] [-f] [-h]
+```
+
+Export `steps` of `workflow` defined in `script` to `script_dir`. This command will write `workflow_step.ext` for each `step` exported with appropriate file extension `ext` (e.g. `.R` for [R](https://www.r-project.org/) script) and `workflow.py` to execute all the steps. 
 
 * subcommand **`admin`**:
   Reserved for miscellaneous adminstrative actions such as the setting of user options.
