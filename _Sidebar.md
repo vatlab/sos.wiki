@@ -1,8 +1,4 @@
 
-**Design**
-
-* [[Implementation Details|Implementation-Details]]
-
 **Documentation**
 
 * [[Documentation|Documentation]]
