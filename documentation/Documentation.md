@@ -1073,25 +1073,54 @@ C-20-result.txt
 
 This feature is usually used with [input pattern](Documentation#option-pattern) to derive output files from input files.
 
-#### Option `dynamic` (Not implemented)
+#### Option `dynamic`
 
 Similar to the cases with [dynamic input files](#dynamically-determined-input-files-option-dynamic), the
-output of some steps could also not be determined beforehand. For example, with
+output of some steps could also not be determined beforehand. For example, with the following script that generates `html` files that cannot be determined during dry run, 
 
 ```python
-output: 'results/*.bam'
+[0]
+run:
+    rm -f *.html
+
+[10]
+input: []
+output: '*.html'
+
+import random
+for i in range(5):
+    run('touch result_${random.randint(1, 20)}.html')
 ```
 
-SoS might think this step does not produce any output if there is currently no `*.bam` file under directory
-`results`. Subsequent steps that depend on this output might also fail. To address this problem, you can
-declare the output of this step as **dynamic** by adding option `dynamic=True` to the output files,
+SoS will determine that you do not have any output file (no `*.html` file) and produce the following output
 
-```python
-output: 'results/*.bam', dynamic=True
+```bash
+$ sos run test.sos
+INFO: Execute default_0:
+INFO: input:   []
+INFO: output:  unspecified
+INFO: Execute default_10:
+INFO: input:   []
+WARNING: *.html does not expand to any valid file.
+INFO: output:  []
 ```
 
-This effectively makes the output of this step (`step_output`) and any step that depends on it dynamic
-and be treated differently during the planning of the workflow.
+In this case, you will need to append option `dynamic=True` to the step output
+
+```
+
+[0]
+run:
+    rm -f *.html
+
+[10]
+input: []
+output: '*.html', dynamic=True
+
+import random
+for i in range(5):
+    run('touch result_${random.randint(1, 20)}.html')
+```
 
 ### Step dependencies
 
