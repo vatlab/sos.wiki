@@ -1,12 +1,15 @@
 
 
-** Docker machine configuration
+## Docker machine configuration
 
 If you are using a Mac machine, docker machines are executed under a VirtualBox virtual machine. This has two very important implications:
 
-1. The docker daemon cannot see anything outside of `/User` so if your data resides in a large volume outside of '/User`, you will not be able to mount it inside a docker container and access it. This is very frustrating because Mac OSX is not flexible enough to allow you to create hard link or mount the volume under `/Users' automatically. My solution is to
-  * Unmount the big drive but remember is name by checking the output of command `mount`. 
-  * If the disk is called `/dev/disk6`, run command
+### Docker volumes (Mac)
+
+The docker daemon cannot see anything outside of `/User` so if your data resides in a large volume outside of '/User`, you will not be able to mount it inside a docker container and access it. This is very frustrating because Mac OSX is not flexible enough to allow you to create hard link or mount the volume under `/Users' automatically. My solution is to
+
+* Unmount the big drive but remember is name by checking the output of command `mount`. 
+* If the disk is called `/dev/disk6`, run command
 
 ```bash
 sudo mount -t hfs /dev/disk6 /Users/username/bigdisk
@@ -14,7 +17,9 @@ sudo mount -t hfs /dev/disk6 /Users/username/bigdisk
 
 You will have to do this each time when you reboot your machine because MacOSX will automatically mount your `/dev/disk6` to `/Volumes`.
 
-2. Unlike under linux for which the docker command can use all the memory of the host machine, the Virtual Box virtual machine has a fixed amount of memory and you will find the default memory size of the virtual machine (2G) very limiting if you are running any serious bioinformatics command. To fix this problem, you will have to run
+### Memory of docker machine (Mac)
+
+Unlike under linux for which the docker command can use all the memory of the host machine, the Virtual Box virtual machine has a fixed amount of memory and you will find the default memory size of the virtual machine (2G) very limiting if you are running any serious bioinformatics command. To fix this problem, you will have to run
 
 ```
 docker-machine stop
