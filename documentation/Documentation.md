@@ -1281,16 +1281,26 @@ under a docker terminal (that is connected to the docker daemon) will
 
 1. Pull docker image `python`,  which is the official docker image for Python 2 and 3.
 2. Create a python script with the specified content
-2. Run the docker container `python` and make the script available inside the container
-3. Use the `python3` command inside the container to execute the script.
+3. Run the docker container `python` and make the script available inside the container
+4. Use the `python3` command inside the container to execute the script.
+
+Additional `docker_run` parameters can be passed to actions when the action
+is executed in a docker image. These options include
+
+* `name`: name of the container (option `--name`)
+* `tty`: if a tty is attached (default to `True`, option `-t`)
+* `stdin_open`: if stdin should be open (default to `False`, option `-i`)
+* `user`: username (default o `root`, option `-u`)
+* `environment`: Can be a string, a list of string or dictinary of environment variables for docker (option `-e`)
+* `volumes`: string or list of string, extra volumes that need to be link, in addition to SoS mounted (`/tmp`, `/Users` (if mac) and script file)
+* `volumes_from`: container names or Ids to get volumes from
+* `working_dir`: working directory (option `-w`)
+* `port`: port opened (option `-p`)
+* `extra_args`: If there is any extra arguments you would like to pass to the `docker run` process (after you check the actual command of `docker run` of SoS
 
 #### Option `docker_file`
 
 This option allows you to import a docker from specified `docker_file`, which can be an archive file (`.tar`, `.tar.gz`, `.tgz`, `.bzip`, `.tar.xz`, `.txz`) or a URL to an archive file (e.g. `http://example.com/exampleimage.tgz`). SoS will use command `docker import` to import the `docker_file`. However, because SoS does not know the repository and tag names of the imported docker file, you will still need to use option `docker_image` to specify the image to use.
-
-#### Option `docker_volumes`
-
-To be documented.
 
 #### Option `blocking` (Not implemented)
 
