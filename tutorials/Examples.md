@@ -187,10 +187,9 @@ see any files outside of `/Users`.
 ```
 [fastqc_1]
 input: '~/Data/Fastq/*.fastq.gz'
-output: '~/Temp'
 
 run:     docker_image='compbio/ngseasy-fastqc:1.0-r001'
 
-	fastqc ${input} -o ${output}
+	fastqc ${input} -o /tmp
 ```
 
