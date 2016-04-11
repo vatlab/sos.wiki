@@ -1455,6 +1455,53 @@ Action `perl(script)` execute the passed script using `perl` interpreter. Action
 
 Action `node(script)` and `JavaScript(script)` execute the passed script using `node` interpreter.
 
+#### Action `docker_build`
+
+Build a docker image from an inline Docker file. The inline version of the action currently does not support adding any file from local machine because the docker file will be saved to a random directory. You can walk around this problem by creating a `Dockerfile` and pass it to the action through option `path`. This action accepts all parameters as specified in https://docker-py.readthedocs.org/en/stable/api/#build because SoS simply pass additional parameters to the `build` function.
+
+For example, the following step builds a docker container for [MISO](http://miso.readthedocs.org/en/fastmiso/) based on anaconda python 2.7.
+
+```
+[build_1]
+# building miso from a Dockerfile
+docker_build: tag='mdabioinfo/miso:latest'
+
+	############################################################
+	# Dockerfile to build MISO container images
+	# Based on Anaconda python
+	############################################################
+
+	# Set the base image to anaconda Python 2.7 (miso does not support python 3)
+	FROM continuumio/anaconda
+
+	# File Author / Maintainer
+	MAINTAINER Bo Peng <bpeng@mdanderson.org>
+
+	# Update the repository sources list
+	RUN apt-get update
+
+	# Install compiler and python stuff, samtools and git
+	RUN apt-get install --yes \
+	 build-essential \
+	 gcc-multilib \
+	 gfortran \ 
+	 apt-utils \
+	 libblas3 \ 
+	 liblapack3 \
+	 libc6 \
+	 cython \ 
+	 samtools \
+	 libbam-dev \
+	 bedtools \
+	 wget \
+	 zlib1g-dev \ 
+	 tar \
+	 gzip
+
+	WORKDIR /usr/local
+	RUN pip install misopy
+```
+
 #### Action `download`
 
 Action `download(URLs, dest_dir='.', dest_file=None, decompress=False)` download files from specified URLs, which can be a list of URLs, or a string with tab, space or newline separated URLs. 
