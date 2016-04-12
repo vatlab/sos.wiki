@@ -362,7 +362,7 @@ sos run myscript.sos --input input1.fasta
 ```
 
 Unnumbered workflow steps are assumed to be the first (with index `0`) of a workflow unless they have other meanings (e.g. `parameters` or
-[auxillary step](auxiliary-workflow-steps-and-makefile-style-dependency-rules)).
+[auxiliary step](auxiliary-workflow-steps-and-makefile-style-dependency-rules)).
 
 ### Multiple workflows
 
@@ -666,7 +666,7 @@ Note that **the returned object is readonly** and cannot be changed in another s
 
 #### Option `target` (Not implemented)
 
-This option turns the step into an [auxillary step](Format-Specification#auxiliary-workflow-steps-and-makefile-style-dependency-rules) that is not part of the workflow but will be called if the target file is not required but does not exist.
+This option turns the step into an [auxiliary step](Format-Specification#auxiliary-workflow-steps-and-makefile-style-dependency-rules) that is not part of the workflow but will be called if the target file is not required but does not exist.
 
 ### Step input
 
@@ -1684,7 +1684,7 @@ depends: input[0] + '.bai'
 
 ```
 
-is executed with input `['A1.bam']`, SoS will check if there is an auxillary step to produce it and
+is executed with input `['A1.bam']`, SoS will check if there is an auxiliary step to produce it and
 call that step with `step_output=['A1.bam.bai']` but no `step_input`. In this example the `index_bam` step
 will figure out what the input files are needed (`step_input=...`) and execute the step as a regular SoS step
 if files specified by `step_input` exist, and execute other auxiliary steps to produce required files otherwise.
