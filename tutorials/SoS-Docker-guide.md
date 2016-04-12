@@ -1,4 +1,6 @@
+This documentation is under development.
 
+## Installing docker
 
 ## Docker machine configuration
 
