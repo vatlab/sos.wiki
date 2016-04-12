@@ -14,7 +14,11 @@
 - [Execute steps in parallel](Quick-Start#execute-steps-in-parallel)
 
 **Sos Docker Guide**
-- [Docker machine configuration](SoS-Docker-guide#docker-machine-configuration)
-    - [Docker volumes (Mac)](SoS-Docker-guide#docker-volumes-mac)
-    - [Memory of docker machine (Mac)](SoS-Docker-guide#memory-of-docker-machine-mac)
+- [What is docker and why it is helpful](SoS-Docker-guide#what-is-docker-and-why-it-is-helpful)
+- [Installing and configuring docker](SoS-Docker-guide#installing-and-configuring-docker)
+    - [Access folders outside of `/Users` (Mac)](SoS-Docker-guide#access-folders-outside-of-users-mac)
+    - [Using more than 2G of memory (Mac)](SoS-Docker-guide#using-more-than-2g-of-memory-mac)
+- [Running a workflow with docker](SoS-Docker-guide#running-a-workflow-with-docker)
+- [Building a docker image](SoS-Docker-guide#building-a-docker-image)
+- [Writing a workflow with docker support](SoS-Docker-guide#writing-a-workflow-with-docker-support)
 
