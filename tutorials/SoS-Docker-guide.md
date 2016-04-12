@@ -1,5 +1,9 @@
 This documentation is under development.
 
+## What is docker and why it is helpful
+
+This is a big question to ask but in essence you can think docker containers as virtual machines with applications but 
+
 ## Installing docker
 
 ## Docker machine configuration
