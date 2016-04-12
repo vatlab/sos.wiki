@@ -1323,7 +1323,7 @@ is executed in a docker image. These options include
 * `environment`: Can be a string, a list of string or dictinary of environment variables for docker (option `-e`)
 * `volumes`: string or list of string, extra volumes that need to be link, in addition to SoS mounted (`/tmp`, `/Users` (if mac) and script file)
 * `volumes_from`: container names or Ids to get volumes from
-* `working_dir`: working directory (option `-w`)
+* `working_dir`: working directory (option `-w`), default working directory, or working directory set by runtime option `workdir`.
 * `port`: port opened (option `-p`)
 * `extra_args`: If there is any extra arguments you would like to pass to the `docker run` process (after you check the actual command of `docker run` of SoS
 
