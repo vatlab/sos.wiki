@@ -1600,13 +1600,11 @@ Action `warn_if(expr, msg)` yields a warning message `msg` if `expr` is evaluate
 
 ## Utility functions
 
-SoS exposes a few utility functions that can be helpful from time to time. They are by default not available to SoS scripts so you will have to explicitly import them from sos to use them. For example,
+SoS exposes a few utility functions that can be helpful from time to time. 
 
-```
-from sos import expand_pattern
-```
+### Function `get_output`
 
-import function `expand_pattern` to your script.
+Function `get_output(cmd)` returns the output of command (decoded in `UTF-8`), which is a shortcut for `subprocess.check_output(cmd, shell=True).decode()`.
 
 ### Function `expand_pattern`
 
