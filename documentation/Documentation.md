@@ -1800,6 +1800,7 @@ SoS allows you to create a file `~/.sos/config.json` as the global configuration
 
 SoS currently support the following configuration variables
 
+* `sos_path` (default to `[]`): A list of directories from which sos will try to locate a script if the script is not in the current directory. For example, if you set `sos_path` to `['~/scripts']`, `sos run myscript.sos` will execute `~/scripts/myscript.sos` if `myscript.sos` does not exist in the current directory. 
 * `sos_dryrun_timeout` (default to `5`): Time in seconds SoS waits for the completion of a SoS statement or action in `dryrun` mode before it terminates the execution
 * `sos_download_processes` (default to `5`): Number of download processes to download files specified in action `download`.
 
