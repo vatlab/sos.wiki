@@ -49,7 +49,9 @@ usage: sos run [-h] [-j JOBS] [-c CONFIG_FILE] [-d] [-p] [-r] [-f]
 Execute a workflow defined in script
 
 positional arguments:
-  SCRIPT                A SoS script that defines one or more workflows.
+  SCRIPT                A SoS script that defines one or more workflows. The
+                        script can be a filename or a URL from which the
+                        content of a SoS will be read.
   WORKFLOW              Name of the workflow to execute. This option can be
                         ignored if the script defines a default workflow (with
                         no name or with name `default`) or defines only a
@@ -173,6 +175,7 @@ This command execute the script in prepare mode. It is alias to command `sos run
 ### subcommand `show`
 
 ```bash
+$ sos show -h
 usage: sos show [-h] [-v {0,1,2,3,4}] SCRIPT [WORKFLOW]
 
 The show command displays details of all workflows defined in a script,
@@ -181,7 +184,9 @@ The output can be limited to a specified workflow (which can be a subworkflow
 or a combined workflow) if a workflow is specified.
 
 positional arguments:
-  SCRIPT                A SoS script that defines one or more workflows.
+  SCRIPT                A SoS script that defines one or more workflows. The
+                        script can be a filename or a URL from which the
+                        content of a SoS will be read.
   WORKFLOW              Name of the workflow to execute. This option can be
                         ignored if the script defines a default workflow (with
                         no name or with name `default`) or defines only a
