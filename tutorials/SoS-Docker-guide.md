@@ -32,25 +32,37 @@ If you are using a Mac machine, docker containers are executed under a VirtualBo
 
 Before docker adds support to share directories other than `/Users`, you have two options
 
-1. Mount the disks under `/Users`. MacOSX is not flexible enough to allow you to create hard link or mount the volume under `/Users` automatically but you can mount the disks manually using command line.
+#### Mount data disks under `/Users`
 
-  * Record the name (`/dev/disk?`) of large volume by running command `mount`
-  * Unmount the dist from command line or Finder (right click the volume and eject)
-  * Run command `sudo mount -t hfs /dev/disk? /Users/username/bigdisk` to mount the disk manually. Here `/dev/disk?` is the disk you want to mount (e.g. `/dev/disk6`) and `/Users/username/bigdisk` is the directory to mount the volume to. You will need to first the directory first if it does not exist.
-
-2. Add the volume to Virtual Box using the following command
+MacOSX is not flexible enough to allow you to create hard link or mount the volume under `/Users` automatically but you can mount the disks manually as follows
 
 ```bash
+mount
+# write down the name of large volume, assuming /dev/disk6, then unmount it  
+sudo umount /dev/disk6
+# mount the disk to another location under /Users
+sudo mount -t hfs /dev/disk6 /Users/username/bigdisk
+```
+
+This step needs to be repeated each time after reboot because MacOSX would automatically mount `bigdisk` to `/Volumes`.
+
+#### Add data volumes to Virtual Box
+
+You can also add the data volumes to virtual box using the following command
+
+```bash
+# stop docker virtual machine
+docker-machine stop
+# add all /Volumes to /Volumes
 VBoxManage sharedfolder add "${DOCKER_MACHINE_NAME}" --name Volumes --hostpath /Volumes --automount
 ```
 
-and after docker is started, mount the volumes to the docker machine
-
-```bash
-docker-machine ssh "${DOCKER_MACHINE_NAME}" 'sudo mkdir -p /Volumes ; sudo  mount -t vboxsf Volumes /Volumes
+You would also need to mount `/Volumes` to the docker-machine using the following command
 ```
-
-You will have to re-mount the volume under `/Users` each time after a reboot for option1, and re-mount `/Volumes` to docker machine each time docker is restarted. You might be able to find some way to automate this though.
+# mount the shared drive to /Volumes
+docker-machine ssh "${DOCKER_MACHINE_NAME}" 'sudo mkdir -p /Volumes ; sudo  mount -t vboxsf Volumes /Volumes'
+```
+but SoS would do this automatically for you if you are using SoS to interact with docker.
 
 ### Using more than 2G of memory (Mac)
 
@@ -60,13 +72,16 @@ Unlike under linux for which the docker command can use all the memory of the ho
 docker-machine stop
 docker-machine rm default
 docker-machine create -d virtualbox --virtualbox-memory 30000 default
-# test the new configuration
-# start docker quickstart terminal
-docker run -it ubuntu
-top
 ```
 
 Here I am allocating 30G of RAM but you can set it to a larger or smaller number depending on your host machine configuration. This needs to be done only once after docker installation.
+
+You can test the new configuration by starting docker quickstart terminal and run the following command
+
+```
+docker run -it ubuntu
+top
+```
 
 ### Running multiple docker containers (docker swarm)
 
