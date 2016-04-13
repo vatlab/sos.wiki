@@ -1598,13 +1598,13 @@ Action `fail_if(expr, msg='')` raises an exception with `msg` (and terminate the
 
 Action `warn_if(expr, msg)` yields a warning message `msg` if `expr` is evaluate to be true.
 
-## Utility functions
+## Utility functions and `logger`
 
 SoS exposes a few utility functions that can be helpful from time to time. 
 
 ### Function `get_output`
 
-Function `get_output(cmd)` returns the output of command (decoded in `UTF-8`), which is a shortcut for `subprocess.check_output(cmd, shell=True).decode()`.
+Function `get_output(cmd)` returns the output of command (decoded in `UTF-8`), which is a shortcut for `subprocess.check_output(cmd, shell=True).decode()`. It is worth noting that SoS kills any function call after 5 seconds in dryrun mode so you will need to put this function call inside a step process if it will take more than 5 seconds to execute.
 
 ### Function `expand_pattern`
 
@@ -1628,6 +1628,25 @@ output: [x for x in expand_pattern('{a}_{b}.txt') if '200' not in x]
 
 removes output files if the output file contains `200`.
 
+### SoS `logger` object
+
+The SoS logger object is a `logging` object used by SoS to produce various outputs. You can use this object
+to output error, warning, info, debug, and trace messages to terminal. For example, 
+
+```
+[0]
+logger.info('I am at ${step_name}')
+```
+
+would print a logging message `I am at default_0` when the first step is execute.
+
+```bash
+$ sos run test.sos
+INFO: Execute default_0: 
+INFO: input:   []
+INFO: I am at default_0
+INFO: output:  unspecified
+```
 
 ## Auxiliary workflow steps (Not implemented)
 
