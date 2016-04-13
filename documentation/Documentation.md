@@ -1371,7 +1371,7 @@ Action `sos_run(workflow, source)` executes a specified workflow. The workflow c
 sos_run('A+B', source="AB.sos")
 ```
 
-defines a nested workflow with workflow `A` and/or `B` defined in `AB.sos`. The nested workflow is a combination of two workflows `A` and `B` with their own parameters sections. SoS searches the current working directory and the directory of the master script if relative filenames are specified.
+defines a nested workflow with workflow `A` and/or `B` defined in `AB.sos`. The nested workflow is a combination of two workflows `A` and `B` with their own parameters sections. SoS searches the specified files in the current working directory, the directory of the master script, and a search path specified by variable `sos_path` defined in the SoS global configuraiton file (`~/.sos/config.json`), and will produce an error if no file can be found.
 
 #### Action `run`, `bash`, `sh`, `csh`, `tcsh`, `zsh`
 
