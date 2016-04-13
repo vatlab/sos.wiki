@@ -1321,7 +1321,7 @@ is executed in a docker image. These options include
 * `stdin_open`: if stdin should be open (default to `False`, option `-i`)
 * `user`: username (default o `root`, option `-u`)
 * `environment`: Can be a string, a list of string or dictinary of environment variables for docker (option `-e`)
-* `volumes`: string or list of string, extra volumes that need to be link, in addition to SoS mounted (`/tmp`, `/Users` (if mac) and script file)
+* `volumes`: string or list of string, extra volumes that need to be link, in addition to SoS mounted (`/tmp`, `/Users` (if mac), `/Volumes` (if [properly configured](https://github.com/bpeng2000/SOS/wiki/SoS-Docker-guide) under mac) and script file)
 * `volumes_from`: container names or Ids to get volumes from
 * `working_dir`: working directory (option `-w`), default working directory, or working directory set by runtime option `workdir`.
 * `port`: port opened (option `-p`)
