@@ -68,6 +68,10 @@ top
 
 Here I am allocating 30G of RAM but you can set it to a larger or smaller number depending on your host machine configuration. This needs to be done only once after docker installation.
 
+### Running multiple docker containers (docker swarm)
+
+
+
 ## Running a workflow with docker
 
 Running a docker-based workflow is easy because SoS will automatically download docker images and execute scripts inside docker container. Here is a few tips to run the script
