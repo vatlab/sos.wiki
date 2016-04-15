@@ -64,17 +64,17 @@ docker-machine ssh "${DOCKER_MACHINE_NAME}" 'sudo mkdir -p /Volumes ; sudo  moun
 ```
 but SoS would do this automatically for you if you are using SoS to interact with docker.
 
-### Using more than 2G of memory (Mac)
+### Using more than 1 CPU and 2G of memory (Mac)
 
-Unlike under linux for which the docker command can use all the memory of the host machine, the Virtual Box virtual machine has a fixed amount of memory and you will find the default memory size of the virtual machine (2G) very limiting if you are running any serious bioinformatics command. To fix this problem, you can run
+Unlike under linux for which the docker command can use all the resources of the host machine, the Virtual Box virtual machine uses one CPU and has a fixed amount of memory and you will find the default memory size of the virtual machine (2G) very limiting if you are running any serious bioinformatics command. To fix this problem, you can run
 
 ```
 docker-machine stop
 docker-machine rm default
-docker-machine create -d virtualbox --virtualbox-memory 30000 default
+docker-machine create -d virtualbox --virtualbox-cpu-count 4 --virtualbox-memory 30000 default
 ```
 
-Here I am allocating 30G of RAM but you can set it to a larger or smaller number depending on your host machine configuration. This needs to be done only once after docker installation.
+Here I am allocating 4 CPUs (I have a 12 core, do not do this if you have a 3core machine), 30G of RAM but you can set it to a larger or smaller number depending on your host machine configuration. This needs to be done only once after docker installation.
 
 You can test the new configuration by starting docker quickstart terminal and run the following command
 
