@@ -560,6 +560,14 @@ sos_run('call+align', source=["call.sos", "align.sos"])
 
 The parameters steps of the current sos script and from `call.sos` and `align.sos` will be executed before `default`, `call` and `align` workflows, respectively.
 
+The `source` option essentially inserts the specified scripts into the existing script and might introduce conflicting workflows or workflow steps. A safer way to important workflows from other scripts is to import them with an alias, using the dictionary form of option `source`. For example, if both `call.sos` and `align.sos` defines a `default` workflow, you will have to call them as follows:
+
+```
+[default]
+sos_run('call.default + align.default', source={'call': 'call.sos', 'align': 'align.sos'})
+```
+
+
 ## Workflow steps
 
 Although no item is required for a SoS step, a complete SoS step can have the following form
