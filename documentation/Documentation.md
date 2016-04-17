@@ -1725,21 +1725,13 @@ that paradigm.
 
 ### `dryrun`, `prepare`, and `run` mode
 
-A sos script can be executed in `dryrun`, `prepare` and `run` mode. Although all modes execute the complete SoS script, they behave quite differently. More specifically,
+A sos script will be by default executed three times, in `dryrun`, `prepare` and `run` modes. Besically,
 
-* Actions are designed to be executed in some or all these modes. For example, 
-  * script-executing actions such as `run` and `python` only execute in `run` mode
-  * environment checking actions such as `check_command` execute in all modes, and
-  * environment preparation action such as `download` execute in `prepare` and `run` mode.
+* The `dryrun` mode will check syntax errors of the script and execute actions that are executable in `dryrun` mode (e.g. actions such as `check_command` to check the existence of commands). 
+* The `prepare` mode will prepare the execution of the script by, for example, downloading required resources and execute actions that are executable in `prepare` mode (e.g. action `download` to download required resources).
+* The `run` mode will execute all steps.
 
-* Syntax and basic execution errors are collected in `dryrun` and `prepare` mode to be reported only once, whereas these errors will terminate the execution of script in `run` mode. 
-
-* All expressions and statements will be terminated after 5 seconds in `dryrun` mode. This ensures that the script can be executed quickly in `dryrun` mode, for efficient error reporting and execution planning. If you are on a particularly slow machine, you can relax this by setting an option `sos_dryrun_timeout` in `~/.sos/config.json` (see section [configuration file](#configuration-file) for details.
-
-Because of these properties, it is highly recommended that
-
-* Time-consuming operations should be executed only in `run` mode.
-* Run a script in `dryrun` mode to check syntax errors and environment problems, and run the script in `prepare` mode to download resources and docker images, before executing the script in full power. This is because `dryrun` mode can report, for example, all missing commands in one output, and `prepare` mode can download all docker images even if some of them fail to download.
+Syntax and basic execution errors are collected in `dryrun` and `prepare` mode to be reported altogether, whereas other runtime errors will terminate the execution of script in `run` mode. In addition, **all expressions and statements will be terminated after 5 seconds in `dryrun` mode** so all time-consuming actions should be executed only in `run` mode. If you are on a particularly slow machine, you can relax this by setting an option `sos_dryrun_timeout` in `~/.sos/config.json` (see section [configuration file](#configuration-file) for details.
 
 For example, with the following (incomplete) script
 
@@ -1762,10 +1754,10 @@ run:
    tophat ...
 ```
 
-Running the script
-* in `dryrun` mode will check the existence of commands `fastqc` and `tophat` and terminate if any of the commands does not exist.
-* in `prepare` mode will execute `download` action to download hg19 reference genome and pull the `ubuntu` docker image.
-* in `run` mode will execute everything, but terminate at the first error.
+Running this script will
+* execute the script in `dryrun` mode to check the existence of commands `fastqc` and `tophat` and terminate if any of the commands does not exist.
+* execute the script in `prepare` mode to execute `download` action to download hg19 reference genome and pull the `ubuntu` docker image.
+* execute the script in `run` mode to execute all steps.
 
 You can execute a script in different mode using different subcommands
 ```bash
@@ -1777,11 +1769,11 @@ sos run script
 or using options of the `run` subcommand
 
 ```bash
-# dryrun mode
+# dryrun mode only
 sos run -d script   
-# prepare mode
+# dryrun and prepare mode only
 sos run -p script
-# run mode (default)
+# dryrun prepare and run mode (default)
 sos run script
 ```
 
@@ -1792,14 +1784,6 @@ sos-runner -d script
 sos-runner -p script
 sos-runner script
 ```
-
-You can also run the script in different modes in one command. For example,
-
-```bash
-sos run -dpr script
-```
-
-will execute the command in `dryrun`, `prepare` and `run` mode, although an error in any mode would stop later runs. Here the `-r` option is needed to specify `run` mode with the presence of option `-d` or `-p`.
 
 ### Configuration file
 
