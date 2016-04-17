@@ -81,26 +81,23 @@ optional arguments:
                         2).
 
 Run mode options:
-  SoS scripts are by default executed in run mode where all steps are
-  executed. If one or more of the runmode options are specified (e.g. '-d'
-  or '-dpr'), SoS will execute the script in dryrun mode, preparation mode,
-  and run mode if respective options are specified, but will stop if an
-  error occurs at one mode. This allows you to detect problems and download
-  resources before running a script in full power.
+  SoS scripts are by default executed in run mode where all the script is
+  run in dryrun mode to check syntax error, prepare mode to prepare
+  resources, and run mode to execute the pipelines. Run mode options allow
+  you to check the script or download resources without actually running the
+  workflow.
 
   -d                    Execute the workflow in dryrun mode in which step
                         processes are executed normally but with most SoS
                         actions return directly. SoS also produces diagnoistic
                         warning messages in this mode.
-  -p                    Execute the workflow in preparation mode in which SoS
-                        prepare the execution of workflow by, for example,
-                        download required resources and docker images.
-  -r                    Execute the workflow in run mode in which all SoS
-                        steps will be executed.
+  -p                    Execute the workflow in dyrun mode, and then
+                        preparation mode in which SoS prepare the execution of
+                        workflow by, for example, download required resources
+                        and docker images.
   -f                    Execute the workflow in a special run mode that
                         ignores saved runtime signatures and re-execute all
-                        the steps. This option overrides '-r' if both are
-                        specified.
+                        the steps.
 
 Arbitrary parameters defined by the [parameters] step of the script, and
 [parameters] steps of other scripts if nested workflows are defined in other
@@ -128,7 +125,7 @@ The list of acceptable workflow options for `script` can be displayed using comm
 sos show script
 ```
 
-#### Run modes (option `-d`, `-p`, `-r` and `-f`)
+#### Run modes (option `-d`, `-p`, and `-f`)
 
 Please refer to [documentation](Documentation#dryrun-prepare-and-run-mode) for details on executing a SoS script in `dryrun`, `prepare` and `run` mode.
 
