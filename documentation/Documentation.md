@@ -1115,7 +1115,6 @@ INFO: output:  []
 In this case, you will need to append option `dynamic=True` to the step output
 
 ```
-
 [0]
 run:
     rm -f *.html
@@ -1128,6 +1127,8 @@ import random
 for i in range(5):
     run('touch result_${random.randint(1, 20)}.html')
 ```
+
+so that SoS knows that the output can only be determined after the completion of the step. Because of this, variable `output` is unavailable to the step process.
 
 ### Step dependencies
 
