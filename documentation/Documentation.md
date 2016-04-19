@@ -975,7 +975,7 @@ input: group_by='combinations', skip=filter_group
 will check all input groups and skip groups with one or two empty files (file size = 0).
 
 
-#### Option `dynamic` (Not implemented)
+#### Option `dynamic` 
 
 In order to determine the best execution strategy, SoS evaluates all expressions for all steps before the execution of a workflow to figure
 out input and output of steps. This works most of the time but sometimes the input of a step can only be determined at runtime. For example,
@@ -1145,7 +1145,7 @@ depends:
 ```
 
 Similar to `output` options, dependent files can also be defined after `input` options and consist of
-dependent files determined from loop variables. Option `dynamic` is also available for `depends` options.
+dependent files determined from loop variables. 
 
 The following figure summarizes the effect of `input`
 and `output` options and input options `group_by` and `for_each` on the flow
