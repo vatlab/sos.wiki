@@ -1372,14 +1372,37 @@ def my_action(parameters):
 
 #### Action `sos_run`
 
-Action `sos_run(workflow, source)` executes a specified workflow. The workflow can be a single workflow, a subworkflow (e.g. `A_-10`), or a combined workflow (e.g. `A + B`). The workflow can be defined in the current script, or in other SoS scripts, in which case the name or full path of the SoS script should be provided to parameter `source`. For example,
+Action `sos_run(workflow, source)` executes a specified workflow. The workflow can be a single workflow, a subworkflow (e.g. `A_-10`), or a combined workflow (e.g. `A + B`). Because the workflow is executed from a step, it takes step `_input` as the input of the nested workflow and it can access local step variables. For example,
+
+```
+import random
+
+[simulate]
+output:   'result_${_reps}.txt'
+run:
+simulate_experiment --seed=${seed} --output=${_output}
+
+[10]
+reps = range(100)
+input: for_each='reps'
+outout: 'result_${_reps}.txt'
+
+seed = random.randint(1, 2**32)
+sos_run('simulate')
+```
+
+would run the nested pipeline `simulate` (which is a single step in this example) 100 times with their own `seed`, and `_reps`. 
+
+
+
+The workflow can be defined in the current script, or in other SoS scripts, in which case the name or full path of the SoS script should be provided to parameter `source`. For example,
 
 ```
 [myworkflow]
 sos_run('A+B', source="AB.sos")
 ```
 
-defines a nested workflow with workflow `A` and/or `B` defined in `AB.sos`. The nested workflow is a combination of two workflows `A` and `B` with their own parameters sections. SoS searches the specified files in the current working directory, the directory of the master script, and a search path specified by variable `sos_path` defined in the SoS global configuraiton file (`~/.sos/config.json`), and will produce an error if no file can be found.
+defines a nested workflow with workflow `A` and/or `B` defined in `AB.sos`. The nested workflow is a combination of two workflows `A` and `B` with their own parameters sections. SoS searches the specified files in the current working directory, the directory of the master script, and a search path specified by variable `sos_path` defined in the SoS global configuration file (`~/.sos/config.json`), and will produce an error if no file can be found.
 
 #### Action `run`, `bash`, `sh`, `csh`, `tcsh`, `zsh`
 
