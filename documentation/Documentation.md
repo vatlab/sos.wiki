@@ -1,6 +1,6 @@
 Specification of SoS format version 1.0.
 
-## Terminology & Grammer
+## Terminology & Grammar
 
 * **Script**: A SoS script that defines one or more workflows.
 * **Workflow**: A sequence of processes that can be executed to complete certain task.
@@ -636,7 +636,7 @@ Step 10 will be skipped if option `--quality_check no` is specified from command
 Because a SoS script can include scripts in different languages with different sigils (special characters used to enclose expression), **SoS allows the use of different sigils** in the script. Whereas the default sigil (`${ }`) has to be used for global variables, other sigils can be used for different sections of the script. For example
 
 ```python
-[step_10: sigil=`%( )`]
+[step_10: sigil='%( )']
 title = 'Sample %(sample_names[0]) results'
 run:
 	for file in *.fastq
