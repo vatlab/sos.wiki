@@ -17,7 +17,7 @@ pygments_style = 'sphinx'
 
 # -- Options for HTML output ---------------------------------------------------
 
-html_theme = 'ground'
+html_theme = 'traditional'
 html_theme_path = ['themes']
 html_title = "Script of Scripts"
 #html_short_title = None
