@@ -11,7 +11,6 @@ copyright = u'2016, Bo Peng'
 extensions = [
     'sphinx.ext.autodoc',
     'sphinx.ext.viewcode',
-    'pyramid_sphinx_themes'
     ]
 
 pygments_style = 'sphinx'
