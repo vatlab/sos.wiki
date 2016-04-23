@@ -3,7 +3,7 @@
 import sys, os
 
 source_suffix = '.md'
-master_doc = 'documentation'
+master_doc = 'Documentation'
 
 project = u'Script of Scripts'
 copyright = u'2016, Bo Peng'
