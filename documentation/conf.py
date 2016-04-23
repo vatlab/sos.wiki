@@ -23,7 +23,6 @@ html_title = "Script of Scripts"
 #html_short_title = None
 #html_logo = None
 #html_favicon = None
-html_static_path = ['_static']
 html_domain_indices = False
 html_use_index = False
 html_show_sphinx = False
