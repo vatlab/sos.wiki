@@ -165,3 +165,7 @@ run:     docker_image='compbio/ngseasy-fastqc:1.0-r001'
 ```
 
 (More to follow)
+
+## Limitations
+
+* Virtual Box virtual machine does not support symbolic link so running `ln -s` inside a docker machine under Mac will cause a strange error message `Read-only file system`.
