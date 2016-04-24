@@ -89,10 +89,7 @@ top
 
 ## Running a workflow with docker
 
-Running a docker-based workflow is easy because SoS will automatically download docker images and execute scripts inside docker container. Here is a few tips to run the script
-
-1. Make sure you start the script from a docker terminal (e.g. test with command `docker ps`)
-2. Execute the script first in prepare mode before executing the script (e.g. option `-p` to run in prepare mode or `-pr` to run script after the prepare step). This allows SoS to download or pull all required docker images and let you know if all of them are available and usable.
+Running a docker-based workflow is easy because SoS will automatically download docker images and execute scripts inside docker container. Just make sure you start the script from a docker terminal (e.g. test with command `docker ps`)
 
 ## Building a docker image
 
