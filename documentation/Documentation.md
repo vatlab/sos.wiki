@@ -258,7 +258,7 @@ Python functions, classes, variables can be defined or imported (using Python `i
 In addition to user-defined global variables, SoS defines the following variables before any variables are defined
 
 * **`SOS_VERSION`**: version of SoS command.
-* **`CONFIG`**: A dictionary of configurations specified by command line option `-c config_file`. The configuration file should be in the format of [`YAML`](http://yaml.org/) or its subset format ['JSON'](http://json-schema.org/implementations.html). Inside SoS script you can access these variables via, for example, either `CONFIG['gatk_path']` or `CONFIG.gatk_path`.
+* **`CONFIG`**: A dictionary of configurations specified by the global sos configuration file (`~/.sos/config.json`), local configuration file (`~/.sos/config.json`) and command line option `-c config_file`. The configuration files should be in the format of [`YAML`](http://yaml.org/) or its subset format ['JSON'](http://json-schema.org/implementations.html). Inside SoS script you can access these variables via, for example, either `CONFIG['gatk_path']` or `CONFIG.gatk_path`.
 
 ## Command line options
 
@@ -1402,7 +1402,7 @@ The workflow can be defined in the current script, or in other SoS scripts, in w
 sos_run('A+B', source="AB.sos")
 ```
 
-defines a nested workflow with workflow `A` and/or `B` defined in `AB.sos`. The nested workflow is a combination of two workflows `A` and `B` with their own parameters sections. SoS searches the specified files in the current working directory, the directory of the master script, and a search path specified by variable `sos_path` defined in the SoS global configuration file (`~/.sos/config.json`), and will produce an error if no file can be found.
+defines a nested workflow with workflow `A` and/or `B` defined in `AB.sos`. The nested workflow is a combination of two workflows `A` and `B` with their own parameters sections. SoS searches the specified files in the current working directory, the directory of the master script, and a search path specified by variable `sos_path` defined in the SoS global (`~/.sos/config.json`) or local (`.sos/config.json`) configuration files, and will produce an error if no file can be found.
 
 #### Action `run`, `bash`, `sh`, `csh`, `tcsh`, `zsh`
 
@@ -1811,7 +1811,7 @@ sos-runner script
 
 ### Configuration file
 
-SoS allows you to create a file `~/.sos/config.json` as the global configuration file for all SoS scripts. The content of this file will be read before the execution of any SoS script and be available in the `CONFIG` variable. 
+SoS reads a global (`~/.sos/config.json`) and a local (`.sos/config.json`) configuration files before executing any SoS script. The content of these files are available in the `CONFIG` variable. 
 
 SoS currently support the following configuration variables
 
@@ -1819,18 +1819,10 @@ SoS currently support the following configuration variables
 * `sos_dryrun_timeout` (default to `5`): Time in seconds SoS waits for the completion of a SoS statement or action in `dryrun` mode before it terminates the execution
 * `sos_download_processes` (default to `5`): Number of download processes to download files specified in action `download`.
 
-The default value of 5 seconds for option `sos_dryrun_timeout` is usually good enough but you can set it to a longer time if you are working on a machine with, for example, slow disk access. To change this option, you will need to
+The default value of 5 seconds for option `sos_dryrun_timeout` is usually good enough but you can set it to a longer time if you are working on a machine with, for example, slow disk access. To change this option, you will need to run
 
-* Create a file `~/.sos/config.json` if it does not exist.
-* Replace the content of the file with the following or add the key to the file. Note that JSON requires double quote for strings so `'sos_dryrun_timeout'` is not allowed.
-
-```json
-#
-# global sos configuration file
-#
-{
-    "sos_dryrun_timeout": 10
-}
+```bash
+$ sos config --global --set 'sos_dryrun_timeout=10'
 ```
 
 You can put machine-dependent settings in this file (e.g. password to a MySQL database) to be used by all SoS scripts but please keep in mind that your script will become less portable with these global settings.
