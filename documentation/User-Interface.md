@@ -217,7 +217,47 @@ sos show script workflow
 
 displays detailed information of specified workflow.
 
+### subcommand `config`
 
+```
+$ sos config -h
+usage: sos config [-h] [-g] [-c CONFIG_FILE]
+                  (--get [OPTION [OPTION ...]] | --unset OPTION [OPTION ...] | --set KEY=VALUE [KEY=VALUE ...])
+                  [-v {0,1,2,3,4}]
+
+The config command displays, set, and unset configuration variables defined in
+global or local configuration files.
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -g, --global          If set, change global (~/.sos/config.json) instead of
+                        local (.sos/config.json) configuration
+  -c CONFIG_FILE, --config CONFIG_FILE
+                        User specified configuration file. This file will not
+                        be automatically loaded by SoS but can be specified
+                        using option `-c`
+  --get [OPTION [OPTION ...]]
+                        Display values of specified configuration. The
+                        arguments of this option can be a single configuration
+                        option or a list of option. Wildcard characters are
+                        allowed to match more options (e.g. '*timeout',
+                        quotation is needed to avoid shell expansion). If no
+                        option is given, all options will be outputted.
+  --unset OPTION [OPTION ...]
+                        Unset (remove) settings for specified options. The
+                        arguments of this option can be a single configuration
+                        option or a list of option. Wildcard characters are
+                        allowed to match more options (e.g. '*timeout', or '*'
+                        for all options, quotation is needed to avoid shell
+                        expansion).
+  --set KEY=VALUE [KEY=VALUE ...]
+                        Set one or more arguments as one or more 'key=value'
+                        pairs. The value should be quoted if it is a string.
+  -v {0,1,2,3,4}, --verbosity {0,1,2,3,4}
+                        Output error (0), warning (1), info (2), debug (3) and
+                        trace (4) information to standard output (default to
+                        2).
+```
 ### subcommand `analyze` (or `summarize`) (Not Implemented)
 
 SoS saves runtime information during the execution of SoS script. Such information includes the start and end time of each step, CPU and memory usage, and the size of the current working directory. Users can learn the details of a previous run by running command
