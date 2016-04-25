@@ -258,6 +258,15 @@ optional arguments:
                         trace (4) information to standard output (default to
                         2).
 ```
+
+This subcommand can read/write three configuration files
+
+1. **`~/.sos/config.json`** A global SoS configuration file. (option `--global`)
+2. **`.sos/config.json`** Project specific SoS configuration file. (default)
+3. **User specified** Any configuration file specified with option `-c` (`--config`).
+
+The global and local configuration files will be loaded by default. Other configuration files can be specified using option `-c` of the `sos run` command. Options defined in these configuration file will be available to the script as dictionary `CONFIG`. 
+
 ### subcommand `analyze` (or `summarize`) (Not Implemented)
 
 SoS saves runtime information during the execution of SoS script. Such information includes the start and end time of each step, CPU and memory usage, and the size of the current working directory. Users can learn the details of a previous run by running command
