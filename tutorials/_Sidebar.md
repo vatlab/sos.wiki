@@ -24,4 +24,5 @@
 - [Running a workflow with docker](SoS-Docker-guide#running-a-workflow-with-docker)
 - [Building a docker image](SoS-Docker-guide#building-a-docker-image)
 - [Writing a workflow with docker support](SoS-Docker-guide#writing-a-workflow-with-docker-support)
+- [Limitations](SoS-Docker-guide#limitations)
 

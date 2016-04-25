@@ -1,7 +1,7 @@
 **[Wiki Home](https://github.com/bpeng2000/SOS/wiki)**
 
 **Documentation**
-- [Terminology & Grammer](Documentation#terminology--grammer)
+- [Terminology & Grammar](Documentation#terminology--grammar)
 - [Language (Python)](Documentation#language-python)
     - [Raw multi-line strings](Documentation#raw-multi-line-strings)
     - [String interpolation](Documentation#string-interpolation)
@@ -33,7 +33,7 @@
         - [Option `paired_with`](Documentation#option-paired_with)
         - [Option `pattern`](Documentation#option-pattern)
         - [Option `skip`](Documentation#option-skip)
-        - [Option `dynamic` (Not implemented)](Documentation#option-dynamic-not-implemented)
+        - [Option `dynamic`](Documentation#option-dynamic)
         - [Summary](Documentation#summary)
     - [Step output](Documentation#step-output)
         - [Output files](Documentation#output-files)
@@ -73,11 +73,12 @@
 **User Interface**
 - [Command `sos`](User-Interface#command-sos)
     - [subcommand `run`](User-Interface#subcommand-run)
-        - [Run modes (option `-d`, `-p`, `-r` and `-f`)](User-Interface#run-modes-option-d-p-r-and-f)
+        - [Run modes (option `-d`, `-p`, and `-f`)](User-Interface#run-modes-option-d-p-and-f)
         - [Use of configuration file (option `-c`)](User-Interface#use-of-configuration-file-option-c)
     - [subcommand `dryrun`](User-Interface#subcommand-dryrun)
     - [subcommand `prepare`](User-Interface#subcommand-prepare)
     - [subcommand `show`](User-Interface#subcommand-show)
+    - [subcommand `config`](User-Interface#subcommand-config)
     - [subcommand `analyze` (or `summarize`) (Not Implemented)](User-Interface#subcommand-analyze-or-summarize-not-implemented)
     - [TBD Features (Not Implemented)](User-Interface#tbd-features-not-implemented)
 - [Command `sos-runner`](User-Interface#command-sos-runner)
