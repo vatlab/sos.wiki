@@ -42,7 +42,7 @@
     - [Step dependencies](Documentation#step-dependencies)
     - [Step process](Documentation#step-process)
         - [Step process](Documentation#step-process)
-        - [`task`](Documentation#task)
+        - [External `task`](Documentation#external-task)
         - [Script format](Documentation#script-format)
         - [Option `workdir`](Documentation#option-workdir)
         - [Option `concurrent`](Documentation#option-concurrent)
