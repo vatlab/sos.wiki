@@ -9,7 +9,8 @@ Specification of SoS format version 1.0.
 * **Step input**: Specifies the input files of the step.
 * **Step output**: Specifies the output files of the step.
 * **Step dependencies**: Specifies the files that are required by the step.
-* **Step process**: The process that a step executes to complete specified work, specified as one or more Python statements.
+* **Step process**: The process that a step executes to complete specified work, specified as one or more Python statements. 
+* **Task**: Part or all step process that will be executed and monitored outside of SoS. These are usually resource intensive jobs that will take long time to complete. 
 * **Action**: SoS or user-defined Python functions. They differ from regular Python functions in that they may behave differently in different running mode of SoS (e.g. ignore when executed in dryrun mode).
 
 The SoS syntax obeys the following grammar, given in extended Backus-Naur form (EBNF):
@@ -32,7 +33,7 @@ step_header    = "[", names, [":", names | options], "]", NEWLINE
 input          = "input", ":", [expressions], [",", options], NEWLINE
 output         = "output", ":", [expressions], [",", options], NEWLINE
 depends        = "depends", ":", [expressions], [",", options], NEWLINE
-process        = "process" | name, ":",  [options]
+task           = "task" | name, ":",  [options]
 names          = name, {",", name}
 workflow       = name, ['_', steps], {"+", name, ['_', steps}
 assignment     = name, "=", expression, NEWLINW
@@ -1155,14 +1156,36 @@ of input and output files and related variables.
 
 ### Step process
 
-#### Step `process`
+#### Step process
 
-The `process` marks the beginning of step process, with optional runtime options to control its execution. For example,
+A step process is the Python statements that perform certain tasks and produce step output from step input. A step process can contain arbitrary Python statements. For example,
+
+```
+[10]
+output: 'a.txt'
+with open(${_output!r}, 'w') as dest:
+   dest.write('some text')
+```
+
+and
+
+```
+[10]
+output: 'a.txt'
+run('echo "some text" > ${_output!q}')
+```
+
+use inline (interpreted and executed by SoS) python code or shell script to generate `a.txt`. 
+
+#### `task`
+
+If a job is long and time consuming, it is much preferred to submit them as separate tasks to be executed, for example, on a cluster system. These jobs should be specified using the `task` keyword, which marks the beginning of a task, with optional runtime options to control its execution. For example,
 
 ```
 [10]
 input: group_by='single'
-process: concurrent=True
+
+task: concurrent=True
 
 run('''
 samtools index {_input}
@@ -1172,7 +1195,7 @@ samtools index {_input}
 execute a shell script in parallel (with `concurrent=True`). The step process can consists of arbitrary python statements and execute multiple step actions. For example,
 
 ```python
-process:
+task:
 try:
    action1()
 except RuntimeError:
@@ -1182,7 +1205,7 @@ except RuntimeError:
 execute `action1` and `action2` if `action1` raises an error.
 
 ```python
-process:
+task:
 for par in ['-4', '-6']:
    run('command with ${par}')
 ```
@@ -1192,7 +1215,7 @@ executes commands in a loop. This is similar to
 ```
 pars = ['-4', '-6']
 input: for_each=pars
-process:
+task:
 run('command with ${_pars}')
 ```
 
@@ -1209,7 +1232,7 @@ is equivalent to
 ```
 pars = ['-4', '-6']
 input: for_each=pars
-process:
+task:
 run('command with ${_pars}')
 ```
 
@@ -1218,7 +1241,7 @@ but the latter can have additional runtime options to run commands in parallel
 ```
 pars = ['-4', '-6']
 input: for_each=pars
-process: concurrent=True
+task: concurrent=True
 run('command with ${_pars}')
 ```
 
@@ -1230,7 +1253,7 @@ SoS allows you to write `process step` in a special script format. For example,
 [10]
 input: group_by='single'
 
-process: concurrent=True
+task: concurrent=True
 R('''
 pdf('${input}')
 plot(0, 0)
