@@ -1177,7 +1177,7 @@ run('echo "some text" > ${_output!q}')
 
 use inline (interpreted and executed by SoS) python code or shell script to generate `a.txt`. 
 
-#### `task`
+#### External `task`
 
 If a job is long and time consuming, it is much preferred to submit them as separate tasks to be executed, for example, on a cluster system. These jobs should be specified using the `task` keyword, which marks the beginning of a task, with optional runtime options to control its execution. For example,
 
