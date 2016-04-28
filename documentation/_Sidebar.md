@@ -1,4 +1,4 @@
-**[Wiki Home](https://github.com/bpeng2000/SOS/wiki)**
+**[Wiki Home](https://github.com/BoPeng/SOS/wiki)**
 
 **Documentation**
 - [Terminology & Grammar](Documentation#terminology--grammar)
