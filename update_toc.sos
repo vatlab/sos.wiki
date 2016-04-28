@@ -28,7 +28,7 @@ for mdfile in glob.glob('*/[!_]*.md'):
     if item[0].capitalize() not in res:
        res[item[0].capitalize()] = []
        with open(sidebar, 'w') as f:
-            f.write("**[Wiki Home](https://github.com/bpeng2000/SOS/wiki)**\n\n")
+            f.write("**[Wiki Home](https://github.com/BoPeng/SOS/wiki)**\n\n")
     title = ' '.join([x.capitalize() for x in item[1][:-3].split('-')])
     res[item[0].capitalize()].append('* [[{}|{}]]'.format(title, item[1][:-3]))
     # Local navigator
