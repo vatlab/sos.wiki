@@ -173,7 +173,9 @@ This command execute the script in prepare mode. It is alias to command `sos run
 
 ```bash
 $ sos show -h
-usage: sos show [-h] [-v {0,1,2,3,4}] SCRIPT [WORKFLOW]
+usage: sos show [-h] [--html [FILENAME]] [--markdown FILENAME]
+                [-v {0,1,2,3,4}]
+                SCRIPT [WORKFLOW]
 
 The show command displays details of all workflows defined in a script,
 including description of script, workflow, steps, and command line parameters.
@@ -183,7 +185,11 @@ or a combined workflow) if a workflow is specified.
 positional arguments:
   SCRIPT                A SoS script that defines one or more workflows. The
                         script can be a filename or a URL from which the
-                        content of a SoS will be read.
+                        content of a SoS will be read. If a valid file cannot
+                        be located or downloaded, SoS will search for the
+                        script in a search path specified by variable
+                        `sos_path` defined in the global SoS configuration
+                        file (~/.sos/config.json).
   WORKFLOW              Name of the workflow to execute. This option can be
                         ignored if the script defines a default workflow (with
                         no name or with name `default`) or defines only a
@@ -197,6 +203,11 @@ positional arguments:
 
 optional arguments:
   -h, --help            show this help message and exit
+  --html [FILENAME]     Generate a syntax-highlighted HTML file, write it to a
+                        specified file, or view in a browser if no filename is
+                        specified.
+  --markdown FILENAME   Generate a markdown version of script and save it to a
+                        specified file.
   -v {0,1,2,3,4}, --verbosity {0,1,2,3,4}
                         Output error (0), warning (1), info (2), debug (3) and
                         trace (4) information to standard output (default to
@@ -216,6 +227,20 @@ sos show script workflow
 ```
 
 displays detailed information of specified workflow.
+
+The `--html` option is very useful in displaying SoS scripts with proper syntax highlighting for different embedded languages. It can be used to generate a nice-looking .html file if you run
+
+```
+sos show myscript.sos --html myscript.sos.html
+```
+
+or generate a temporary file and display it in a browser if you do not specify an output filename.
+
+```
+sos show myscript.sos --html myscript.sos.html
+```
+
+For example, the example in our [QuickStart Guide](https://github.com/bpeng2000/SOS/wiki/Quick-Start) can be displayed in [this file](https://github.com/bpeng2000/SOS/wiki/tutorials/Quick-Start.sos.html).
 
 ### subcommand `config`
 
