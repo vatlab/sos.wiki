@@ -240,7 +240,11 @@ or generate a temporary file and display it in a browser if you do not specify a
 sos show myscript.sos --html myscript.sos.html
 ```
 
-For example, the example in our [QuickStart Guide](https://github.com/bpeng2000/SOS/wiki/Quick-Start) can be displayed [[tutorials/QuickStart.sos.html]]. It is also worth noting that you are a VIM user, it is highly recommended that you install the SoS syntax file so that your SoS scripts can be properly highlighted during editing. This is not only visually appealing but is very helpful in identifying syntax errors as you write. The same script in vim with a dark background would look look like 
+For example, the example in our [QuickStart Guide](https://github.com/bpeng2000/SOS/wiki/Quick-Start) can be displayed as
+
+ [[/tutorials/QuickStart.sos.html.png]]. 
+
+It is also worth noting that you are a VIM user, it is highly recommended that you install the SoS syntax file so that your SoS scripts can be properly highlighted during editing. This is not only visually appealing but is very helpful in identifying syntax errors as you write. The same script in vim with a dark background would look look like 
 
  [[/tutorials/QuickStart.sos.vim.png]]
 
