@@ -1,6 +1,6 @@
 Specification of SoS format version 1.0.
 
-## Terminology & Grammer
+## Terminology & Grammar
 
 * **Script**: A SoS script that defines one or more workflows.
 * **Workflow**: A sequence of processes that can be executed to complete certain task.
@@ -9,7 +9,8 @@ Specification of SoS format version 1.0.
 * **Step input**: Specifies the input files of the step.
 * **Step output**: Specifies the output files of the step.
 * **Step dependencies**: Specifies the files that are required by the step.
-* **Step process**: The process that a step executes to complete specified work, specified as one or more Python statements.
+* **Step process**: The process that a step executes to complete specified work, specified as one or more Python statements. 
+* **Task**: Part or all step process that will be executed and monitored outside of SoS. These are usually resource intensive jobs that will take long time to complete. 
 * **Action**: SoS or user-defined Python functions. They differ from regular Python functions in that they may behave differently in different running mode of SoS (e.g. ignore when executed in dryrun mode).
 
 The SoS syntax obeys the following grammar, given in extended Backus-Naur form (EBNF):
@@ -32,8 +33,8 @@ step_header    = "[", names, [":", names | options], "]", NEWLINE
 input          = "input", ":", [expressions], [",", options], NEWLINE
 output         = "output", ":", [expressions], [",", options], NEWLINE
 depends        = "depends", ":", [expressions], [",", options], NEWLINE
-process        = "process" | name, ":",  [options]
-names          = name, ["=", workflow], {",", name, ["=", workflow}
+task           = "task" | name, ":",  [options]
+names          = name, {",", name}
 workflow       = name, ['_', steps], {"+", name, ['_', steps}
 assignment     = name, "=", expression, NEWLINW
 expressions    = expression, {",", expression}
@@ -258,7 +259,7 @@ Python functions, classes, variables can be defined or imported (using Python `i
 In addition to user-defined global variables, SoS defines the following variables before any variables are defined
 
 * **`SOS_VERSION`**: version of SoS command.
-* **`CONFIG`**: A dictionary of configurations specified by command line option `-c config_file`. The configuration file should be in the format of [`YAML`](http://yaml.org/) or its subset format ['JSON'](http://json-schema.org/implementations.html). Inside SoS script you can access these variables via, for example, either `CONFIG['gatk_path']` or `CONFIG.gatk_path`.
+* **`CONFIG`**: A dictionary of configurations specified by the global sos configuration file (`~/.sos/config.json`), local configuration file (`~/.sos/config.json`) and command line option `-c config_file`. The configuration files should be in the format of [`YAML`](http://yaml.org/) or its subset format ['JSON'](http://json-schema.org/implementations.html). Inside SoS script you can access these variables via, for example, either `CONFIG['gatk_path']` or `CONFIG.gatk_path`.
 
 ## Command line options
 
@@ -362,7 +363,7 @@ sos run myscript.sos --input input1.fasta
 ```
 
 Unnumbered workflow steps are assumed to be the first (with index `0`) of a workflow unless they have other meanings (e.g. `parameters` or
-[auxillary step](auxiliary-workflow-steps-and-makefile-style-dependency-rules)).
+[auxiliary step](auxiliary-workflow-steps-and-makefile-style-dependency-rules)).
 
 ### Multiple workflows
 
@@ -471,7 +472,7 @@ A_0 + B        # step 0 of A, followed by B
 A_-50 + B + C  # up to step 50 of workflow A, followed by B, and C
 ```
 
-This syntax can be used from the command line (option `workflow`, e.g. `sos-runner myscript.sos align+call`) or used to define [nested workflows](#nested-workflow) inside the SoS script. Note that parameters steps of each subworkflow will be executed before it. For example,
+This syntax can be used from the command line (option `workflow`, e.g. `sos-runner myscript.sos align+call`) or used to execute [nested workflows](#nested-workflow) inside the SoS script. Note that parameters steps of each subworkflow will be executed before it. For example,
 
 ```python
 A_0 + B
@@ -484,21 +485,23 @@ It is worth noting that combined workflow might work differently from when they 
 ### Nested workflow
 
 SoS also supports nested workflow in which a complete workflow is treated as part of a step process.
-The workflow is assigned to one step of another workflow in the format of `step=workflow`, e.g.
+The workflow is execute by SoS action `sos_run`, e.g.
 
 ```
-C_1 = A        # workflow A assigned to step 1 of workflow C
-D = A + B      # workflow D (no index, so only one step is allowed) is A plus B
-E = D:-10 + C  # workflow E consist of up to step 10 of D and workflow C
+sos_run('A')                       # execute workflow A
+sos_run('A + B')                   # execute workflow B after A
+sos_run('D:-10 + C')               # execute up to step 10 of D and workflow C
+sos_run('${aligner} + ${caller}')  # execute user-specified aligner and caller workflows
 ```
 
 In its simplest form, nested workflow allows you to define another workflow from existing ones. For example,
 
 ```python
-[default=align+call]
+[default]
+sos_run('align+call')
 ```
 
-define a nested workflow that combines workflows `align` and `call` so that the workflow will by default execute two workflows, but can also execute one of them as separate workflows `align` and `call`.
+defines a nested workflow that combines workflows `align` and `call` so that the workflow will by default execute two workflows, but can also execute one of them as separate workflows `align` and `call`.
 
 Nested workflow also allows you to define multiple mini-workflows and connect them freely. For example
 
@@ -507,35 +510,63 @@ Nested workflow also allows you to define multiple mini-workflows and connect th
 [a_2]
 [b]
 [c]
-[d_1=a+b]
-[d_2=a+c]
+[d_1]
+sos_run('a+b')
+[d_2]
+sos_run('a+c')
 ```
 
 defines workflows `d` that will execute steps `d_1`, `a_1`, `a_2`, `b_0`, `d_2`,  `a_1`, `a_2`, and `c_0`. The parameters step for each workflow will be executed before any step in the workflow is executed.
 
-A SoS step with nested workflow has its own `input` and `output` and the nested workflow are executed after the step process. This powerful mechanism allows the nested workflow to be executed multiple times, for example
+Nested workflows, like other SoS actions, can be executed repeatedly, for example,
 
 ```
 [b_1]
 [b_2]
 [b_3]
 
-[a=b]
+[a]
 parameters = range(20)
 input: 'some.txt', for_each='parameters'
 output: '${input}_${_parameters}.res'
-
+sos_run('b')
 ```
 
 would execute the complete workflow `b` 20 times each with a different parameter. Similarly you can let the nested workflow process groups of input files.
 
+Nested workflows can also be used to compose workflows from user-provided options through command line arguments, configuration files, and even results from previous steps. For example, the following example
+
+```
+[parameters]
+# aligner steps to use to align the reads 
+aligner = CONFIG.get('aligner', 'bwa')
+
+[bwa_1]
+[bwa_2]
+[novaalign_1]
+[novaalign_2]
+
+[align]
+sos_run(aligner)
+```
+
+defines workflows `bwa` and `novaalign` to align raw reads. The `align` workflow is a master workflow that executes `bwa` or `novaalign` determined by option `aligner` defined in a configuration file (command line option `-c`) and command line option `--aligner`.
+
 Finally, if all or part of a nested work is defined in another script, you can specify it using the `source` step option. For example, the following step defines a `default` workflow that combined two workflows defined in `call.sos` and `align.sos`.
 
 ```
-[default=call+align : source=["call.sos", "align.sos"]]
+[default]
+sos_run('call+align', source=["call.sos", "align.sos"])
 ```
 
 The parameters steps of the current sos script and from `call.sos` and `align.sos` will be executed before `default`, `call` and `align` workflows, respectively.
+
+The `source` option of the example essentially inserts the specified scripts into the existing script and might introduce conflicting workflows or workflow steps. A safer way to execute workflows from other scripts is to import them with an alias (namespace), using the dictionary form of option `source`. For example, if both `call.sos` and `align.sos` defines a `default` workflow, you will have to call them as follows:
+
+```
+[default]
+sos_run('call.default + align.default', source={'call': 'call.sos', 'align': 'align.sos'})
+```
 
 ## Workflow steps
 
@@ -575,14 +606,38 @@ Basically, a step can have `input`, `output`, `depends`, `process` keywords with
 
 #### Option `skip`
 
+Option `skip` takes two formats, the first format has no value
+
+```
+[10: skip]
+```
+
+and is equivalent to
+
+```
+[10: skip=True]
+```
+
 The whole step will be skipped as if it is not defined at all in the script. This option provides a quick method to disable a step.
+
+The second format takes a value, which is usually an expression that will be evaluated when the step is executed. For example, in the following workflow,
+
+```
+[parameters]
+# tool suite to align the reads
+quality_check = True
+
+[10: skip= not quality_check]
+```
+
+Step 10 will be skipped if option `--quality_check no` is specified from command line.
 
 #### Option `sigil`
 
 Because a SoS script can include scripts in different languages with different sigils (special characters used to enclose expression), **SoS allows the use of different sigils** in the script. Whereas the default sigil (`${ }`) has to be used for global variables, other sigils can be used for different sections of the script. For example
 
 ```python
-[step_10: sigil=`%( )`]
+[step_10: sigil='%( )']
 title = 'Sample %(sample_names[0]) results'
 run:
 	for file in *.fastq
@@ -593,6 +648,8 @@ run:
 ```
 
 uses a different sigil style because the embedded shell script uses `${ }`. In this example `${file}` keeps its meaning in the shell script while `%(sample_names[0])` and `%(title)` are replaced by SoS to their values.
+
+Option `sigil` accept only a constant string (not a variable or expression).
 
 #### Option `alias`
 
@@ -617,17 +674,7 @@ Note that **the returned object is readonly** and cannot be changed in another s
 
 #### Option `target` (Not implemented)
 
-This option turns the step into an [auxillary step](Format-Specification#auxiliary-workflow-steps-and-makefile-style-dependency-rules) that is not part of the workflow but will be called if the target file is not required but does not exist.
-
-#### Option `source`
-
-This option accepts name of one or more SoS scripts and import specified steps from it to build a [nested workflow](#nested-workflow). For example,
-
-```
-[myworkflow=A+B : source="AB.sos"]
-```
-
-defines a nested workflow with workflow `A` and/or `B` defined in `AB.sos`. The nested workflow is a combination of two workflows `A` and `B` with their own parameters sections. SoS searches the current working directory and the directory of the master script if relative filenames are specified.
+This option turns the step into an [auxiliary step](Format-Specification#auxiliary-workflow-steps-and-makefile-style-dependency-rules) that is not part of the workflow but will be called if the target file is not required but does not exist.
 
 ### Step input
 
@@ -929,7 +976,7 @@ input: group_by='combinations', skip=filter_group
 will check all input groups and skip groups with one or two empty files (file size = 0).
 
 
-#### Option `dynamic` (Not implemented)
+#### Option `dynamic` 
 
 In order to determine the best execution strategy, SoS evaluates all expressions for all steps before the execution of a workflow to figure
 out input and output of steps. This works most of the time but sometimes the input of a step can only be determined at runtime. For example,
@@ -1034,25 +1081,55 @@ C-20-result.txt
 
 This feature is usually used with [input pattern](Documentation#option-pattern) to derive output files from input files.
 
-#### Option `dynamic` (Not implemented)
+#### Option `dynamic`
 
 Similar to the cases with [dynamic input files](#dynamically-determined-input-files-option-dynamic), the
-output of some steps could also not be determined beforehand. For example, with
+output of some steps could also not be determined beforehand. For example, with the following script that generates `html` files that cannot be determined during dry run, 
 
 ```python
-output: 'results/*.bam'
+[0]
+run:
+    rm -f *.html
+
+[10]
+input: []
+output: '*.html'
+
+import random
+for i in range(5):
+    run('touch result_${random.randint(1, 20)}.html')
 ```
 
-SoS might think this step does not produce any output if there is currently no `*.bam` file under directory
-`results`. Subsequent steps that depend on this output might also fail. To address this problem, you can
-declare the output of this step as **dynamic** by adding option `dynamic=True` to the output files,
+SoS will determine that you do not have any output file (no `*.html` file) and produce the following output
 
-```python
-output: 'results/*.bam', dynamic=True
+```bash
+$ sos run test.sos
+INFO: Execute default_0:
+INFO: input:   []
+INFO: output:  unspecified
+INFO: Execute default_10:
+INFO: input:   []
+WARNING: *.html does not expand to any valid file.
+INFO: output:  []
 ```
 
-This effectively makes the output of this step (`step_output`) and any step that depends on it dynamic
-and be treated differently during the planning of the workflow.
+In this case, you will need to append option `dynamic=True` to the step output
+
+```
+[0]
+run:
+    rm -f *.html
+
+[10]
+input: []
+output: '*.html', dynamic=True
+
+import random
+for i in range(5):
+    run('touch result_${random.randint(1, 20)}.html')
+```
+
+so that SoS knows that the output can only be determined after the completion of the step. Because of this, variable `output` is unavailable to the step process.
 
 ### Step dependencies
 
@@ -1069,7 +1146,7 @@ depends:
 ```
 
 Similar to `output` options, dependent files can also be defined after `input` options and consist of
-dependent files determined from loop variables. Option `dynamic` is also available for `depends` options.
+dependent files determined from loop variables. 
 
 The following figure summarizes the effect of `input`
 and `output` options and input options `group_by` and `for_each` on the flow
@@ -1079,14 +1156,36 @@ of input and output files and related variables.
 
 ### Step process
 
-#### Step `process`
+#### Step process
 
-The `process` marks the beginning of step process, with optional runtime options to control its execution. For example,
+A step process is the Python statements that perform certain tasks and produce step output from step input. A step process can contain arbitrary Python statements. For example,
+
+```
+[10]
+output: 'a.txt'
+with open(${_output!r}, 'w') as dest:
+   dest.write('some text')
+```
+
+and
+
+```
+[10]
+output: 'a.txt'
+run('echo "some text" > ${_output!q}')
+```
+
+use inline (interpreted and executed by SoS) python code or shell script to generate `a.txt`. 
+
+#### External `task`
+
+If a job is long and time consuming, it is much preferred to submit them as separate tasks to be executed, for example, on a cluster system. These jobs should be specified using the `task` keyword, which marks the beginning of a task, with optional runtime options to control its execution. For example,
 
 ```
 [10]
 input: group_by='single'
-process: concurrent=True
+
+task: concurrent=True
 
 run('''
 samtools index {_input}
@@ -1096,7 +1195,7 @@ samtools index {_input}
 execute a shell script in parallel (with `concurrent=True`). The step process can consists of arbitrary python statements and execute multiple step actions. For example,
 
 ```python
-process:
+task:
 try:
    action1()
 except RuntimeError:
@@ -1106,7 +1205,7 @@ except RuntimeError:
 execute `action1` and `action2` if `action1` raises an error.
 
 ```python
-process:
+task:
 for par in ['-4', '-6']:
    run('command with ${par}')
 ```
@@ -1116,7 +1215,7 @@ executes commands in a loop. This is similar to
 ```
 pars = ['-4', '-6']
 input: for_each=pars
-process:
+task:
 run('command with ${_pars}')
 ```
 
@@ -1133,7 +1232,7 @@ is equivalent to
 ```
 pars = ['-4', '-6']
 input: for_each=pars
-process:
+task:
 run('command with ${_pars}')
 ```
 
@@ -1142,7 +1241,7 @@ but the latter can have additional runtime options to run commands in parallel
 ```
 pars = ['-4', '-6']
 input: for_each=pars
-process: concurrent=True
+task: concurrent=True
 run('command with ${_pars}')
 ```
 
@@ -1154,7 +1253,7 @@ SoS allows you to write `process step` in a special script format. For example,
 [10]
 input: group_by='single'
 
-process: concurrent=True
+task: concurrent=True
 R('''
 pdf('${input}')
 plot(0, 0)
@@ -1242,16 +1341,26 @@ under a docker terminal (that is connected to the docker daemon) will
 
 1. Pull docker image `python`,  which is the official docker image for Python 2 and 3.
 2. Create a python script with the specified content
-2. Run the docker container `python` and make the script available inside the container
-3. Use the `python3` command inside the container to execute the script.
+3. Run the docker container `python` and make the script available inside the container
+4. Use the `python3` command inside the container to execute the script.
+
+Additional `docker_run` parameters can be passed to actions when the action
+is executed in a docker image. These options include
+
+* `name`: name of the container (option `--name`)
+* `tty`: if a tty is attached (default to `True`, option `-t`)
+* `stdin_open`: if stdin should be open (default to `False`, option `-i`)
+* `user`: username (default o `root`, option `-u`)
+* `environment`: Can be a string, a list of string or dictinary of environment variables for docker (option `-e`)
+* `volumes`: string or list of string, extra volumes that need to be link, in addition to SoS mounted (`/tmp`, `/Users` (if mac), `/Volumes` (if [properly configured](https://github.com/bpeng2000/SOS/wiki/SoS-Docker-guide) under mac) and script file)
+* `volumes_from`: container names or Ids to get volumes from
+* `working_dir`: working directory (option `-w`), default working directory, or working directory set by runtime option `workdir`.
+* `port`: port opened (option `-p`)
+* `extra_args`: If there is any extra arguments you would like to pass to the `docker run` process (after you check the actual command of `docker run` of SoS
 
 #### Option `docker_file`
 
 This option allows you to import a docker from specified `docker_file`, which can be an archive file (`.tar`, `.tar.gz`, `.tgz`, `.bzip`, `.tar.xz`, `.txz`) or a URL to an archive file (e.g. `http://example.com/exampleimage.tgz`). SoS will use command `docker import` to import the `docker_file`. However, because SoS does not know the repository and tag names of the imported docker file, you will still need to use option `docker_image` to specify the image to use.
-
-#### Option `docker_volumes`
-
-To be documented.
 
 #### Option `blocking` (Not implemented)
 
@@ -1284,6 +1393,39 @@ def my_action(parameters):
 
 `run_mode='run'` can also be `run_mode=('dryrun', 'run')` or `run_mode='dryrun'` indicating in which mode the function will be executed (instead of returning 0 directly).
 
+#### Action `sos_run`
+
+Action `sos_run(workflow, source)` executes a specified workflow. The workflow can be a single workflow, a subworkflow (e.g. `A_-10`), or a combined workflow (e.g. `A + B`). Because the workflow is executed from a step, it takes step `_input` as the input of the nested workflow and it can access local step variables. For example,
+
+```
+import random
+
+[simulate]
+output:   'result_${_reps}.txt'
+run:
+simulate_experiment --seed=${seed} --output=${_output}
+
+[10]
+reps = range(100)
+input: for_each='reps'
+outout: 'result_${_reps}.txt'
+
+seed = random.randint(1, 2**32)
+sos_run('simulate')
+```
+
+would run the nested pipeline `simulate` (which is a single step in this example) 100 times with their own `seed`, and `_reps`. 
+
+
+
+The workflow can be defined in the current script, or in other SoS scripts, in which case the name or full path of the SoS script should be provided to parameter `source`. For example,
+
+```
+[myworkflow]
+sos_run('A+B', source="AB.sos")
+```
+
+defines a nested workflow with workflow `A` and/or `B` defined in `AB.sos`. The nested workflow is a combination of two workflows `A` and `B` with their own parameters sections. SoS searches the specified files in the current working directory, the directory of the master script, and a search path specified by variable `sos_path` defined in the SoS global (`~/.sos/config.json`) or local (`.sos/config.json`) configuration files, and will produce an error if no file can be found.
 
 #### Action `run`, `bash`, `sh`, `csh`, `tcsh`, `zsh`
 
@@ -1367,6 +1509,111 @@ Action `perl(script)` execute the passed script using `perl` interpreter. Action
 
 Action `node(script)` and `JavaScript(script)` execute the passed script using `node` interpreter.
 
+#### Action `docker_build`
+
+Build a docker image from an inline Docker file. The inline version of the action currently does not support adding any file from local machine because the docker file will be saved to a random directory. You can walk around this problem by creating a `Dockerfile` and pass it to the action through option `path`. This action accepts all parameters as specified in https://docker-py.readthedocs.org/en/stable/api/#build because SoS simply pass additional parameters to the `build` function.
+
+For example, the following step builds a docker container for [MISO](http://miso.readthedocs.org/en/fastmiso/) based on anaconda python 2.7.
+
+```
+[build_1]
+# building miso from a Dockerfile
+docker_build: tag='mdabioinfo/miso:latest'
+
+	############################################################
+	# Dockerfile to build MISO container images
+	# Based on Anaconda python
+	############################################################
+
+	# Set the base image to anaconda Python 2.7 (miso does not support python 3)
+	FROM continuumio/anaconda
+
+	# File Author / Maintainer
+	MAINTAINER Bo Peng <bpeng@mdanderson.org>
+
+	# Update the repository sources list
+	RUN apt-get update
+
+	# Install compiler and python stuff, samtools and git
+	RUN apt-get install --yes \
+	 build-essential \
+	 gcc-multilib \
+	 gfortran \ 
+	 apt-utils \
+	 libblas3 \ 
+	 liblapack3 \
+	 libc6 \
+	 cython \ 
+	 samtools \
+	 libbam-dev \
+	 bedtools \
+	 wget \
+	 zlib1g-dev \ 
+	 tar \
+	 gzip
+
+	WORKDIR /usr/local
+	RUN pip install misopy
+```
+
+#### Action `download`
+
+Action `download(URLs, dest_dir='.', dest_file=None, decompress=False)` download files from specified URLs, which can be a list of URLs, or a string with tab, space or newline separated URLs. 
+
+* If `dest_file` is specified, only one URL is allowed and the URL can have any form.
+* Otherwise all files will be downloaded to `dest_dir`. Filenames are determined from URLs so the URLs must have the last portion as the filename to save. 
+* If `decompress` is True, `.zip` file, compressed or plan `tar` (e.g. `.tar.gz`) files, and `.gz` files will be decompressed to the same directory as the downloaded file.
+
+For example,
+
+```
+[10]
+GATK_RESOURCE_DIR = '/path/to/resource'
+GATK_URL = 'ftp://gsapubftp-anonymous@ftp.broadinstitute.org/bundle/2.8/hg19/'
+
+download:   dest=GATK_RESOURCE_DIR
+    ${GATK_URL}/1000G_omni2.5.hg19.sites.vcf.gz
+    ${GATK_URL}/1000G_omni2.5.hg19.sites.vcf.gz.md5
+    ${GATK_URL}/1000G_omni2.5.hg19.sites.vcf.idx.gz
+    ${GATK_URL}/1000G_omni2.5.hg19.sites.vcf.idx.gz.md5
+    ${GATK_URL}/dbsnp_138.hg19.vcf.gz
+    ${GATK_URL}/dbsnp_138.hg19.vcf.gz.md5
+    ${GATK_URL}/dbsnp_138.hg19.vcf.idx.gz
+    ${GATK_URL}/dbsnp_138.hg19.vcf.idx.gz.md5
+    ${GATK_URL}/hapmap_3.3.hg19.sites.vcf.gz
+    ${GATK_URL}/hapmap_3.3.hg19.sites.vcf.gz.md5
+    ${GATK_URL}/hapmap_3.3.hg19.sites.vcf.idx.gz
+    ${GATK_URL}/hapmap_3.3.hg19.sites.vcf.idx.gz.md5
+```
+
+download the specified files to `GATK_RESOURCE_DIR`. The `.md5` files will be automatically used to validate the content of the associated files. Note that 
+
+SoS automatically save signature of downloaded and decompressed files so the files will not be re-downloaded if the action is called multiple times. You can however still still specifies input and output of the step to use step signature
+
+
+```
+[10]
+GATK_RESOURCE_DIR = '/path/to/resource'
+GATK_URL = 'ftp://gsapubftp-anonymous@ftp.broadinstitute.org/bundle/2.8/hg19/'
+RESOUCE_FILES =  '''1000G_omni2.5.hg19.sites.vcf.gz
+    1000G_omni2.5.hg19.sites.vcf.gz.md5
+    1000G_omni2.5.hg19.sites.vcf.idx.gz
+    1000G_omni2.5.hg19.sites.vcf.idx.gz.md5
+    dbsnp_138.hg19.vcf.gz
+    dbsnp_138.hg19.vcf.gz.md5
+    dbsnp_138.hg19.vcf.idx.gz
+    dbsnp_138.hg19.vcf.idx.gz.md5
+    hapmap_3.3.hg19.sites.vcf.gz
+    hapmap_3.3.hg19.sites.vcf.gz.md5
+    hapmap_3.3.hg19.sites.vcf.idx.gz
+    hapmap_3.3.hg19.sites.vcf.idx.gz.md5'''.split() 
+input: []
+output:  [os.path.join(GATK_RESOURCE_DIR, x) for x in GATK_RESOURCE_FILES]
+download(['${GATK_URL}/${x}' for x in GATK_RESOURCE_FILES], dest=GATK_RESOURCE_DIR)
+```
+
+Note that the `download` action uses up to 5 processes to download files. You can change this number by adjusting system configuration `sos_download_processes`.
+
 #### Action `check_command`
 
 Action `check_command(cmd, pattern)` check existence of command or the output of the command. This action works in both dyrun and run mode so it can be used to check the existence of command in dryrun mode.
@@ -1405,15 +1652,13 @@ Action `fail_if(expr, msg='')` raises an exception with `msg` (and terminate the
 
 Action `warn_if(expr, msg)` yields a warning message `msg` if `expr` is evaluate to be true.
 
-## Utility functions
+## Utility functions and `logger`
 
-SoS exposes a few utility functions that can be helpful from time to time. They are by default not available to SoS scripts so you will have to explicitly import them from sos to use them. For example,
+SoS exposes a few utility functions that can be helpful from time to time. 
 
-```
-from sos import expand_pattern
-```
+### Function `get_output`
 
-import function `expand_pattern` to your script.
+Function `get_output(cmd)` returns the output of command (decoded in `UTF-8`), which is a shortcut for `subprocess.check_output(cmd, shell=True).decode()`. It is worth noting that SoS kills any function call after 5 seconds in dryrun mode so you will need to put this function call inside a step process if it will take more than 5 seconds to execute.
 
 ### Function `expand_pattern`
 
@@ -1437,6 +1682,25 @@ output: [x for x in expand_pattern('{a}_{b}.txt') if '200' not in x]
 
 removes output files if the output file contains `200`.
 
+### SoS `logger` object
+
+The SoS logger object is a `logging` object used by SoS to produce various outputs. You can use this object
+to output error, warning, info, debug, and trace messages to terminal. For example, 
+
+```
+[0]
+logger.info('I am at ${step_name}')
+```
+
+would print a logging message `I am at default_0` when the first step is execute.
+
+```bash
+$ sos run test.sos
+INFO: Execute default_0: 
+INFO: input:   []
+INFO: I am at default_0
+INFO: output:  unspecified
+```
 
 ## Auxiliary workflow steps (Not implemented)
 
@@ -1491,7 +1755,7 @@ depends: input[0] + '.bai'
 
 ```
 
-is executed with input `['A1.bam']`, SoS will check if there is an auxillary step to produce it and
+is executed with input `['A1.bam']`, SoS will check if there is an auxiliary step to produce it and
 call that step with `step_output=['A1.bam.bai']` but no `step_input`. In this example the `index_bam` step
 will figure out what the input files are needed (`step_input=...`) and execute the step as a regular SoS step
 if files specified by `step_input` exist, and execute other auxiliary steps to produce required files otherwise.
@@ -1506,6 +1770,87 @@ that paradigm.
 
 ## Execution of workflows
 
+### `dryrun`, `prepare`, and `run` mode
+
+A sos script will be by default executed three times, in `dryrun`, `prepare` and `run` modes. Besically,
+
+* The `dryrun` mode will check syntax errors of the script and execute actions that are executable in `dryrun` mode (e.g. actions such as `check_command` to check the existence of commands). 
+* The `prepare` mode will prepare the execution of the script by, for example, downloading required resources and execute actions that are executable in `prepare` mode (e.g. action `download` to download required resources).
+* The `run` mode will execute all steps.
+
+Syntax and basic execution errors are collected in `dryrun` and `prepare` mode to be reported altogether, whereas other runtime errors will terminate the execution of script in `run` mode. In addition, **all expressions and statements will be terminated after 5 seconds in `dryrun` mode** so all time-consuming actions should be executed only in `run` mode. If you are on a particularly slow machine, you can relax this by setting an option `sos_dryrun_timeout` in `~/.sos/config.json` (see section [configuration file](#configuration-file) for details.
+
+For example, with the following (incomplete) script
+
+```python
+[0]
+download('hg19 reference genome')
+
+[10]
+check_command('fastqc')
+run:
+    fastqc ...
+
+[20]
+run: docker_image='ubuntu'
+  script running in docker
+
+[30]
+check_command('tophat')
+run:
+   tophat ...
+```
+
+Running this script will
+* execute the script in `dryrun` mode to check the existence of commands `fastqc` and `tophat` and terminate if any of the commands does not exist.
+* execute the script in `prepare` mode to execute `download` action to download hg19 reference genome and pull the `ubuntu` docker image.
+* execute the script in `run` mode to execute all steps.
+
+You can execute a script in different mode using different subcommands
+```bash
+sos dryrun script
+sos prepare script
+sos run script
+```
+
+or using options of the `run` subcommand
+
+```bash
+# dryrun mode only
+sos run -d script   
+# dryrun and prepare mode only
+sos run -p script
+# dryrun prepare and run mode (default)
+sos run script
+```
+
+or using the `sos-runner` command
+
+```bash
+sos-runner -d script   
+sos-runner -p script
+sos-runner script
+```
+
+### Configuration file
+
+SoS reads a global (`~/.sos/config.json`) and a local (`.sos/config.json`) configuration files before executing any SoS script. The content of these files are available in the `CONFIG` variable. 
+
+SoS currently support the following configuration variables
+
+* `sos_path` (default to `[]`): A list of directories from which sos will try to locate a script if the script is not in the current directory. For example, if you set `sos_path` to `['~/scripts']`, `sos run myscript.sos` will execute `~/scripts/myscript.sos` if `myscript.sos` does not exist in the current directory. 
+* `sos_dryrun_timeout` (default to `5`): Time in seconds SoS waits for the completion of a SoS statement or action in `dryrun` mode before it terminates the execution
+* `sos_download_processes` (default to `5`): Number of download processes to download files specified in action `download`.
+
+The default value of 5 seconds for option `sos_dryrun_timeout` is usually good enough but you can set it to a longer time if you are working on a machine with, for example, slow disk access. To change this option, you will need to run
+
+```bash
+$ sos config --global --set 'sos_dryrun_timeout=10'
+```
+
+You can put machine-dependent settings in this file (e.g. password to a MySQL database) to be used by all SoS scripts but please keep in mind that your script will become less portable with these global settings.
+
+### Parallel execution
 Logically speaking, for a given script and workflow, SoS will
 
 * Evaluate parameters with either command line input or their default values

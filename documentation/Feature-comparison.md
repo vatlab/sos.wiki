@@ -12,14 +12,14 @@ The following is a brief comparison between features of major workflow systems u
 | GUI |No | No | No | Yes (Web)|
 | API | Yes | Yes? | No | Yes (web) |  
 | **Execution features** | | | | |
-| Parallel execution | Yes | Yes | ?| ?|
+| Parallel execution | Yes | Yes | ?| Yes|
 | Runtime signature | Yes | Yes | Implementation-dependent | ? |
 | **Workflow features** | | | | |
 | Create workflow from executed jobs| | | | Yes |
 | Workflow repository |No |Yes (github)|? |Yes|
 | Sub workflow | Yes | Yes | No | No |
 | Combined workflow | Yes | No | No | No |
-| Nested workflow | Yes | No | No | No |
+| Nested workflow | Yes | No | No | Yes |
 | #include | Yes | Yes | ? | ? |
 | **Unique features** | | | | |
 | make-file, rule based | | yes | | |

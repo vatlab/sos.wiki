@@ -7,6 +7,7 @@ SoS provides a long list of features. Reading through the long [[format specific
   * Use of triple quotes [example 1](#example-1-update-sidebars-of-sos-wiki)
 * String interoplation
   * Use of wildcards [example 2](#example-2-use-wildcards-to-derive-output-file-names)
+* Use Docker image to process data [example 3](#example-3-use-docker-image-to-process-data)
 
 ## Example 1: Update sidebars of SoS Wiki
 
@@ -172,5 +173,23 @@ The resulting output files of command `sos run` for this script are:
 ```
 A_0_100.txt  B_10_A_0_100.txt  B_20_A_0_100.txt
 A_1_100.txt  B_10_A_1_100.txt  B_20_A_1_100.txt
+```
+
+### Example 3: Use docker image to process data
+
+The following script uses fastqc from `compbio/ngseasy-fastqc` docker container to process input data.
+The docker image is specified using runtime option `docker_image`, and the fastqc command is 
+executed as usual because the input and output directories are mapped into the docker.
+
+Note that under mac the input and output files must be under `/Users` because docker cannot 
+see any files outside of `/Users`. 
+
+```
+[fastqc_1]
+input: '~/Data/Fastq/*.fastq.gz'
+
+run:     docker_image='compbio/ngseasy-fastqc:1.0-r001'
+
+	fastqc ${input} -o /tmp
 ```
 

@@ -9,20 +9,21 @@ You can use command
 
 ```bash
 $ sos -h
-usage: sos [-h] [--version] {run,dryrun,show} ...
+usage: sos [-h] [--version] {run,dryrun,prepare,show} ...
 
 A workflow system for the execution of commands and scripts in different
 languages.
 
 optional arguments:
-  -h, --help         show this help message and exit
-  --version          show program's version number and exit
+  -h, --help            show this help message and exit
+  --version             show program's version number and exit
 
 subcommands:
-  {run,dryrun,show}
-    run              Execute a SoS script
-    dryrun           Execute a SoS script in dryrun mode
-    show             Show details of a SoS script
+  {run,dryrun,prepare,show}
+    run                 Execute a SoS script
+    dryrun              Execute a SoS script in dryrun mode
+    prepare             Execute a SoS script in prepare mode
+    show                Show details of a SoS script
 
 Use 'sos cmd -h' for details about each subcommand. Please contact Bo Peng
 (bpeng at mdanderson.org) if you have any question.
@@ -41,13 +42,16 @@ to get detailed description of a particular subcommand.
 
 ```
 $ sos run -h
-usage: sos run [-h] [-j JOBS] [-c CONFIG_FILE] [-d] [-f] [-v {0,1,2,3,4}]
+usage: sos run [-h] [-j JOBS] [-c CONFIG_FILE] [-d] [-p] [-r] [-f]
+               [-v {0,1,2,3,4}]
                SCRIPT [WORKFLOW]
 
 Execute a workflow defined in script
 
 positional arguments:
-  SCRIPT                A SoS script that defines one or more workflows.
+  SCRIPT                A SoS script that defines one or more workflows. The
+                        script can be a filename or a URL from which the
+                        content of a SoS will be read.
   WORKFLOW              Name of the workflow to execute. This option can be
                         ignored if the script defines a default workflow (with
                         no name or with name `default`) or defines only a
@@ -71,16 +75,29 @@ optional arguments:
   -c CONFIG_FILE        A configuration file in the format of YAML/JSON. The
                         content of the configuration file will be available as
                         a dictionary CONF in the SoS script being executed.
-  -d                    Execute the workflow in dryrun mode in which step
-                        processes are executed normally but with most SoS
-                        actions return directly. SoS also produces diagnoistic
-                        warning messages in this mode.
-  -f                    Ignore saved runtime signature and re-execution the
-                        workflow
   -v {0,1,2,3,4}, --verbosity {0,1,2,3,4}
                         Output error (0), warning (1), info (2), debug (3) and
                         trace (4) information to standard output (default to
                         2).
+
+Run mode options:
+  SoS scripts are by default executed in run mode where all the script is
+  run in dryrun mode to check syntax error, prepare mode to prepare
+  resources, and run mode to execute the pipelines. Run mode options allow
+  you to check the script or download resources without actually running the
+  workflow.
+
+  -d                    Execute the workflow in dryrun mode in which step
+                        processes are executed normally but with most SoS
+                        actions return directly. SoS also produces diagnoistic
+                        warning messages in this mode.
+  -p                    Execute the workflow in dyrun mode, and then
+                        preparation mode in which SoS prepare the execution of
+                        workflow by, for example, download required resources
+                        and docker images.
+  -f                    Execute the workflow in a special run mode that
+                        ignores saved runtime signatures and re-execute all
+                        the steps.
 
 Arbitrary parameters defined by the [parameters] step of the script, and
 [parameters] steps of other scripts if nested workflows are defined in other
@@ -99,13 +116,18 @@ sos run myscript align           # run workflow align defined in myscript
 sos run myscript align+call      # run a combined workflow align+call
 sos run myscript align -h        # help message for the align workflow defined in myscript
 sos run -d myscript align        # run align workflow in dryrun mode 
+sos run -dpr myscript            # run a workflow in dryrun, prepare and then run mode 
 ```
 
 The list of acceptable workflow options for `script` can be displayed using command
 
 ```bash
-sos show script workflow
+sos show script
 ```
+
+#### Run modes (option `-d`, `-p`, and `-f`)
+
+Please refer to [documentation](Documentation#dryrun-prepare-and-run-mode) for details on executing a SoS script in `dryrun`, `prepare` and `run` mode.
 
 #### Use of configuration file (option `-c`)
 
@@ -113,6 +135,12 @@ The `-c` option allows the specification of a configuration file in YAML format.
 
 ```
 gatk_path = CONFIG['gatk_path']
+```
+
+or equivalently
+
+```
+gatk_path = CONFIG.gatk_path
 ```
 
 requires a configuration file with `gatk_path` defined. If you do not want to require a configuration file, you can define `gatk_path` as
@@ -137,9 +165,14 @@ In this way, users have the freedom to use the default value, define a value in 
 
 This command execute the script in dryrun mode. It is alias to command `sos run -d`.
 
+### subcommand `prepare`
+
+This command execute the script in prepare mode. It is alias to command `sos run -p`.
+
 ### subcommand `show`
 
 ```bash
+$ sos show -h
 usage: sos show [-h] [-v {0,1,2,3,4}] SCRIPT [WORKFLOW]
 
 The show command displays details of all workflows defined in a script,
@@ -148,7 +181,9 @@ The output can be limited to a specified workflow (which can be a subworkflow
 or a combined workflow) if a workflow is specified.
 
 positional arguments:
-  SCRIPT                A SoS script that defines one or more workflows.
+  SCRIPT                A SoS script that defines one or more workflows. The
+                        script can be a filename or a URL from which the
+                        content of a SoS will be read.
   WORKFLOW              Name of the workflow to execute. This option can be
                         ignored if the script defines a default workflow (with
                         no name or with name `default`) or defines only a
@@ -182,6 +217,55 @@ sos show script workflow
 
 displays detailed information of specified workflow.
 
+### subcommand `config`
+
+```
+$ sos config -h
+usage: sos config [-h] [-g] [-c CONFIG_FILE]
+                  (--get [OPTION [OPTION ...]] | --unset OPTION [OPTION ...] | --set KEY=VALUE [KEY=VALUE ...])
+                  [-v {0,1,2,3,4}]
+
+The config command displays, set, and unset configuration variables defined in
+global or local configuration files.
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -g, --global          If set, change global (~/.sos/config.json) instead of
+                        local (.sos/config.json) configuration
+  -c CONFIG_FILE, --config CONFIG_FILE
+                        User specified configuration file. This file will not
+                        be automatically loaded by SoS but can be specified
+                        using option `-c`
+  --get [OPTION [OPTION ...]]
+                        Display values of specified configuration. The
+                        arguments of this option can be a single configuration
+                        option or a list of option. Wildcard characters are
+                        allowed to match more options (e.g. '*timeout',
+                        quotation is needed to avoid shell expansion). If no
+                        option is given, all options will be outputted.
+  --unset OPTION [OPTION ...]
+                        Unset (remove) settings for specified options. The
+                        arguments of this option can be a single configuration
+                        option or a list of option. Wildcard characters are
+                        allowed to match more options (e.g. '*timeout', or '*'
+                        for all options, quotation is needed to avoid shell
+                        expansion).
+  --set KEY=VALUE [KEY=VALUE ...]
+                        Set one or more arguments as one or more 'key=value'
+                        pairs. The value should be quoted if it is a string.
+  -v {0,1,2,3,4}, --verbosity {0,1,2,3,4}
+                        Output error (0), warning (1), info (2), debug (3) and
+                        trace (4) information to standard output (default to
+                        2).
+```
+
+This subcommand can read/write three configuration files
+
+1. **`~/.sos/config.json`** A global SoS configuration file. (option `--global`)
+2. **`.sos/config.json`** Project specific SoS configuration file. (default)
+3. **User specified** Any configuration file specified with option `-c` (`--config`).
+
+The global and local configuration files will be loaded by default. Other configuration files can be specified using option `-c` of the `sos run` command. Options defined in these configuration file will be available to the script as dictionary `CONFIG`. 
 
 ### subcommand `analyze` (or `summarize`) (Not Implemented)
 
@@ -211,23 +295,19 @@ Other options include
 * `-o`: write a report to specified file
   
 
-### subcommand `export` (Not sure if it is useful)
-
-```bash
-sos export script [workflow:steps] [workflow-options] [-d OUTPUT_DIR] [-f] [-h]
-```
-
-Export `steps` of `workflow` defined in `script` to `script_dir`. This command will write `workflow_step.ext` for each `step` exported with appropriate file extension `ext` (e.g. `.R` for [R](https://www.r-project.org/) script) and `workflow.sh` to execute all the steps. Options of this command include
-
-*  `-d` (output directory): directory to which scripts are written. Default to current directory.
-*  `-f` (force): overwrite existing files with different content silently. If unspecified, the command will fail with an error message in such cases.
-* `-h` (help): display help message.
-
 
 ### TBD Features (Not Implemented)
 
 * subcommand **`convert`**:
   It might be useful to convert SoS scripts to other workflow language, at least partially. A complete translation is unlikely to be possible so SoS might simply export the SoS script to shell scripts (`sos export`) and create a pipeline for the master shell script.
+
+* subcommand **`export`**:
+
+```bash
+sos export script [workflow:steps] [workflow-options] [-d OUTPUT_DIR] [-f] [-h]
+```
+
+Export `steps` of `workflow` defined in `script` to `script_dir`. This command will write `workflow_step.ext` for each `step` exported with appropriate file extension `ext` (e.g. `.R` for [R](https://www.r-project.org/) script) and `workflow.py` to execute all the steps. 
 
 * subcommand **`admin`**:
   Reserved for miscellaneous adminstrative actions such as the setting of user options.
