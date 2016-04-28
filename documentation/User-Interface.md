@@ -240,7 +240,7 @@ or generate a temporary file and display it in a browser if you do not specify a
 sos show myscript.sos --html myscript.sos.html
 ```
 
-For example, the example in our [QuickStart Guide](https://github.com/bpeng2000/SOS/wiki/Quick-Start) can be displayed in [this file](https://github.com/bpeng2000/SOS/wiki/tutorials/Quick-Start.sos.html).
+For example, the example in our [QuickStart Guide](https://github.com/bpeng2000/SOS/wiki/Quick-Start) can be displayed in [this file](https://github.com/bpeng2000/SOS/wiki/Quick-Start.sos.html).
 
 ### subcommand `config`
 
