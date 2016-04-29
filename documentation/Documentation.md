@@ -256,7 +256,7 @@ Workflow mouse:  align raw reads to mouse genome
 
 ## Report
 
-Lines that start with `! ` (note the space after `!`) are report lines. Text after `! ` will be written to a report file after string interpolation. 
+Lines that start with `'! '` are report lines. Text after `'! '` (starts from the third column) will be written to a report file after string interpolation. A line with a single `'!'` is also accepted and will output a newline to the report.
 
 For example,
 
