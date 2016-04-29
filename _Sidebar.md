@@ -1,12 +1,12 @@
 
 **Documentation**
 
-* [[Feature Comparison|Feature-comparison]]
 * [[Documentation|Documentation]]
+* [[Feature Comparison|Feature-comparison]]
 * [[User Interface|User-Interface]]
 
 **Tutorials**
 
-* [[Quick Start|Quick-Start]]
 * [[Examples|Examples]]
+* [[Quick Start|Quick-Start]]
 * [[Sos Docker Guide|SoS-Docker-guide]]
