@@ -293,7 +293,7 @@ Date: Apr. 2016
 
 after the execution of the pipeline. Action [`report`](#action-report) can also write to this report and provides more flexible and powerful ways of reporting different types of results. Action [`pandoc`](action-pandoc) can be used to convert the report to various formats. Note that
 
-* Although markdown is generally used, SoS does restrict the type of report a script generates. If so desired, you can use this mechanism to generate a log file in plain text format, a HTML file with fancy style, any flavor of markdown that you can post-process, or a `.Rmd` file that can be loaded into RMarkdown.
+* Although markdown is generally used, SoS does not restrict the type of report a script generates. If so desired, you can use this mechanism to generate a log file in plain text format, a HTML file with fancy style, any flavor of markdown that you can post-process, or a `.Rmd` file that can be loaded into RMarkdown.
 
 * The report is generated from the steps that are executed so the content can be controlled with parameters and configuration files. 
 
