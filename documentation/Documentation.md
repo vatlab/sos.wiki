@@ -4,6 +4,7 @@ Specification of SoS format version 1.0.
 
 * **Script**: A SoS script that defines one or more workflows.
 * **Workflow**: A sequence of processes that can be executed to complete certain task.
+* **Report**: A report (usually in markdown format) that is generated after the execution of the workflow.
 * **Step**: A step of a workflow that perform one piece of the workflow.
 * **Step options**: Options of the step that assist the definition of the workflow.
 * **Step input**: Specifies the input files of the step.
@@ -18,15 +19,16 @@ The SoS syntax obeys the following grammar, given in extended Backus-Naur form (
 ```
 Script         = {comment}, {statement}, [parameter_step], {step};
 comment        = "#", text, NEWLINE
+report         = "!", [" ", text], NEWLINE
 parameter_step = "[parameters]", NEWLINE, {[comment], assignment}
 assignment     = name, "=", expression, NEWLINE
 ```
 
-That is to say, a SoS script contains **comments**, **statements**, an optional **parameter step** with multiple assignment statements, and one or more SoS **steps**. Here `name`, `expression` and `statement` are arbitrary [Python](http://www.python.org) names, expression and statements with added SoS features. **SoS requires Python 3 and does not support Python 2.x specific syntax**
+That is to say, a SoS script contains **comments**, **report**, **statements**, an optional **parameter step** with multiple assignment statements, and one or more SoS **steps**. Here `name`, `expression` and `statement` are arbitrary [Python](http://www.python.org) names, expression and statements with added SoS features. **SoS requires Python 3 and does not support Python 2.x specific syntax**
 
 ```
 step           = step_header,
-                 {comment},
+                 {comment}, {report}
                  {{statement}, [input | output | depends ]},
                  [process, NEWLINE, {script} ]
 step_header    = "[", names, [":", names | options], "]", NEWLINE
@@ -42,7 +44,7 @@ options        = option, {"," option}
 option         = name, "=", expression
 ```
 
-A SoS step consists of a header with one or more names, optional options. The body of a SoS step consists of optional comments, statements, input, output, or depends parameters, followed by step process.
+A SoS step consists of a header with one or more names, optional options. The body of a SoS step consists of optional comments, report, statements, input, output, or depends parameters, followed by step process.
 
 This documentation is a comprehensive reference to all SoS features. Please refer to this [SoS quick start tutorial](https://github.com/bpeng2000/SOS/wiki/Quick-Start) to learn some basics of SoS before diving into the details.
 
@@ -251,6 +253,49 @@ Workflow mouse:  align raw reads to mouse genome
   Step mouse_1:       prepare index
   Step mouse_2:       align reads to mouse genome
 ```
+
+## Report
+
+Lines that start with `! ` (note the space after `!`) are report lines. Text after `! ` will be written to a report file after string interpolation. 
+
+For example,
+
+```python
+#!/usr/bin/env sos-runner
+#fileformat=SOS1.0
+
+! == My report
+! Date: Apr. 2016
+
+# human
+# align raw reads to human genome
+[parameters]
+# path to STAR
+star_path = '~/bin/STAR'
+
+[*_1]
+output:   'figure.png'
+R:
+   R script
+
+! == some analysis
+! ![result](${output})
+```
+
+will generate a text file
+
+```
+== My report
+Date: Apr. 2016
+== some analysis
+![result](figure.png)
+```
+
+after the execution of the pipeline. Action `[report](action-report)` can also write to this report and provides more flexible and powerful ways of reporting different types of results. Action `[pandoc](action-pandoc)` can be used to convert the report to various formats. Note that
+
+* Although markdown is generally used, SoS does restrict the type of report a script generates. If so desired, you can use this mechanism to generate a log file in plain text format, a HTML file with fancy style, any flavor of markdown that you can post-process, or a `.Rmd` file that can be loaded into RMarkdown.
+
+* The report is generated from the steps that are executed so the content can be controlled with parameters and configuration files. 
 
 ## Global definitions
 
@@ -1613,6 +1658,16 @@ download(['${GATK_URL}/${x}' for x in GATK_RESOURCE_FILES], dest=GATK_RESOURCE_D
 ```
 
 Note that the `download` action uses up to 5 processes to download files. You can change this number by adjusting system configuration `sos_download_processes`.
+
+
+#### Action `report`
+
+Action `report(script, filename=None, mode='a')` writes the specified script to the report channel, or to a file with specified `filename`. It will by default append to the report (`mode='a'`) but you can start a new report with `mode='w'`.
+
+#### Action `pandoc`
+
+Action `pandoc` converts the report generated so far to another format. Parameters `outputfile`, `format`, `to`, `filter` and `extra_args` can be used to customize the output. Please refer to [pandoc and pypandoc documentation](https://pypi.python.org/pypi/pypandoc/) for details about these parameters.
+ 
 
 #### Action `check_command`
 
