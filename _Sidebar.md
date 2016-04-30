@@ -10,3 +10,4 @@
 * [[Examples|Examples]]
 * [[Quick Start|Quick-Start]]
 * [[Sos Docker Guide|SoS-Docker-guide]]
+* [[Sos Reporting Guide|SoS-Reporting-guide]]

@@ -26,3 +26,10 @@
 - [Writing a workflow with docker support](SoS-Docker-guide#writing-a-workflow-with-docker-support)
 - [Limitations](SoS-Docker-guide#limitations)
 
+**Sos Reporting Guide**
+- [Reporting features of Script of Scripts](SoS-Reporting-guide#reporting-features-of-script-of-scripts)
+- [Action `report`](SoS-Reporting-guide#action-report)
+- [Pandoc with HTML and pdf output](SoS-Reporting-guide#pandoc-with-html-and-pdf-output)
+- [Rmarkdown](SoS-Reporting-guide#rmarkdown)
+- [Multiple reports](SoS-Reporting-guide#multiple-reports)
+
