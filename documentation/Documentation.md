@@ -807,7 +807,7 @@ passes only files with the first line starting with string `##fileformat=VCF4.1`
 
 #### Option `group_by`
 
-SoS by default passes all input files to step process as a single list. Option `group_by` pass input files in groups, each time with a subset of input files named `_input`. SoS allows you to group input by individual file (`single`), `pairs`, `pairwise`, `combinations` or chunks of size `N`. For example, with the following sos script
+SoS by default passes all input files to step process as a single list. Option `group_by` pass input files in groups, each time with a subset of input files named `_input`. SoS allows you to group input by `single` (individual file), `pairs` (match first half of files with the second half),  `combinations` (all unordered combinations of 2-sets), `pairwise` (all adjacent 2-sets), or chunks of size `N` (integer `group_by=3` or string `group_by='4'`). For example, with the following sos script
 
 ```
 [parameters]
@@ -823,29 +823,29 @@ print('${_index}: ${_input}')
 The output of commands are
 
 ```
-$ sos dryrun test.sos  -v0
+$ sos dryrun test.sos  -d -v0
 group_by=all
 0: file1 file2 file3 file4
 
-$ sos dryrun test.sos --group 'single' -v0
+$ sos dryrun test.sos --group 'single' -d -v0
 group_by=single
 0: file1
 1: file2
 2: file3
 3: file4
 
-$ sos dryrun test.sos --group 'pairwise' -v0
+$ sos dryrun test.sos --group 'pairwise' -d -v0
 group_by=pairwise
 0: file1 file2
 1: file2 file3
 2: file3 file4
 
-$ sos dryrun test.sos --group 'pairs' -v0
+$ sos dryrun test.sos --group 'pairs' -d -v0
 group_by=pairs
 0: file1 file3
 1: file2 file4
 
-$ sos dryrun test.sos --group 'combinations' -v0
+$ sos dryrun test.sos --group 'combinations' -d -v0
 group_by=combinations
 0: file1 file2
 1: file1 file3
@@ -853,11 +853,20 @@ group_by=combinations
 3: file2 file3
 4: file2 file4
 5: file3 file4
-```
-$ sos dryrun test.sos --group 2 -v0
+
+$ sos dryrun test.sos --group 1 -d -v0
+group_by=1
+0: file1
+1: file2
+2: file3
+3: file4
+
+$ sos dryrun test.sos --group 2 -d -v0
 group_by=2
 0: file1 file2
 1: file3 file4
+```
+Here we are running the script in dryrun mode to avoid "file not found" errors for input files.
 
 Obviously, the output of the `pairs` cases depends on the order of files. If you need to pair files in any particular order, you can control it in input. For example
 
