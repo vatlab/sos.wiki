@@ -807,7 +807,7 @@ passes only files with the first line starting with string `##fileformat=VCF4.1`
 
 #### Option `group_by`
 
-SoS by default passes all input files to step process as a single list. Option `group_by` pass input files in groups, each time with a subset of input files named `_input`. SoS allows you to group input by individual file (`single`), `pairs`, `pairwise`, and `combinations`. For example, with the following sos script
+SoS by default passes all input files to step process as a single list. Option `group_by` pass input files in groups, each time with a subset of input files named `_input`. SoS allows you to group input by individual file (`single`), `pairs`, `pairwise`, `combinations` or chunks of size `N`. For example, with the following sos script
 
 ```
 [parameters]
@@ -854,6 +854,10 @@ group_by=combinations
 4: file2 file4
 5: file3 file4
 ```
+$ sos dryrun test.sos --group 2 -v0
+group_by=2
+0: file1 file2
+1: file3 file4
 
 Obviously, the output of the `pairs` cases depends on the order of files. If you need to pair files in any particular order, you can control it in input. For example
 
