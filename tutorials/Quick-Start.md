@@ -249,4 +249,71 @@ sos run myanalysis.sos --input control1.fasta control2.fasta -j 2
 
 the second step would be run in parallel.
 
-We have showed you four versions of the same SoS script, each using more features of SoS. This actually demonstrates one of the advantages of the SoS system, namely you can start using SoS in minutes without knowing any of its advanced features, and gradually improve your script if needed.
+# Generating reports for your analysis
+
+You can intertwine reports with data analysis so that you can generate reports during the execution of workflow (instead of collecting results and write a report afterwards). All you need to do is to write your report after `'! '`, and using function `report` if needed.
+
+```
+#!/usr/bin/env sos-runner
+#fileformat=SOS1.0
+
+# This script aligns raw reads of a control and a mutated sample
+# to the reference genome and compare the expression values
+# of the samples at genes A, B and C.
+
+[parameters]
+# Two input files in .fasta formats. The first one for control sample
+# and the second one for mutated sample.
+fasta_files=['control.fasta', 'mutated.fasta']
+
+! Author: Your Name
+! Date: ${time.strftime("%d/%m/%Y")}
+
+[1]
+# create a index for reference genome
+output: 'STAR_index/chrName.txt'
+run:
+STAR --runMode genomeGenerate --genomeFastaFile human38.fasta --genomeDir STAR_index
+
+[2]
+# align the reads to the reference genome
+sample_type = ['control', 'mutated']
+input:    fasta_files, group_by='single', paired_with='sample_type'
+depends:  'STAR_index/chrName.txt'
+output:   ['aligned/control.out.tab', 'aligned/mutated.out.tab']
+run:      concurrent=True
+STAR --genomeDir STAR_index --outSAMtype BAM SortedByCoordinate  --readFilesIn ${_input!q}  \
+    --quantMode GeneCounts --outFileNamePrefix aligned/${_sample_type}
+
+! # Alignment summary
+report(from_file='Log.final.out')
+
+[3]
+# compare expression values
+output: 'myfigure.pdf'
+R:
+control.count <- read.table(${input[0]})
+mutated.count <- read.table(${input[1]})
+# normalize, compare, output etc, ignored.
+pdf('${output}')
+# plot results
+dev.off()
+
+! # Expression count
+! ![Caption](${output}) 
+```
+
+After the execution of this workflow, you would get a report file with content similar to
+
+```
+Author: Your Name
+Date: 5/1/2016
+# Alignment summary
+... content of Log.final.out ...
+# Expression count
+![Caption](myfigure.pdf) 
+```
+
+
+
+We have showed you five versions of the same SoS script, each using more features of SoS. This actually demonstrates one of the advantages of the SoS system, namely you can start using SoS in minutes without knowing any of its advanced features, and gradually improve your script if needed.
