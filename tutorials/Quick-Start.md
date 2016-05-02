@@ -300,7 +300,12 @@ pdf('${output}')
 dev.off()
 
 ! # Expression count
+! ```
 ! ![Caption](${output}) 
+! ```
+
+[4]
+Rmarkdown(output='report.html')
 ```
 
 After the execution of this workflow, you would get a report file with content similar to
@@ -309,11 +314,14 @@ After the execution of this workflow, you would get a report file with content s
 Author: Your Name
 Date: 5/1/2016
 # Alignment summary
+```
 ... content of Log.final.out ...
+```
 # Expression count
 ![Caption](myfigure.pdf) 
 ```
 
+and a nice-looking summary report `report.html` generated from this markdown file.
 
 
 We have showed you five versions of the same SoS script, each using more features of SoS. This actually demonstrates one of the advantages of the SoS system, namely you can start using SoS in minutes without knowing any of its advanced features, and gradually improve your script if needed.
