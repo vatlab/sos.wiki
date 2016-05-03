@@ -1437,7 +1437,31 @@ in different `run_mode`. For example,
 * Most SoS actions return 0 directly in `dryrun` mode.
 * Some SoS actions such as `check_command` work in both `run` and `dryrun` mode so that you can check if you script can be executed by running it in dryrun mode.
 
-Because SoS executes all step processes in dryrun mode for the planning of large workflows, **it is important to enclose data processing steps in SoS actions**. Otherwise these python statement might be executed multiple times.
+Because SoS executes all step processes in `dryrun` and `prepare` mode for the planning of large workflows, **it is important to enclose data processing steps in SoS actions or execute conditionally (with `if run_mode == 'run'`)**. For example, running script
+
+```
+[0]
+import time
+time.sleep(5)
+```
+
+with command `sos run` will sleep for 15 seconds instead of 5 seconds because the `sleep` function will be called in dryrun, prepare, and run mode. To fix this, you can either put the function in an action
+
+```
+[0]
+python:
+    import time
+   time.sleep(5)
+```
+
+or use `run_mode` condition
+
+```
+[0]
+if run_mode == 'run':
+    import time
+    time.sleep(5)
+```
 
 It is easy to define your own actions. All you need to do is to define a function and decorate it with a `SoS_Action` decorator. For example
 
