@@ -305,6 +305,8 @@ In addition to user-defined global variables, SoS defines the following variable
 
 * **`SOS_VERSION`**: version of SoS command.
 * **`CONFIG`**: A dictionary of configurations specified by the global sos configuration file (`~/.sos/config.json`), local configuration file (`~/.sos/config.json`) and command line option `-c config_file`. The configuration files should be in the format of [`YAML`](http://yaml.org/) or its subset format ['JSON'](http://json-schema.org/implementations.html). Inside SoS script you can access these variables via, for example, either `CONFIG['gatk_path']` or `CONFIG.gatk_path`.
+* **`run_mode`**: A string indicating the run mode in which the script is executed, can be `dryrun`, `prepare` or `run`. Because the script and therefore all Python statements in the script will be executed in all three modes, this variable allows the execution of some statement only in selected modes.
+
 
 ## Command line options
 
