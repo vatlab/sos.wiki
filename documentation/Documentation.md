@@ -1450,7 +1450,7 @@ with command `sos run` will sleep for 15 seconds instead of 5 seconds because th
 ```
 [0]
 python:
-    import time
+   import time
    time.sleep(5)
 ```
 
