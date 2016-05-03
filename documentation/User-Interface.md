@@ -189,7 +189,7 @@ positional arguments:
                         be located or downloaded, SoS will search for the
                         script in a search path specified by variable
                         `sos_path` defined in the global SoS configuration
-                        file (~/.sos/config.json).
+                        file (~/.sos/config.yaml).
   WORKFLOW              Name of the workflow to execute. This option can be
                         ignored if the script defines a default workflow (with
                         no name or with name `default`) or defines only a
@@ -261,8 +261,8 @@ global or local configuration files.
 
 optional arguments:
   -h, --help            show this help message and exit
-  -g, --global          If set, change global (~/.sos/config.json) instead of
-                        local (.sos/config.json) configuration
+  -g, --global          If set, change global (~/.sos/config.yaml) instead of
+                        local (.sos/config.yaml) configuration
   -c CONFIG_FILE, --config CONFIG_FILE
                         User specified configuration file. This file will not
                         be automatically loaded by SoS but can be specified
@@ -292,8 +292,8 @@ optional arguments:
 
 This subcommand can read/write three configuration files
 
-1. **`~/.sos/config.json`** A global SoS configuration file. (option `--global`)
-2. **`.sos/config.json`** Project specific SoS configuration file. (default)
+1. **`~/.sos/config.yaml`** A global SoS configuration file. (option `--global`)
+2. **`.sos/config.yaml`** Project specific SoS configuration file. (default)
 3. **User specified** Any configuration file specified with option `-c` (`--config`).
 
 The global and local configuration files will be loaded by default. Other configuration files can be specified using option `-c` of the `sos run` command. Options defined in these configuration file will be available to the script as dictionary `CONFIG`. 
