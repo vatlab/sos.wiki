@@ -137,7 +137,6 @@ ref_genome = '${resource}/hg19'
 
 [parameters]
 rep = 5
-
 ## -- End pasted text --
 WARNING: readonly variable rep is changed from 3 to 4
 ```
@@ -192,7 +191,6 @@ ref_genome = '${resource}/hg19'
 
 [parameters]
 rep = 5
-
 ## -- End pasted text --
 
 In [4]: sos rep
@@ -208,7 +206,6 @@ ref_genome = '${resource}/hg19'
 
 [parameters]
 rep = 5
-
 ## -- End pasted text --
 WARNING: readonly variable rep is changed from 5 to 10
 
@@ -230,8 +227,6 @@ python:
   import time
   print('sleep {} seconds.'.format(_seq))
   time.sleep(_seq)
-
-
 ## -- End pasted text --
 INFO: Execute default_1: 
 10
@@ -278,8 +273,6 @@ python:
   import time
   print('sleep ${_seq} seconds.')
   time.sleep(${_seq})
-
-
 ## -- End pasted text --
 10
 ```
@@ -298,8 +291,6 @@ python:
   import time
   print('sleep ${_seq} seconds.')
   time.sleep(${_seq})
-
-
 ## -- End pasted text --
 INFO: Execute default_1: 
 10
