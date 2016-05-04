@@ -19,15 +19,7 @@ c.InteractiveShellApp.extensions = [
 ### Magic `sos`
 
 ```python
-$ ipython
-Python 3.5.1 |Anaconda 4.0.0 (x86_64)| (default, Dec  7 2015, 11:24:55) 
-Type "copyright", "credits" or "license" for more information.
-
-IPython 4.1.2 -- An enhanced Interactive Python.
-?         -> Introduction and overview of IPython's features.
-%quickref -> Quick reference.
-help      -> Python's own help system.
-object?   -> Details about 'object', use 'object??' for extra details.
+$ ipython --no-banner
 
 In [1]: sos a = 100
 
