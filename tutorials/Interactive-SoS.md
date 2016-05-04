@@ -18,7 +18,7 @@ c.InteractiveShellApp.extensions = [
 
 ### Magic `sos`
 
-```python
+```shell
 $ ipython --no-banner
 
 In [1]: sos a = 100
