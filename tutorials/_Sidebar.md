@@ -10,10 +10,10 @@
 **Interactive Sos**
 - [Setting up ipython](Interactive-SoS#setting-up-ipython)
 - [SoS ipython magics](Interactive-SoS#sos-ipython-magics)
-    - [Magic `sos`](Interactive-SoS#magic-sos)
     - [Magic `sosdict`](Interactive-SoS#magic-sosdict)
+    - [Magic `sos`](Interactive-SoS#magic-sos)
     - [Magic `sospaste`](Interactive-SoS#magic-sospaste)
-    - [Magic `sosrun`, `sosrunpaste`, and `sosreset`](Interactive-SoS#magic-sosrun-sosrunpaste-and-sosreset)
+    - [A complete example](Interactive-SoS#a-complete-example)
 
 **Quick Start**
 - [Organize your scripts as a SoS script](Quick-Start#organize-your-scripts-as-a-sos-script)
