@@ -1,5 +1,3 @@
-This documentation is under development.
-
 ## Setting up ipython
 
 * Install ipython
