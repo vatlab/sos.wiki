@@ -11,7 +11,7 @@ This documentation is under development.
 
 ### Magic `sosdict`
 
-Let us starts with the basic. When you start an `ipython` interactive shell through `ipython` command or [ipython/Jupyter notebook](https://ipython.org/notebook.html), you are give an cell that you can enter python expression or statements, or iPython magic. There are two kinds of magics
+Let us starts with the basic. When you start an `ipython` interactive shell through `ipython` command or [ipython/Jupyter notebook](https://ipython.org/notebook.html), you are give a cell that you can enter python expression or statements, or iPython magic. There are two kinds of magics
 
 * line magic that starts with `%` or starts at the begging of line without `%` if `automagic` is set. Line magic takes the words after it as parameter.
 * cell magic that starts with `%%` that takes both the words and lines after the magic word.
