@@ -7,11 +7,20 @@
 - [Example 3: Use wildcards to derive output file names](Examples#example-3-use-wildcards-to-derive-output-file-names)
     - [Example 3: Use docker image to process data](Examples#example-3-use-docker-image-to-process-data)
 
+**Interactive Sos**
+- [Setting up ipython](Interactive-SoS#setting-up-ipython)
+- [Start ipython and try](Interactive-SoS#start-ipython-and-try)
+    - [Magic `sos`](Interactive-SoS#magic-sos)
+    - [Magic `sosdict`](Interactive-SoS#magic-sosdict)
+    - [Magic `sospaste`](Interactive-SoS#magic-sospaste)
+    - [Execute SoS steps and workflows](Interactive-SoS#execute-sos-steps-and-workflows)
+
 **Quick Start**
 - [Organize your scripts as a SoS script](Quick-Start#organize-your-scripts-as-a-sos-script)
 - [Make the script work for other input files](Quick-Start#make-the-script-work-for-other-input-files)
 - [Ignore steps that do not need to be rerun](Quick-Start#ignore-steps-that-do-not-need-to-be-rerun)
 - [Execute steps in parallel](Quick-Start#execute-steps-in-parallel)
+- [Generating reports for your analysis](Quick-Start#generating-reports-for-your-analysis)
 
 **Sos Docker Guide**
 - [What is docker and why it is helpful](SoS-Docker-guide#what-is-docker-and-why-it-is-helpful)
