@@ -9,7 +9,7 @@ This documentation is under development.
 
 ## SoS ipython magics
 
-### Magic `sosdict` and `sosreset`
+### Magic `sosdict`
 
 Let us starts with the basic. When you start an `ipython` interactive shell through `ipython` command or [ipython/Jupyter notebook](https://ipython.org/notebook.html), you are give an cell that you can enter python expression or statements, or iPython magic. There are two kinds of magics
 
@@ -20,31 +20,47 @@ If the `sos_magic` extension is loaded, it already has a SoS dictionary. You can
 
 ```python
 In [1]: sosdict
-Out[1]: 
-{'JavaScript': <function pysos.actions.SoS_Action.<locals>.runtime_decorator.<locals>.action_wrapper>,
- 'R': <function pysos.actions.SoS_Action.<locals>.runtime_decorator.<locals>.action_wrapper>,
- 'Rmarkdown': <function pysos.actions.SoS_Action.<locals>.runtime_decorator.<locals>.action_wrapper>,
- 'SOS_FULL_VERSION': '0.6.2 for Python 3.5.1',
- 'SoS_Action': <function pysos.actions.SoS_Action>,
- 'SoS_Script': pysos.sos_script.SoS_Script,
- # ignored
-}
+Out[1]: {}
 ``` 
 
-You can also get the dictionary by assigning the dictionary to a variable
+The dictionary is empty because we have not assigned anything to it. Let us run a sos statement
 
 ```python
-In [2]: d = %sosdict
+In [2]: sos a = 1
 
-In [3]: d.keys()
-Out[3]: dict_keys(['sos_script', 'zsh', 'sos_run', 'check_command', 'sos_step', 'node', 'pandoc', 'pattern', 'bash', 'get_output', 'execute_script', 'python', 'sos_executor', 'sh', 'sos_eval', 'JavaScript', 'utils', 'report', 'sos_syntax', 'R', 'python3', 'logger', 'expand_pattern', 'perl', 'signature', 'docker_commit', 'Rmarkdown', 'SoS_Script', 'ruby', '__interactive__', 'check_R_library', 'fail_if', 'actions', 'tcsh', 'run', 'warn_if', 'docker_build', 'SoS_Action', 'csh', 'SOS_FULL_VERSION', 'interpolate', 'download'])
+In [3]: sosdict
+Out[3]: {'a': 1}
+```
+and you can see the sos dictionary contains one item. There are other usages of the `%sosdict` magic, you can get the dictionary by assigning the dictionary to a variable
+
+```python
+In [4]: d = %sosdict
+
+In [5]: d.keys()
+Out[5]: dict_keys(['a'])
 ```
 
-If after a while you would like to reset the dictionary and run a SoS script from fresh, you can use line magic `sosreset`.
+You can get the keys of the dictionary easier using
 
 ```
-In [4]: sosreset
+In [6]: %sosdict keys
+Out[6]: {'a'}
+```
 
+If after a while you would like to reset the dictionary and run a SoS script from fresh, you can reset the dictionary using option `reset`
+
+```
+In [7]: sosdict reset
+
+In [8]: sosdict
+Out[8]: {}
+```
+
+The SoS dictionary actually contains other items such as all the SoS actions and functions. If you would like to see all of them, use option `all`. For example,
+
+```
+In [9]: sosdict keys all
+Out[9]: dict_keys(['sos_run', 'bash', 'interpolate', 'sos_syntax', 'signature', 'R', 'check_R_library', 'docker_commit', 'Rmarkdown', 'check_command', 'utils', 'python', 'report', 'sh', 'logger', 'get_output', 'warn_if', 'python3', 'sos_step', 'node', 'ruby', 'tcsh', 'sos_script', 'execute_script', 'csh', 'run', 'pattern', 'sos_eval', 'perl', 'pandoc', 'JavaScript', 'actions', 'expand_pattern', 'SoS_Script', 'docker_build', 'SoS_Action', '__interactive__', 'SOS_FULL_VERSION', 'fail_if', 'zsh', 'download', '__builtins__', 'sos_executor'])
 ```
 
 ### Magic `sos`
