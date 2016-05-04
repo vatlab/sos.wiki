@@ -42,14 +42,14 @@ Out[5]: dict_keys(['a'])
 
 You can get the keys of the dictionary easier using
 
-```
+```python
 In [6]: %sosdict keys
 Out[6]: {'a'}
 ```
 
 If after a while you would like to reset the dictionary and run a SoS script from fresh, you can reset the dictionary using option `reset`
 
-```
+```python
 In [7]: sosdict reset
 
 In [8]: sosdict
@@ -58,7 +58,7 @@ Out[8]: {}
 
 The SoS dictionary actually contains other items such as all the SoS actions and functions. If you would like to see all of them, use option `all`. For example,
 
-```
+```python
 In [9]: sosdict keys all
 Out[9]: dict_keys(['sos_run', 'bash', 'interpolate', 'sos_syntax', 'signature', 'R', 'check_R_library', 'docker_commit', 'Rmarkdown', 'check_command', 'utils', 'python', 'report', 'sh', 'logger', 'get_output', 'warn_if', 'python3', 'sos_step', 'node', 'ruby', 'tcsh', 'sos_script', 'execute_script', 'csh', 'run', 'pattern', 'sos_eval', 'perl', 'pandoc', 'JavaScript', 'actions', 'expand_pattern', 'SoS_Script', 'docker_build', 'SoS_Action', '__interactive__', 'SOS_FULL_VERSION', 'fail_if', 'zsh', 'download', '__builtins__', 'sos_executor'])
 ```
@@ -124,7 +124,7 @@ Here SoS executes the script but complains that a readonly variable `rep` is cha
 
 You will soon notice a problem with the cell magic `%%sos` in that it does not accept blank new lines, which is problematic for large piece of code. In this case, you can use line magic `%sospaste` to read the content directly from clipboard. Using the same example, you can select the text (with newline), and run
 
-```
+```python
 In [5]: sospaste --rep 4
 resource   = '~/resources'
 ref_genome = '${resource}/hg19'
@@ -162,7 +162,7 @@ python:
 
 To check the global definition, you can copy and paste the definitions to ipython as
 
-```
+```python
 In [1]: %%sos
    ...: resource   = '~/resources'
    ...: ref_genome = '${resource}/hg19'
@@ -172,7 +172,7 @@ In [1]: %%sos
 
 The statements are executed and you can check the result using
 
-```
+```python
 In [2]: sos ref_genome
 Out[2]: '~/resources/hg19'
 ```
@@ -195,7 +195,7 @@ Out[4]: 5
 
 We can see the default parameter is passed. If you want, you can set the parameter to 10,
 
-```
+```python
 In [5]: sospaste --rep 10
 resource   = '~/resources'
 ref_genome = '${resource}/hg19'
