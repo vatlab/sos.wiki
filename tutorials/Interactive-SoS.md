@@ -18,7 +18,7 @@ c.InteractiveShellApp.extensions = [
 
 ### Magic `sos`
 
-```ipython
+```python
 $ ipython
 Python 3.5.1 |Anaconda 4.0.0 (x86_64)| (default, Dec  7 2015, 11:24:55) 
 Type "copyright", "credits" or "license" for more information.
@@ -37,7 +37,7 @@ Out[4]: 'a + 100 = 200'
 
 Here `sos` is a ipython magic that execute the following SoS (python) expression or statement in SoS namespace. You can also use the full line version `%sos` and cell version `%%sos` as
 
-```ipython
+```python
 In [5]: %%sos path = ['a.txt', 'b.txt']
    ...: print('${path}')
    ...:
@@ -52,7 +52,7 @@ Out[7]: 'a.txt b.txt'
 
 You can get hold of SoS dict using magic `%sosdict`
 
-```ipython
+```python
 In [9]: d = %sosdict
 
 In [10]: d.keys()
@@ -72,7 +72,7 @@ b = '${a*5}'
 
 selected, I can in ipython do
 
-```ipython
+```python
 In [11]: sospaste
 
 In [12]: sos b
