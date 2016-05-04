@@ -13,8 +13,8 @@ This documentation is under development.
 
 Let us starts with the basic. When you start an `ipython` interactive shell through `ipython` command or [ipython/Jupyter notebook](https://ipython.org/notebook.html), you are give a cell that you can enter python expression or statements, or iPython magic. There are two kinds of magics
 
-* line magic that starts with `%` or starts at the beginning of line without `%` if `automagic` is set (default). Line magic takes the words after it as parameter.
-* cell magic that starts with `%%` that takes both the words and lines after the magic word.
+* **Line magic** that starts with `%` or starts at the beginning of line without `%` if `automagic` is set to `True` (default). Line magic takes the words after it as parameter.
+* **Cell magic** that starts with `%%` that takes both the words and lines after the magic word.
 
 If the `sos_magic` extension is loaded, it already has a SoS dictionary. You can get the dictionary using line magic `%sosdict`, for example
 
@@ -60,7 +60,13 @@ The SoS dictionary actually contains other items such as all the SoS actions and
 
 ```python
 In [9]: sosdict keys all
-Out[9]: dict_keys(['sos_run', 'bash', 'interpolate', 'sos_syntax', 'signature', 'R', 'check_R_library', 'docker_commit', 'Rmarkdown', 'check_command', 'utils', 'python', 'report', 'sh', 'logger', 'get_output', 'warn_if', 'python3', 'sos_step', 'node', 'ruby', 'tcsh', 'sos_script', 'execute_script', 'csh', 'run', 'pattern', 'sos_eval', 'perl', 'pandoc', 'JavaScript', 'actions', 'expand_pattern', 'SoS_Script', 'docker_build', 'SoS_Action', '__interactive__', 'SOS_FULL_VERSION', 'fail_if', 'zsh', 'download', '__builtins__', 'sos_executor'])
+Out[9]: dict_keys(['sos_run', 'bash', 'interpolate', 'sos_syntax', 'signature', 'R',
+'check_R_library', 'docker_commit', 'Rmarkdown', 'check_command', 'utils', 'python',
+'report', 'sh', 'logger', 'get_output', 'warn_if', 'python3', 'sos_step', 'node', 
+'ruby', 'tcsh', 'sos_script', 'execute_script', 'csh', 'run', 'pattern', 'sos_eval',
+'perl', 'pandoc', 'JavaScript', 'actions', 'expand_pattern', 'SoS_Script', 
+'docker_build', 'SoS_Action', '__interactive__', 'SOS_FULL_VERSION', 'fail_if',
+'zsh', 'download', '__builtins__', 'sos_executor'])
 ```
 
 ### Magic `sos`
