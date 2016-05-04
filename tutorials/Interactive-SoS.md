@@ -9,14 +9,14 @@ This documentation is under development.
 
 ## SoS ipython magics
 
-### Magic `sosdict`
+### Magic `%sosdict`
 
 Let us starts with the basic. When you start an `ipython` interactive shell through `ipython` command or [ipython/Jupyter notebook](https://ipython.org/notebook.html), you are give a cell that you can enter python expression or statements, or iPython magic. There are two kinds of magics
 
-* line magic that starts with `%` or starts at the beginning of line without `%` if `automagic` is set. Line magic takes the words after it as parameter.
+* line magic that starts with `%` or starts at the beginning of line without `%` if `automagic` is set (default). Line magic takes the words after it as parameter.
 * cell magic that starts with `%%` that takes both the words and lines after the magic word.
 
-If the `sos_magic` extension is loaded, it already has a SoS dictionary. You can get the dictionary using line magic `sosdict`, for example
+If the `sos_magic` extension is loaded, it already has a SoS dictionary. You can get the dictionary using line magic `%sosdict`, for example
 
 ```python
 In [1]: sosdict
@@ -84,12 +84,12 @@ If you would like to execute multi-line SoS statements or scripts, you will need
 
 ```python
 In [9]: %%sos
-print('Filenames are ${b}')
-print('First file is ${b[0]}')
+run:
+    echo "something"
    ....: 
-Filenames are file1.txt file2.txt
-First file is file1.txt
+something
 ```
+runs a shell script within iPython. Similarly, you can run arbitrary shell, R, perl, python code in ipython/SoS, with string interpolation.
 
 You can also input one or more SoS steps and run the workflow
 
