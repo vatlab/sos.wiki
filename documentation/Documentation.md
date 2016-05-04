@@ -304,7 +304,9 @@ Python functions, classes, variables can be defined or imported (using Python `i
 In addition to user-defined global variables, SoS defines the following variables before any variables are defined
 
 * **`SOS_VERSION`**: version of SoS command.
-* **`CONFIG`**: A dictionary of configurations specified by the global sos configuration file (`~/.sos/config.json`), local configuration file (`~/.sos/config.json`) and command line option `-c config_file`. The configuration files should be in the format of [`YAML`](http://yaml.org/) or its subset format ['JSON'](http://json-schema.org/implementations.html). Inside SoS script you can access these variables via, for example, either `CONFIG['gatk_path']` or `CONFIG.gatk_path`.
+* **`CONFIG`**: A dictionary of configurations specified by the global sos configuration file (`~/.sos/config.yaml`), local configuration file (`~/.sos/config.yaml`) and command line option `-c config_file`. The configuration files should be in the format of [`YAML`](http://yaml.org/) or its subset format ['JSON'](http://json-schema.org/implementations.html). Inside SoS script you can access these variables via, for example, either `CONFIG['gatk_path']` or `CONFIG.gatk_path`.
+* **`run_mode`**: A string indicating the run mode in which the script is executed, can be `dryrun`, `prepare` or `run`. Because the script and therefore all Python statements in the script will be executed in all three modes, this variable allows the execution of some statement only in selected modes.
+
 
 ## Command line options
 
@@ -338,7 +340,7 @@ defines a variable `sample_name` with default value `[]`. And
 gatk_path=CONFIG['gatk_path']
 ```
 
-uses `gatk_path` from a YAML/JSON-based configuration file (specified from command line using option `-c`) as default value. You can set default value for `CONFIG` inside SoS script via:
+uses `gatk_path` from a YAML-based configuration file (specified from command line using option `-c`) as default value. You can set default value for `CONFIG` inside SoS script via:
 
 ```python
 # path to gatk
@@ -807,7 +809,7 @@ passes only files with the first line starting with string `##fileformat=VCF4.1`
 
 #### Option `group_by`
 
-SoS by default passes all input files to step process as a single list. Option `group_by` pass input files in groups, each time with a subset of input files named `_input`. SoS allows you to group input by individual file (`single`), `pairs`, `pairwise`, and `combinations`. For example, with the following sos script
+SoS by default passes all input files to step process as a single list. Option `group_by` pass input files in groups, each time with a subset of input files named `_input`. SoS allows you to group input by `single` (individual file), `pairs` (match first half of files with the second half),  `combinations` (all unordered combinations of 2-sets), `pairwise` (all adjacent 2-sets), or chunks of size `N` (integer `group_by=3` or string `group_by='4'`). For example, with the following sos script
 
 ```
 [parameters]
@@ -823,29 +825,29 @@ print('${_index}: ${_input}')
 The output of commands are
 
 ```
-$ sos dryrun test.sos  -v0
+$ sos dryrun test.sos  -d -v0
 group_by=all
 0: file1 file2 file3 file4
 
-$ sos dryrun test.sos --group 'single' -v0
+$ sos dryrun test.sos --group 'single' -d -v0
 group_by=single
 0: file1
 1: file2
 2: file3
 3: file4
 
-$ sos dryrun test.sos --group 'pairwise' -v0
+$ sos dryrun test.sos --group 'pairwise' -d -v0
 group_by=pairwise
 0: file1 file2
 1: file2 file3
 2: file3 file4
 
-$ sos dryrun test.sos --group 'pairs' -v0
+$ sos dryrun test.sos --group 'pairs' -d -v0
 group_by=pairs
 0: file1 file3
 1: file2 file4
 
-$ sos dryrun test.sos --group 'combinations' -v0
+$ sos dryrun test.sos --group 'combinations' -d -v0
 group_by=combinations
 0: file1 file2
 1: file1 file3
@@ -853,7 +855,20 @@ group_by=combinations
 3: file2 file3
 4: file2 file4
 5: file3 file4
+
+$ sos dryrun test.sos --group 1 -d -v0
+group_by=1
+0: file1
+1: file2
+2: file3
+3: file4
+
+$ sos dryrun test.sos --group 2 -d -v0
+group_by=2
+0: file1 file2
+1: file3 file4
 ```
+Here we are running the script in dryrun mode to avoid "file not found" errors for input files.
 
 Obviously, the output of the `pairs` cases depends on the order of files. If you need to pair files in any particular order, you can control it in input. For example
 
@@ -1422,7 +1437,31 @@ in different `run_mode`. For example,
 * Most SoS actions return 0 directly in `dryrun` mode.
 * Some SoS actions such as `check_command` work in both `run` and `dryrun` mode so that you can check if you script can be executed by running it in dryrun mode.
 
-Because SoS executes all step processes in dryrun mode for the planning of large workflows, **it is important to enclose data processing steps in SoS actions**. Otherwise these python statement might be executed multiple times.
+Because SoS executes all step processes in `dryrun` and `prepare` mode for the planning of large workflows, **it is important to enclose data processing steps in SoS actions or execute conditionally (with `if run_mode == 'run'`)**. For example, running script
+
+```
+[0]
+import time
+time.sleep(5)
+```
+
+with command `sos run` will sleep for 15 seconds instead of 5 seconds because the `sleep` function will be called in dryrun, prepare, and run mode. To fix this, you can either put the function in an action
+
+```
+[0]
+python:
+   import time
+   time.sleep(5)
+```
+
+or use `run_mode` condition
+
+```
+[0]
+if run_mode == 'run':
+    import time
+    time.sleep(5)
+```
 
 It is easy to define your own actions. All you need to do is to define a function and decorate it with a `SoS_Action` decorator. For example
 
@@ -1470,7 +1509,7 @@ The workflow can be defined in the current script, or in other SoS scripts, in w
 sos_run('A+B', source="AB.sos")
 ```
 
-defines a nested workflow with workflow `A` and/or `B` defined in `AB.sos`. The nested workflow is a combination of two workflows `A` and `B` with their own parameters sections. SoS searches the specified files in the current working directory, the directory of the master script, and a search path specified by variable `sos_path` defined in the SoS global (`~/.sos/config.json`) or local (`.sos/config.json`) configuration files, and will produce an error if no file can be found.
+defines a nested workflow with workflow `A` and/or `B` defined in `AB.sos`. The nested workflow is a combination of two workflows `A` and `B` with their own parameters sections. SoS searches the specified files in the current working directory, the directory of the master script, and a search path specified by variable `sos_path` defined in the SoS global (`~/.sos/config.yaml`) or local (`.sos/config.yaml`) configuration files, and will produce an error if no file can be found.
 
 #### Action `run`, `bash`, `sh`, `csh`, `tcsh`, `zsh`
 
@@ -1827,13 +1866,13 @@ that paradigm.
 
 ### `dryrun`, `prepare`, and `run` mode
 
-A sos script will be by default executed three times, in `dryrun`, `prepare` and `run` modes. Besically,
+**A sos script will be by default executed three times**, in `dryrun`, `prepare` and `run` modes. Basically,
 
 * The `dryrun` mode will check syntax errors of the script and execute actions that are executable in `dryrun` mode (e.g. actions such as `check_command` to check the existence of commands). 
 * The `prepare` mode will prepare the execution of the script by, for example, downloading required resources and execute actions that are executable in `prepare` mode (e.g. action `download` to download required resources).
 * The `run` mode will execute all steps.
 
-Syntax and basic execution errors are collected in `dryrun` and `prepare` mode to be reported altogether, whereas other runtime errors will terminate the execution of script in `run` mode. In addition, **all expressions and statements will be terminated after 5 seconds in `dryrun` mode** so all time-consuming actions should be executed only in `run` mode. If you are on a particularly slow machine, you can relax this by setting an option `sos_dryrun_timeout` in `~/.sos/config.json` (see section [configuration file](#configuration-file) for details.
+Syntax and basic execution errors are collected in `dryrun` and `prepare` mode to be reported altogether, whereas other runtime errors will terminate the execution of script in `run` mode. In addition, **all expressions and statements will be terminated after 5 seconds in `dryrun` mode** so all time-consuming actions should be executed only in `run` mode. If you are on a particularly slow machine, you can relax this by setting an option `sos_dryrun_timeout` in `~/.sos/config.yaml` (see section [configuration file](#configuration-file) for details.
 
 For example, with the following (incomplete) script
 
@@ -1857,8 +1896,8 @@ run:
 ```
 
 Running this script will
-* execute the script in `dryrun` mode to check the existence of commands `fastqc` and `tophat` and terminate if any of the commands does not exist.
-* execute the script in `prepare` mode to execute `download` action to download hg19 reference genome and pull the `ubuntu` docker image.
+* execute the script in `dryrun` mode to check the existence of commands `fastqc` and `tophat` and terminate if any of the commands does not exist. It also checks command `/bin/bash` for action `run`.
+* execute the script in `prepare` mode to execute `download` action to download hg19 reference genome and pull the `ubuntu` docker image. This step will also check the syntax of scripts and give warning messages if syntax errors are found.
 * execute the script in `run` mode to execute all steps.
 
 You can execute a script in different mode using different subcommands
@@ -1889,7 +1928,7 @@ sos-runner script
 
 ### Configuration file
 
-SoS reads a global (`~/.sos/config.json`) and a local (`.sos/config.json`) configuration files before executing any SoS script. The content of these files are available in the `CONFIG` variable. 
+SoS reads a global (`~/.sos/config.yaml`) and a local (`.sos/config.yaml`) configuration files before executing any SoS script. The content of these files are available in the `CONFIG` variable. 
 
 SoS currently support the following configuration variables
 
