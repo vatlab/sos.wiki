@@ -9,7 +9,7 @@ This documentation is under development.
 
 ## SoS ipython magics
 
-### Magic `%sosdict`
+### Magic `sosdict`
 
 Let us starts with the basic. When you start an `ipython` interactive shell through `ipython` command or [ipython/Jupyter notebook](https://ipython.org/notebook.html), you are give a cell that you can enter python expression or statements, or iPython magic. There are two kinds of magics
 
@@ -71,7 +71,7 @@ Out[9]: dict_keys(['sos_run', 'bash', 'interpolate', 'sos_syntax', 'signature', 
 
 ### Magic `sos`
 
-Magic `sos` can be either a line magic or cell magic. Using `sos` as a line magic, it simply execute the SoS (python) expression or statement in SoS. For example,
+Magic `sos` can be either a line magic or cell magic. Using `sos` as a line magic, it simply executes the SoS (python) expression or statement in SoS. For example,
 
 
 ```python
@@ -109,7 +109,7 @@ In [10]: %%sos
 
 ```
 
-Here a SoS script with a parameter section is executed, but without parameter. The `%%sos` cell magic allows you to pass command line arguments after the magic, for example,
+Here a SoS script with a parameter section is executed, but without parameter. The `%%sos` cell magic allows you to pass command line arguments after `%%sos`, for example,
 
 ```python
 In [11]: %%sos --rep 3
@@ -142,7 +142,7 @@ rep = 5
 WARNING: readonly variable rep is changed from 3 to 4
 ```
 
-This is the most convenient way to execute pieces of SoS script in iPython and will be use most often.
+This is the most convenient way to execute pieces of SoS script in iPython and is used most frequently.
 
 ### A complete example
 
@@ -216,10 +216,10 @@ In [6]: sos rep
 Out[6]: 10
 ```
 
-Now, let us continue, you select the next step and see a big block of errors 
+Now, let us continue, select the next step, run `sospaste` and ....  a big block of errors! 
 
 ```python
-In [7]: sosrunpaste 
+In [7]: sospaste 
 
 [1]
 print(rep)
@@ -265,10 +265,10 @@ print('sleep {} seconds.'.format(_seq))
 time.sleep(_seq)
 ```
 
-And you realize that `_seq` is not defined and we will need to use `${_rep}` for string interpolation. You make some changes to the script and run
+The error seems to be obvious, we need to use `${_rep}` for the value to be passed through string interpolation. Let us make some changes to the script, selct and run `sospaste` again:
 
 ```python
-In [9]: sosrunpaste -p
+In [9]: sospaste -p
 [1]
 print(rep)
 seq = range(rep)
@@ -284,10 +284,10 @@ python:
 10
 ```
 
-Here we run the script in preparation mode (`-p`), which checks the syntax of the python script but does not really run it. To run the step, 
+This time we run the script in preparation mode (`-p`), which checks the syntax of the python script but does not really run it. To run the step, execute `sospaste` again without option
 
 ```python
-In [10]: sosrunpaste
+In [10]: sospaste
 
 [1]
 print(rep)
