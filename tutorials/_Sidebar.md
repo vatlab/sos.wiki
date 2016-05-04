@@ -9,11 +9,11 @@
 
 **Interactive Sos**
 - [Setting up ipython](Interactive-SoS#setting-up-ipython)
-- [Start ipython and try](Interactive-SoS#start-ipython-and-try)
+- [SoS ipython magics](Interactive-SoS#sos-ipython-magics)
     - [Magic `sos`](Interactive-SoS#magic-sos)
     - [Magic `sosdict`](Interactive-SoS#magic-sosdict)
     - [Magic `sospaste`](Interactive-SoS#magic-sospaste)
-    - [Execute SoS steps and workflows](Interactive-SoS#execute-sos-steps-and-workflows)
+    - [Magic `sosrun`, `sosrunpaste`, and `sosreset`](Interactive-SoS#magic-sosrun-sosrunpaste-and-sosreset)
 
 **Quick Start**
 - [Organize your scripts as a SoS script](Quick-Start#organize-your-scripts-as-a-sos-script)
