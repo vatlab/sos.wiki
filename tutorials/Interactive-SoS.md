@@ -23,20 +23,18 @@ $ ipython --no-banner
 
 In [1]: sos a = 100
 
-In [4]: sos 'a + 100 = ${a+100}'
-Out[4]: 'a + 100 = 200'
+In [2]: sos 'a + 100 = ${a+100}'
+Out[2]: 'a + 100 = 200'
 ```
 
 Here `sos` is a ipython magic that execute the following SoS (python) expression or statement in SoS namespace. You can also use the full line version `%sos` and cell version `%%sos` as
 
 ```python
-In [5]: %%sos path = ['a.txt', 'b.txt']
-   ...: print('${path}')
-   ...:
-
-
-In [7]: %sos '${path}'
-Out[7]: 'a.txt b.txt'
+In [3]: %%sos
+   ...: path=['a.txt', 'b.txt']
+   ...: print('${path!r,}')
+   ...: 
+'a.txt','b.txt'
 ```
 
 
@@ -45,10 +43,10 @@ Out[7]: 'a.txt b.txt'
 You can get hold of SoS dict using magic `%sosdict`
 
 ```python
-In [9]: d = %sosdict
+In [4]: d = %sosdict
 
-In [10]: d.keys()
-Out[10]: dict_keys(['SOS_FULL_VERSION', 'SoS_Script', 'SoS_Action', 'python', 'actions', 'python3', 'report', 'pandoc', 'sh', 'bash', 'sos_script', 'Rmarkdown', 'path', 'check_R_library', 'interpolate', 'sos_step', 'download', 'sos_executor', 'utils', 'node', 'JavaScript', 'run', 'docker_build', 'warn_if', 'tcsh', 'sos_syntax', 'zsh', 'logger', 'expand_pattern', 'docker_commit', '__builtins__', 'perl', 'sos_run', 'a', 'fail_if', 'ruby', 'get_output', 'R', 'signature', 'csh', 'execute_script', 'pattern', 'b', 'check_command', 'sos_eval'])
+In [5]: d.keys()
+Out[5]: dict_keys(['python', 'SOS_FULL_VERSION', 'SoS_Action', 'tcsh', 'sos_step', 'execute_script', 'interpolate', 'SoS_Script', 'pandoc', 'get_output', 'download', 'utils', 'Rmarkdown', 'pattern', 'warn_if', 'R', 'bash', 'run', 'JavaScript', 'csh', 'signature', 'check_R_library', 'sh', 'ruby', 'path', 'logger', 'python3', 'sos_script', 'report', 'fail_if', 'node', 'expand_pattern', 'a', 'sos_executor', 'sos_eval', 'actions', 'zsh', 'sos_run', 'docker_build', 'docker_commit', 'perl', 'sos_syntax', 'check_command'])
 ```
 
 ### Magic `sospaste`
@@ -65,13 +63,12 @@ b = '${a*5}'
 selected, I can in ipython do
 
 ```python
-In [11]: sospaste
+In [6]: sospaste
 
-In [12]: sos b
-Out[12]: '100100100100100'
+In [7]: sos b
+Out[7]: '100100100100100'
 
 ```
 
 ### Execute SoS steps and workflows
-
 
