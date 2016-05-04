@@ -70,7 +70,7 @@ Out[7]: '100100100100100'
 
 ```
 
-### Execute SoS steps and workflows (magic `sosrun`, `sosrunpaste`, and `sosreset`)
+### Magic `sosrun`, `sosrunpaste`, and `sosreset`
 
 Now you are working on a script and would like to run it interactively to debug it. Suppose the script is
 
