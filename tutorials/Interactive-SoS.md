@@ -7,7 +7,7 @@ This documentation is under development.
 * Copy `misc/sos_magic.py` to `~/.ipython/extensions/`
 * Edit `~/.ipython/profile_default/ipython_config.py` and add `sos_magic` to `c.InteractiveShellApp.extensions`
 
-```
+```python
 c.InteractiveShellApp.extensions = [
     'autoreload',
     'sos_magic'
@@ -18,7 +18,7 @@ c.InteractiveShellApp.extensions = [
 
 ### Magic `sos`
 
-```
+```ipython
 $ ipython
 Python 3.5.1 |Anaconda 4.0.0 (x86_64)| (default, Dec  7 2015, 11:24:55) 
 Type "copyright", "credits" or "license" for more information.
@@ -37,7 +37,7 @@ Out[4]: 'a + 100 = 200'
 
 Here `sos` is a ipython magic that execute the following SoS (python) expression or statement in SoS namespace. You can also use the full line version `%sos` and cell version `%%sos` as
 
-```
+```ipython
 In [5]: %%sos path = ['a.txt', 'b.txt']
    ...: print('${path}')
    ...:
@@ -52,7 +52,7 @@ Out[7]: 'a.txt b.txt'
 
 You can get hold of SoS dict using magic `%sosdict`
 
-```
+```ipython
 In [9]: d = %sosdict
 
 In [10]: d.keys()
@@ -65,14 +65,14 @@ If you have some text copied to the clipboad, you can execute using magic `%sosp
 
 For example, if I have the following text
 
-```
+```python
 a  = '100'
 b = '${a*5}'
 ```
 
 selected, I can in ipython do
 
-```
+```ipython
 In [11]: sospaste
 
 In [12]: sos b
