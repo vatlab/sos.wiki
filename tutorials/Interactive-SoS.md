@@ -5,14 +5,7 @@ This documentation is under development.
 * Install ipython
 * Get a copy of `misc/sos_magic.py` from [github](https://github.com/BoPeng/SOS/blob/master/misc/sos_magic.py) or your local SoS clone.
 * Copy `misc/sos_magic.py` to `~/.ipython/extensions/`
-* Edit `~/.ipython/profile_default/ipython_config.py` and add `sos_magic` to `c.InteractiveShellApp.extensions`
-
-```python
-c.InteractiveShellApp.extensions = [
-    'autoreload',
-    'sos_magic'
-]
-```
+* Load the extension using command `%load_ext sos_magic` after ipython starts. It is highly recommended that you edit `~/.ipython/profile_default/ipython_config.py` and add `sos_magic` to `c.InteractiveShellApp.extensions` so that the extension is loaded automatically. 
 
 ## SoS ipython magics
 
