@@ -14,7 +14,7 @@ c.InteractiveShellApp.extensions = [
 ]
 ```
 
-## Start ipython and try
+## SoS ipython magics
 
 ### Magic `sos`
 
