@@ -42,7 +42,7 @@ to get detailed description of a particular subcommand.
 
 ```
 $ sos run -h
-usage: sos run [-h] [-j JOBS] [-c CONFIG_FILE] [-d] [-p] [-r] [-f]
+usage: sos run [-h] [-j JOBS] [-c CONFIG_FILE] [-i] [-p] [-r] [-f]
                [-v {0,1,2,3,4}]
                SCRIPT [WORKFLOW]
 
@@ -87,7 +87,7 @@ Run mode options:
   you to check the script or download resources without actually running the
   workflow.
 
-  -d                    Execute the workflow in inspect mode in which step
+  -i                    Execute the workflow in inspect mode in which step
                         processes are executed normally but with most SoS
                         actions return directly. SoS also produces diagnoistic
                         warning messages in this mode.
@@ -115,8 +115,7 @@ sos run myscript                 # run default workflow defined in myscript
 sos run myscript align           # run workflow align defined in myscript
 sos run myscript align+call      # run a combined workflow align+call
 sos run myscript align -h        # help message for the align workflow defined in myscript
-sos run -d myscript align        # run align workflow in inspect mode 
-sos run -dpr myscript            # run a workflow in inspect, prepare and then run mode 
+sos run -i myscript align        # run align workflow in inspect mode 
 ```
 
 The list of acceptable workflow options for `script` can be displayed using command
@@ -125,7 +124,7 @@ The list of acceptable workflow options for `script` can be displayed using comm
 sos show script
 ```
 
-#### Run modes (option `-d`, `-p`, and `-f`)
+#### Run modes (option `-i`, `-p`, and `-f`)
 
 Please refer to [documentation](Documentation#inspect-prepare-and-run-mode) for details on executing a SoS script in `inspect`, `prepare` and `run` mode.
 
@@ -163,7 +162,7 @@ In this way, users have the freedom to use the default value, define a value in 
 
 ### subcommand `inspect`
 
-This command execute the script in inspect mode. It is alias to command `sos run -d`.
+This command execute the script in inspect mode. It is alias to command `sos run -i`.
 
 ### subcommand `prepare`
 

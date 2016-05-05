@@ -825,29 +825,29 @@ print('${_index}: ${_input}')
 The output of commands are
 
 ```
-$ sos inspect test.sos  -d -v0
+$ sos run test.sos  -i -v0
 group_by=all
 0: file1 file2 file3 file4
 
-$ sos inspect test.sos --group 'single' -d -v0
+$ sos run test.sos --group 'single' -i -v0
 group_by=single
 0: file1
 1: file2
 2: file3
 3: file4
 
-$ sos inspect test.sos --group 'pairwise' -d -v0
+$ sos run test.sos --group 'pairwise' -i -v0
 group_by=pairwise
 0: file1 file2
 1: file2 file3
 2: file3 file4
 
-$ sos inspect test.sos --group 'pairs' -d -v0
+$ sos run test.sos --group 'pairs' -i -v0
 group_by=pairs
 0: file1 file3
 1: file2 file4
 
-$ sos inspect test.sos --group 'combinations' -d -v0
+$ sos run test.sos --group 'combinations' -i -v0
 group_by=combinations
 0: file1 file2
 1: file1 file3
@@ -856,14 +856,14 @@ group_by=combinations
 4: file2 file4
 5: file3 file4
 
-$ sos inspect test.sos --group 1 -d -v0
+$ sos run test.sos --group 1 -i -v0
 group_by=1
 0: file1
 1: file2
 2: file3
 3: file4
 
-$ sos inspect test.sos --group 2 -d -v0
+$ sos run test.sos --group 2 -i -v0
 group_by=2
 0: file1 file2
 1: file3 file4
@@ -898,7 +898,7 @@ print('${_index}: ${_input} ${_method}')
 will repeat the step with each item of variable `method`
 
 ```
-$ sos inspect test.sos -v0
+$ sos run test.sos -v0
 0: file1 file2 m1
 1: file1 file2 m2
 ```
@@ -918,7 +918,7 @@ print('${_index}: _input=${_input} _method=${_method}, _pars=${_pars}')
 would produce
 
 ```
-$ sos inspect test.sos -v0
+$ sos run test.sos -v0
 0: _input=file1 file2 _method=m1, _pars=1
 1: _input=file1 file2 _method=m2, _pars=1
 2: _input=file1 file2 _method=m1, _pars=2
@@ -939,7 +939,7 @@ print('${_index}: _input=${_input} _method=${_method}, _pars=${_pars}')
 would produce
 
 ```
-$ sos inspect test.sos -v0
+$ sos run test.sos -v0
 0: _input=file1 file2 _method=m1, _pars=1
 1: _input=file1 file2 _method=m2, _pars=2
 ```
@@ -962,7 +962,7 @@ print('${_index}: _input=${_input} _mutated=${_mutated}, _sample_name=${_sample_
 Output:
 
 ```
-$ sos inspect test.sos -v0
+$ sos run test.sos -v0
 0: _input=case/A1.bam ctrl/A1.bam _mutated=case ctrl, _sample_name=A1 A1
 1: _input=case/A2.bam ctrl/A2.bam _mutated=case ctrl, _sample_name=A2 A2
 ```
@@ -1720,7 +1720,7 @@ check_command('tophat')
 run('tophat ...')
 ```
 
-Command 'sos run script -d' would check the existence of command `tophat` without actually running
+Command 'sos run script -i' would check the existence of command `tophat` without actually running
 the `tophat ...` command.
 
 Action `check_command(cmd, pattern)` execute specified `cmd` and searches specified pattern in its output. `pattern`  should be one or a list of python regular expressions (see [Python re module](https://docs.python.org/2/library/re.html), especially the `search` function for details). It raises an exception if the output does not match any of the patterns. This function is usually used to check the version of commands.
@@ -1911,7 +1911,7 @@ or using options of the `run` subcommand
 
 ```bash
 # inspect mode only
-sos run -d script   
+sos run -i script   
 # inspect and prepare mode only
 sos run -p script
 # inspect prepare and run mode (default)
@@ -1921,7 +1921,7 @@ sos run script
 or using the `sos-runner` command
 
 ```bash
-sos-runner -d script   
+sos-runner -i script   
 sos-runner -p script
 sos-runner script
 ```
