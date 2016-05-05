@@ -77,7 +77,7 @@
 **User Interface**
 - [Command `sos`](User-Interface#command-sos)
     - [subcommand `run`](User-Interface#subcommand-run)
-        - [Run modes (option `-d`, `-p`, and `-f`)](User-Interface#run-modes-option-d-p-and-f)
+        - [Run modes (option `-i`, `-p`, and `-f`)](User-Interface#run-modes-option-i-p-and-f)
         - [Use of configuration file (option `-c`)](User-Interface#use-of-configuration-file-option-c)
     - [subcommand `inspect`](User-Interface#subcommand-inspect)
     - [subcommand `prepare`](User-Interface#subcommand-prepare)
