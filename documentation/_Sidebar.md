@@ -70,7 +70,7 @@
     - [SoS `logger` object](Documentation#sos-logger-object)
 - [Auxiliary workflow steps (Not implemented)](Documentation#auxiliary-workflow-steps-not-implemented)
 - [Execution of workflows](Documentation#execution-of-workflows)
-    - [`dryrun`, `prepare`, and `run` mode](Documentation#dryrun-prepare-and-run-mode)
+    - [`inspect`, `prepare`, and `run` mode](Documentation#inspect-prepare-and-run-mode)
     - [Configuration file](Documentation#configuration-file)
     - [Parallel execution](Documentation#parallel-execution)
 
@@ -79,7 +79,7 @@
     - [subcommand `run`](User-Interface#subcommand-run)
         - [Run modes (option `-d`, `-p`, and `-f`)](User-Interface#run-modes-option-d-p-and-f)
         - [Use of configuration file (option `-c`)](User-Interface#use-of-configuration-file-option-c)
-    - [subcommand `dryrun`](User-Interface#subcommand-dryrun)
+    - [subcommand `inspect`](User-Interface#subcommand-inspect)
     - [subcommand `prepare`](User-Interface#subcommand-prepare)
     - [subcommand `show`](User-Interface#subcommand-show)
     - [subcommand `config`](User-Interface#subcommand-config)

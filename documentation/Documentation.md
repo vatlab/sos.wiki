@@ -12,7 +12,7 @@ Specification of SoS format version 1.0.
 * **Step dependencies**: Specifies the files that are required by the step.
 * **Step process**: The process that a step executes to complete specified work, specified as one or more Python statements. 
 * **Task**: Part or all step process that will be executed and monitored outside of SoS. These are usually resource intensive jobs that will take long time to complete. 
-* **Action**: SoS or user-defined Python functions. They differ from regular Python functions in that they may behave differently in different running mode of SoS (e.g. ignore when executed in dryrun mode).
+* **Action**: SoS or user-defined Python functions. They differ from regular Python functions in that they may behave differently in different running mode of SoS (e.g. ignore when executed in inspect mode).
 
 The SoS syntax obeys the following grammar, given in extended Backus-Naur form (EBNF):
 
@@ -305,7 +305,7 @@ In addition to user-defined global variables, SoS defines the following variable
 
 * **`SOS_VERSION`**: version of SoS command.
 * **`CONFIG`**: A dictionary of configurations specified by the global sos configuration file (`~/.sos/config.yaml`), local configuration file (`~/.sos/config.yaml`) and command line option `-c config_file`. The configuration files should be in the format of [`YAML`](http://yaml.org/) or its subset format ['JSON'](http://json-schema.org/implementations.html). Inside SoS script you can access these variables via, for example, either `CONFIG['gatk_path']` or `CONFIG.gatk_path`.
-* **`run_mode`**: A string indicating the run mode in which the script is executed, can be `dryrun`, `prepare` or `run`. Because the script and therefore all Python statements in the script will be executed in all three modes, this variable allows the execution of some statement only in selected modes.
+* **`run_mode`**: A string indicating the run mode in which the script is executed, can be `inspect`, `prepare` or `run`. Because the script and therefore all Python statements in the script will be executed in all three modes, this variable allows the execution of some statement only in selected modes.
 
 
 ## Command line options
@@ -527,7 +527,7 @@ A_0 + B
 
 will execute parameters step of `A` (with command line arguments), step `0` of `A`, parameters step of `B` (with command line argument), and all steps of `B`. Command line arguments might be used multiple times and SoS is not be able to identify misspecified (and thus unused) arguments in this case.
 
-It is worth noting that combined workflow might work differently from when they are executed individually (e.g. default input of `B` is changed from empty to output of `A_0`), and it is up to the user to resolve conflicts between them (e.g. the same parameters with different types might be used in the workflows). Running a combined workflow in `dryrun` mode is always a good idea to test complex workflows.
+It is worth noting that combined workflow might work differently from when they are executed individually (e.g. default input of `B` is changed from empty to output of `A_0`), and it is up to the user to resolve conflicts between them (e.g. the same parameters with different types might be used in the workflows). Running a combined workflow in `inspect` mode is always a good idea to test complex workflows.
 
 ### Nested workflow
 
@@ -825,29 +825,29 @@ print('${_index}: ${_input}')
 The output of commands are
 
 ```
-$ sos dryrun test.sos  -d -v0
+$ sos inspect test.sos  -d -v0
 group_by=all
 0: file1 file2 file3 file4
 
-$ sos dryrun test.sos --group 'single' -d -v0
+$ sos inspect test.sos --group 'single' -d -v0
 group_by=single
 0: file1
 1: file2
 2: file3
 3: file4
 
-$ sos dryrun test.sos --group 'pairwise' -d -v0
+$ sos inspect test.sos --group 'pairwise' -d -v0
 group_by=pairwise
 0: file1 file2
 1: file2 file3
 2: file3 file4
 
-$ sos dryrun test.sos --group 'pairs' -d -v0
+$ sos inspect test.sos --group 'pairs' -d -v0
 group_by=pairs
 0: file1 file3
 1: file2 file4
 
-$ sos dryrun test.sos --group 'combinations' -d -v0
+$ sos inspect test.sos --group 'combinations' -d -v0
 group_by=combinations
 0: file1 file2
 1: file1 file3
@@ -856,19 +856,19 @@ group_by=combinations
 4: file2 file4
 5: file3 file4
 
-$ sos dryrun test.sos --group 1 -d -v0
+$ sos inspect test.sos --group 1 -d -v0
 group_by=1
 0: file1
 1: file2
 2: file3
 3: file4
 
-$ sos dryrun test.sos --group 2 -d -v0
+$ sos inspect test.sos --group 2 -d -v0
 group_by=2
 0: file1 file2
 1: file3 file4
 ```
-Here we are running the script in dryrun mode to avoid "file not found" errors for input files.
+Here we are running the script in inspect mode to avoid "file not found" errors for input files.
 
 Obviously, the output of the `pairs` cases depends on the order of files. If you need to pair files in any particular order, you can control it in input. For example
 
@@ -898,7 +898,7 @@ print('${_index}: ${_input} ${_method}')
 will repeat the step with each item of variable `method`
 
 ```
-$ sos dryrun test.sos -v0
+$ sos inspect test.sos -v0
 0: file1 file2 m1
 1: file1 file2 m2
 ```
@@ -918,7 +918,7 @@ print('${_index}: _input=${_input} _method=${_method}, _pars=${_pars}')
 would produce
 
 ```
-$ sos dryrun test.sos -v0
+$ sos inspect test.sos -v0
 0: _input=file1 file2 _method=m1, _pars=1
 1: _input=file1 file2 _method=m2, _pars=1
 2: _input=file1 file2 _method=m1, _pars=2
@@ -939,7 +939,7 @@ print('${_index}: _input=${_input} _method=${_method}, _pars=${_pars}')
 would produce
 
 ```
-$ sos dryrun test.sos -v0
+$ sos inspect test.sos -v0
 0: _input=file1 file2 _method=m1, _pars=1
 1: _input=file1 file2 _method=m2, _pars=2
 ```
@@ -962,7 +962,7 @@ print('${_index}: _input=${_input} _mutated=${_mutated}, _sample_name=${_sample_
 Output:
 
 ```
-$ sos dryrun test.sos -v0
+$ sos inspect test.sos -v0
 0: _input=case/A1.bam ctrl/A1.bam _mutated=case ctrl, _sample_name=A1 A1
 1: _input=case/A2.bam ctrl/A2.bam _mutated=case ctrl, _sample_name=A2 A2
 ```
@@ -1434,10 +1434,10 @@ Although arbitrary python functions can be used in SoS step process, SoS defines
 that can be used in a SoS script. The only difference between a SoS action and a regular Python function is that they can behave differently
 in different `run_mode`. For example,
 
-* Most SoS actions return 0 directly in `dryrun` mode.
-* Some SoS actions such as `check_command` work in both `run` and `dryrun` mode so that you can check if you script can be executed by running it in dryrun mode.
+* Most SoS actions return 0 directly in `inspect` mode.
+* Some SoS actions such as `check_command` work in both `run` and `inspect` mode so that you can check if you script can be executed by running it in inspect mode.
 
-Because SoS executes all step processes in `dryrun` and `prepare` mode for the planning of large workflows, **it is important to enclose data processing steps in SoS actions or execute conditionally (with `if run_mode == 'run'`)**. For example, running script
+Because SoS executes all step processes in `inspect` and `prepare` mode for the planning of large workflows, **it is important to enclose data processing steps in SoS actions or execute conditionally (with `if run_mode == 'run'`)**. For example, running script
 
 ```
 [0]
@@ -1445,7 +1445,7 @@ import time
 time.sleep(5)
 ```
 
-with command `sos run` will sleep for 15 seconds instead of 5 seconds because the `sleep` function will be called in dryrun, prepare, and run mode. To fix this, you can either put the function in an action
+with command `sos run` will sleep for 15 seconds instead of 5 seconds because the `sleep` function will be called in inspect, prepare, and run mode. To fix this, you can either put the function in an action
 
 ```
 [0]
@@ -1475,7 +1475,7 @@ def my_action(parameters):
 	return 1
 ```
 
-`run_mode='run'` can also be `run_mode=('dryrun', 'run')` or `run_mode='dryrun'` indicating in which mode the function will be executed (instead of returning 0 directly).
+`run_mode='run'` can also be `run_mode=('inspect', 'run')` or `run_mode='inspect'` indicating in which mode the function will be executed (instead of returning 0 directly).
 
 #### Action `sos_run`
 
@@ -1551,11 +1551,11 @@ with open(${input!r}) as data:
 
 composes a Python script for each input file and calls separate Python interpreters to execute them. Whereas
 the Python statement in the first example will always be executed, the statements in `python` will not be executed
-in `dryrun` mode.
+in `inspect` mode.
 
 #### Action `R` and `check_R_library`
 
-Action `R(script)` exexute the passed script using `Rscript` command. Action `check_R_library` accept an R library and optionally can check for required versions. If the libraries are not available, it will try to install it from [CRAN](https://cran.r-project.org/), [bioconductor](https://www.bioconductor.org/), or [github](https://github.com/). Github package name should be formatted as `repo/pkg`. Action `check_R_library` is available in both `run` and `dryrun` mode.
+Action `R(script)` exexute the passed script using `Rscript` command. Action `check_R_library` accept an R library and optionally can check for required versions. If the libraries are not available, it will try to install it from [CRAN](https://cran.r-project.org/), [bioconductor](https://www.bioconductor.org/), or [github](https://github.com/). Github package name should be formatted as `repo/pkg`. Action `check_R_library` is available in both `run` and `inspect` mode.
 
 For example, `check_R_library('edgeR')` will check and install (if necessary) `edgeR` from bioconductor. `check_R_library('stephens999/ashr')` will check and install `ashr` package from a github repository https://github.com/stephens999/ashr.
 
@@ -1710,7 +1710,7 @@ Action `pandoc` converts the report generated so far to another format. Paramete
 
 #### Action `check_command`
 
-Action `check_command(cmd, pattern)` check existence of command or the output of the command. This action works in both dyrun and run mode so it can be used to check the existence of command in dryrun mode.
+Action `check_command(cmd, pattern)` check existence of command or the output of the command. This action works in both dyrun and run mode so it can be used to check the existence of command in inspect mode.
 
 For example, if a script contains step
 
@@ -1752,7 +1752,7 @@ SoS exposes a few utility functions that can be helpful from time to time.
 
 ### Function `get_output`
 
-Function `get_output(cmd)` returns the output of command (decoded in `UTF-8`), which is a shortcut for `subprocess.check_output(cmd, shell=True).decode()`. It is worth noting that SoS kills any function call after 5 seconds in dryrun mode so you will need to put this function call inside a step process if it will take more than 5 seconds to execute.
+Function `get_output(cmd)` returns the output of command (decoded in `UTF-8`), which is a shortcut for `subprocess.check_output(cmd, shell=True).decode()`. It is worth noting that SoS kills any function call after 5 seconds in inspect mode so you will need to put this function call inside a step process if it will take more than 5 seconds to execute.
 
 ### Function `expand_pattern`
 
@@ -1864,15 +1864,15 @@ that paradigm.
 
 ## Execution of workflows
 
-### `dryrun`, `prepare`, and `run` mode
+### `inspect`, `prepare`, and `run` mode
 
-**A sos script will be by default executed three times**, in `dryrun`, `prepare` and `run` modes. Basically,
+**A sos script will be by default executed three times**, in `inspect`, `prepare` and `run` modes. Basically,
 
-* The `dryrun` mode will check syntax errors of the script and execute actions that are executable in `dryrun` mode (e.g. actions such as `check_command` to check the existence of commands). 
+* The `inspect` mode will check syntax errors of the script and execute actions that are executable in `inspect` mode (e.g. actions such as `check_command` to check the existence of commands). 
 * The `prepare` mode will prepare the execution of the script by, for example, downloading required resources and execute actions that are executable in `prepare` mode (e.g. action `download` to download required resources).
 * The `run` mode will execute all steps.
 
-Syntax and basic execution errors are collected in `dryrun` and `prepare` mode to be reported altogether, whereas other runtime errors will terminate the execution of script in `run` mode. In addition, **all expressions and statements will be terminated after 5 seconds in `dryrun` mode** so all time-consuming actions should be executed only in `run` mode. If you are on a particularly slow machine, you can relax this by setting an option `sos_dryrun_timeout` in `~/.sos/config.yaml` (see section [configuration file](#configuration-file) for details.
+Syntax and basic execution errors are collected in `inspect` and `prepare` mode to be reported altogether, whereas other runtime errors will terminate the execution of script in `run` mode. In addition, **all expressions and statements will be terminated after 5 seconds in `inspect` mode** so all time-consuming actions should be executed only in `run` mode. If you are on a particularly slow machine, you can relax this by setting an option `sos_inspect_timeout` in `~/.sos/config.yaml` (see section [configuration file](#configuration-file) for details.
 
 For example, with the following (incomplete) script
 
@@ -1896,13 +1896,13 @@ run:
 ```
 
 Running this script will
-* execute the script in `dryrun` mode to check the existence of commands `fastqc` and `tophat` and terminate if any of the commands does not exist. It also checks command `/bin/bash` for action `run`.
+* execute the script in `inspect` mode to check the existence of commands `fastqc` and `tophat` and terminate if any of the commands does not exist. It also checks command `/bin/bash` for action `run`.
 * execute the script in `prepare` mode to execute `download` action to download hg19 reference genome and pull the `ubuntu` docker image. This step will also check the syntax of scripts and give warning messages if syntax errors are found.
 * execute the script in `run` mode to execute all steps.
 
 You can execute a script in different mode using different subcommands
 ```bash
-sos dryrun script
+sos inspect script
 sos prepare script
 sos run script
 ```
@@ -1910,11 +1910,11 @@ sos run script
 or using options of the `run` subcommand
 
 ```bash
-# dryrun mode only
+# inspect mode only
 sos run -d script   
-# dryrun and prepare mode only
+# inspect and prepare mode only
 sos run -p script
-# dryrun prepare and run mode (default)
+# inspect prepare and run mode (default)
 sos run script
 ```
 
@@ -1933,13 +1933,13 @@ SoS reads a global (`~/.sos/config.yaml`) and a local (`.sos/config.yaml`) confi
 SoS currently support the following configuration variables
 
 * `sos_path` (default to `[]`): A list of directories from which sos will try to locate a script if the script is not in the current directory. For example, if you set `sos_path` to `['~/scripts']`, `sos run myscript.sos` will execute `~/scripts/myscript.sos` if `myscript.sos` does not exist in the current directory. 
-* `sos_dryrun_timeout` (default to `5`): Time in seconds SoS waits for the completion of a SoS statement or action in `dryrun` mode before it terminates the execution
+* `sos_inspect_timeout` (default to `5`): Time in seconds SoS waits for the completion of a SoS statement or action in `inspect` mode before it terminates the execution
 * `sos_download_processes` (default to `5`): Number of download processes to download files specified in action `download`.
 
-The default value of 5 seconds for option `sos_dryrun_timeout` is usually good enough but you can set it to a longer time if you are working on a machine with, for example, slow disk access. To change this option, you will need to run
+The default value of 5 seconds for option `sos_inspect_timeout` is usually good enough but you can set it to a longer time if you are working on a machine with, for example, slow disk access. To change this option, you will need to run
 
 ```bash
-$ sos config --global --set 'sos_dryrun_timeout=10'
+$ sos config --global --set 'sos_inspect_timeout=10'
 ```
 
 You can put machine-dependent settings in this file (e.g. password to a MySQL database) to be used by all SoS scripts but please keep in mind that your script will become less portable with these global settings.

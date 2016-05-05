@@ -9,7 +9,7 @@ You can use command
 
 ```bash
 $ sos -h
-usage: sos [-h] [--version] {run,dryrun,prepare,show} ...
+usage: sos [-h] [--version] {run,inspect,prepare,show} ...
 
 A workflow system for the execution of commands and scripts in different
 languages.
@@ -19,9 +19,9 @@ optional arguments:
   --version             show program's version number and exit
 
 subcommands:
-  {run,dryrun,prepare,show}
+  {run,inspect,prepare,show}
     run                 Execute a SoS script
-    dryrun              Execute a SoS script in dryrun mode
+    inspect              Execute a SoS script in inspect mode
     prepare             Execute a SoS script in prepare mode
     show                Show details of a SoS script
 
@@ -82,12 +82,12 @@ optional arguments:
 
 Run mode options:
   SoS scripts are by default executed in run mode where all the script is
-  run in dryrun mode to check syntax error, prepare mode to prepare
+  run in inspect mode to check syntax error, prepare mode to prepare
   resources, and run mode to execute the pipelines. Run mode options allow
   you to check the script or download resources without actually running the
   workflow.
 
-  -d                    Execute the workflow in dryrun mode in which step
+  -d                    Execute the workflow in inspect mode in which step
                         processes are executed normally but with most SoS
                         actions return directly. SoS also produces diagnoistic
                         warning messages in this mode.
@@ -115,8 +115,8 @@ sos run myscript                 # run default workflow defined in myscript
 sos run myscript align           # run workflow align defined in myscript
 sos run myscript align+call      # run a combined workflow align+call
 sos run myscript align -h        # help message for the align workflow defined in myscript
-sos run -d myscript align        # run align workflow in dryrun mode 
-sos run -dpr myscript            # run a workflow in dryrun, prepare and then run mode 
+sos run -d myscript align        # run align workflow in inspect mode 
+sos run -dpr myscript            # run a workflow in inspect, prepare and then run mode 
 ```
 
 The list of acceptable workflow options for `script` can be displayed using command
@@ -127,7 +127,7 @@ sos show script
 
 #### Run modes (option `-d`, `-p`, and `-f`)
 
-Please refer to [documentation](Documentation#dryrun-prepare-and-run-mode) for details on executing a SoS script in `dryrun`, `prepare` and `run` mode.
+Please refer to [documentation](Documentation#inspect-prepare-and-run-mode) for details on executing a SoS script in `inspect`, `prepare` and `run` mode.
 
 #### Use of configuration file (option `-c`)
 
@@ -161,9 +161,9 @@ gatk_path = CONFIG.get('gatk_path', '/path/to/default/gatk')
 
 In this way, users have the freedom to use the default value, define a value in a configuration file, and provide another value from command line. 
 
-### subcommand `dryrun`
+### subcommand `inspect`
 
-This command execute the script in dryrun mode. It is alias to command `sos run -d`.
+This command execute the script in inspect mode. It is alias to command `sos run -d`.
 
 ### subcommand `prepare`
 
