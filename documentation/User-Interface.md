@@ -9,7 +9,7 @@ You can use command
 
 ```bash
 $ sos -h
-usage: sos [-h] [--version] {run,inspect,prepare,show} ...
+usage: sos [-h] [--version] {run,inspect,dryrun,prepare,view,show,config} ...
 
 A workflow system for the execution of commands and scripts in different
 languages.
@@ -19,11 +19,11 @@ optional arguments:
   --version             show program's version number and exit
 
 subcommands:
-  {run,inspect,prepare,show}
+  {run,inspect,dryrun,prepare,view,show,config}
     run                 Execute a SoS script
-    inspect              Execute a SoS script in inspect mode
+    inspect (dryrun)    Execute a SoS script in inspect mode
     prepare             Execute a SoS script in prepare mode
-    show                Show details of a SoS script
+    view (show)         View a SoS script or workflow in various formats
 
 Use 'sos cmd -h' for details about each subcommand. Please contact Bo Peng
 (bpeng at mdanderson.org) if you have any question.
@@ -42,8 +42,8 @@ to get detailed description of a particular subcommand.
 
 ```
 $ sos run -h
-usage: sos run [-h] [-j JOBS] [-c CONFIG_FILE] [-i] [-p] [-r] [-f]
-               [-v {0,1,2,3,4}]
+usage: sos run [-h] [-j JOBS] [-c CONFIG_FILE] [-r REPORT_FILE] [-i] [-p] [-f]
+               [-F] [-v {0,1,2,3,4}]
                SCRIPT [WORKFLOW]
 
 Execute a workflow defined in script
@@ -51,7 +51,11 @@ Execute a workflow defined in script
 positional arguments:
   SCRIPT                A SoS script that defines one or more workflows. The
                         script can be a filename or a URL from which the
-                        content of a SoS will be read.
+                        content of a SoS will be read. If a valid file cannot
+                        be located or downloaded, SoS will search for the
+                        script in a search path specified by variable
+                        `sos_path` defined in the global SoS configuration
+                        file (~/.sos/config.yaml).
   WORKFLOW              Name of the workflow to execute. This option can be
                         ignored if the script defines a default workflow (with
                         no name or with name `default`) or defines only a
@@ -75,6 +79,9 @@ optional arguments:
   -c CONFIG_FILE        A configuration file in the format of YAML/JSON. The
                         content of the configuration file will be available as
                         a dictionary CONF in the SoS script being executed.
+  -r REPORT_FILE        Name of file a file that record output from report
+                        lines (lines starts with !) and report action of the
+                        script.
   -v {0,1,2,3,4}, --verbosity {0,1,2,3,4}
                         Output error (0), warning (1), info (2), debug (3) and
                         trace (4) information to standard output (default to
@@ -98,6 +105,9 @@ Run mode options:
   -f                    Execute the workflow in a special run mode that
                         ignores saved runtime signatures and re-execute all
                         the steps.
+  -F                    Execute the workflow in a special run mode that re-use
+                        existing output files and recontruct runtime
+                        signatures if output files exist.
 
 Arbitrary parameters defined by the [parameters] step of the script, and
 [parameters] steps of other scripts if nested workflows are defined in other
@@ -160,7 +170,7 @@ gatk_path = CONFIG.get('gatk_path', '/path/to/default/gatk')
 
 In this way, users have the freedom to use the default value, define a value in a configuration file, and provide another value from command line. 
 
-### subcommand `inspect`
+### subcommand `inspect` or `dryrun`
 
 This command execute the script in inspect mode. It is alias to command `sos run -i`.
 
@@ -168,11 +178,11 @@ This command execute the script in inspect mode. It is alias to command `sos run
 
 This command execute the script in prepare mode. It is alias to command `sos run -p`.
 
-### subcommand `show`
+### subcommand `view` or `show`
 
 ```bash
-$ sos show -h
-usage: sos show [-h] [--html [FILENAME]] [--markdown FILENAME]
+$ sos view -h
+usage: sos view [-h] [--html [FILENAME]] [--markdown FILENAME] [--term]
                 [-v {0,1,2,3,4}]
                 SCRIPT [WORKFLOW]
 
@@ -204,13 +214,23 @@ optional arguments:
   -h, --help            show this help message and exit
   --html [FILENAME]     Generate a syntax-highlighted HTML file, write it to a
                         specified file, or view in a browser if no filename is
-                        specified.
+                        specified. Additional argument --raw can be used to
+                        specify a URL to raw file, arguments --linenos and
+                        --style can be used to customize style of html output.
+                        You can pass an arbitrary name to option --style get a
+                        list of available styles.
   --markdown FILENAME   Generate a markdown version of script and save it to a
                         specified file.
+  --term                Output syntax-highlighted script or workflow to the
+                        terminal. Additional arguments --bg=light|dark
+                        --lineno can be used to customized output.
   -v {0,1,2,3,4}, --verbosity {0,1,2,3,4}
                         Output error (0), warning (1), info (2), debug (3) and
                         trace (4) information to standard output (default to
                         2).
+
+Extra command line argument could be specified to customize the style of html,
+markdown, and terminal output.
 ```
 
 Note that 
@@ -222,7 +242,7 @@ sos show script
 lists the workflows defined in script and
 
 ```bash
-sos show script workflow
+sos view script workflow
 ```
 
 displays detailed information of specified workflow.
@@ -230,13 +250,13 @@ displays detailed information of specified workflow.
 The `--html` option is very useful in displaying SoS scripts with proper syntax highlighting for different embedded languages. It can be used to generate a nice-looking .html file if you run
 
 ```
-sos show myscript.sos --html myscript.sos.html
+sos view myscript.sos --html myscript.sos.html
 ```
 
 or generate a temporary file and display it in a browser if you do not specify an output filename.
 
 ```
-sos show myscript.sos --html myscript.sos.html
+sos view myscript.sos --html myscript.sos.html
 ```
 
 For example, the example in our [QuickStart Guide](https://github.com/bpeng2000/SOS/wiki/Quick-Start) can be displayed as
