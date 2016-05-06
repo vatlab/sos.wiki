@@ -1,3 +1,11 @@
+# Using SoS with ipython and jupyter notebook
+
+There are two ways to use SoS with ipython and ipython (now called jupyter) notebook.
+
+The first method uses sos as a plugin to the ipython interactive python shell, through a system called ipython magic. Under this system, you can enter any python statement (independent of SoS), magics (for example the execution of shell commands through shell magic), and interact with SoS through SoS ipython magic. This hybrid system offers great flexibility and can be very handy for the debugging of SoS scripts.
+
+The second method is based on a SoS kernel in which everything is treated as SoS statement or directive. Some SoS magics are provided for convenience but they are handled by SoS, not ipython. You can use the sos kernel through a console (e.g. `ipython console --kernel sos` or `ipython qtconsole --kernel sos`) but it is much more convenient to use the kernel in Jupyter notebook with a web interface from which you can edit and debug SoS scripts, and save the result in Jupyter notebook (`.ipynb` files) or sos format. 
+
 ## Setting up ipython
 
 * Install ipython
