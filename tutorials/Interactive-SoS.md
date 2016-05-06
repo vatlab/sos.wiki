@@ -383,15 +383,15 @@ In addition to SoS statements, you can use a few SoS magics in Jupyter notebook.
 
 * `#sosdict [reset|keys|all]` 
 
-The `#sosdict` magic lists or rests the content of SoS dict. Option `reset` resets the dictionary, `keys` lists the keys instead of keys and values, and option `all` lists all content of the SoS dict, including SoS functions.
+  The `#sosdict` magic lists or rests the content of SoS dict. Option `reset` resets the dictionary, `keys` lists the keys instead of keys and values, and option `all` lists all content of the SoS dict, including SoS functions.
 
 * `#sosrun [workflow] [command-options] [workflow-options]`
 
-The `%sos` magic allows you to specify the workflow to execute (if your notebook contains multiple workflows, which is discouraged), command line options such as `-p` (prepare), `-f` (force, ignore signature), `-v` (verbosity), and workflow-options for a `parameters` section.
+  The `%sos` magic allows you to specify the workflow to execute (if your notebook contains multiple workflows, which is discouraged), command line options such as `-p` (prepare), `-f` (force, ignore signature), `-v` (verbosity), and workflow-options for a `parameters` section.
 
 * `#sospaste [workflow] [command-options] [workflow-options]`
 
-This magic is used only for SoS kernel on a console (e.g. `ipython qtconsole --kernel sos`) where you can grab and execute 
+  This magic is used only for SoS kernel on a console (e.g. `ipython qtconsole --kernel sos`) where you can grab and execute 
 content from the clipboard.
 
 The `#` magics would be saved by Jupyter if you download the notebook in .sos file as regular comments. This is why the SoS kernel does not use `%magic` as in the ipython sos extension.
