@@ -4,6 +4,8 @@ The first method uses sos as a plugin to the ipython interactive python shell, t
 
 The second method is based on a SoS kernel in which everything is treated as SoS statement or directive. Some SoS magics are provided for convenience but they are handled by SoS, not ipython. You can use the sos kernel through a console (e.g. `ipython console --kernel sos` or `ipython qtconsole --kernel sos`) but it is much more convenient to use the kernel in Jupyter notebook with a web interface from which you can edit and debug SoS scripts, and save the result in Jupyter notebook (`.ipynb` files) or sos format. 
 
+Both methods have their advantages and disadvantages but generally speaking the first method is suitable for (advanced) users who work directly with SoS scripts and use ipython for debugging purposes, and the second method is suitable for users who work with Jupyter notebook to create simple workflows with embedded outputs. 
+
 ## Using SoS with ipython
 
 ### Setting up ipython
