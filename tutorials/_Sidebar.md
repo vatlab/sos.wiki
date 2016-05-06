@@ -8,12 +8,18 @@
     - [Example 3: Use docker image to process data](Examples#example-3-use-docker-image-to-process-data)
 
 **Interactive Sos**
-- [Setting up ipython](Interactive-SoS#setting-up-ipython)
-- [SoS ipython magics](Interactive-SoS#sos-ipython-magics)
-    - [Magic `sosdict`](Interactive-SoS#magic-sosdict)
-    - [Magic `sos`](Interactive-SoS#magic-sos)
-    - [Magic `sospaste`](Interactive-SoS#magic-sospaste)
+- [Using SoS with ipython](Interactive-SoS#using-sos-with-ipython)
+    - [Setting up ipython](Interactive-SoS#setting-up-ipython)
+    - [SoS ipython magics](Interactive-SoS#sos-ipython-magics)
+        - [Magic `sosdict`](Interactive-SoS#magic-sosdict)
+        - [Magic `sos`](Interactive-SoS#magic-sos)
+        - [Magic `sospaste`](Interactive-SoS#magic-sospaste)
     - [A complete example](Interactive-SoS#a-complete-example)
+- [Using SoS with Jupyter notebook](Interactive-SoS#using-sos-with-jupyter-notebook)
+    - [Installing the SoS kernel](Interactive-SoS#installing-the-sos-kernel)
+    - [Creating a SoS Jupyter notebook](Interactive-SoS#creating-a-sos-jupyter-notebook)
+    - [Using the SoS kernel](Interactive-SoS#using-the-sos-kernel)
+    - [SOS Magics](Interactive-SoS#sos-magics)
 
 **Quick Start**
 - [Organize your scripts as a SoS script](Quick-Start#organize-your-scripts-as-a-sos-script)
