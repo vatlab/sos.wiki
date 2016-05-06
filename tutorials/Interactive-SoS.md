@@ -352,7 +352,13 @@ $ sos convert myscript.sos --notebook myscript.ipynb
 
 and open the resulting notebook from the web interface. Each section of the script will be converted to a code block of Jupyter notebook.
 
-You can save the notebook to a SoS script using `File` -> `Download As` -> `SoS`. Note that a notebook can contain markdown comments and output of results, which will be removed during the conversion process.
+You can save the notebook to a SoS script using `File` -> `Download As` -> `SoS`, or using command
+
+```
+$ sos convert myscript.ipynb --sos myscript.sos
+```
+
+The SoS conversion process is more clever in that it will insert markdown cells as comments, and add indexes if no section header is used. You can set `--index yes|no` to add or stop adding section headers.
 
 ### Using the SoS kernel
 
