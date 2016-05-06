@@ -385,7 +385,7 @@ In addition to SoS statements, you can use a few SoS magics in Jupyter notebook.
 
 The `#sosdict` magic lists or rests the content of SoS dict. Option `reset` resets the dictionary, `keys` lists the keys instead of keys and values, and option `all` lists all content of the SoS dict, including SoS functions.
 
-* `#sos [workflow] [command-options] [workflow-options]`
+* `#sosrun [workflow] [command-options] [workflow-options]`
 
 The `%sos` magic allows you to specify the workflow to execute (if your notebook contains multiple workflows, which is discouraged), command line options such as `-p` (prepare), `-f` (force, ignore signature), `-v` (verbosity), and workflow-options for a `parameters` section.
 
