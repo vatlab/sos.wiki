@@ -1,21 +1,21 @@
-# Using SoS with ipython and jupyter notebook
-
 There are two ways to use SoS with ipython and ipython (now called jupyter) notebook.
 
 The first method uses sos as a plugin to the ipython interactive python shell, through a system called ipython magic. Under this system, you can enter any python statement (independent of SoS), magics (for example the execution of shell commands through shell magic), and interact with SoS through SoS ipython magic. This hybrid system offers great flexibility and can be very handy for the debugging of SoS scripts.
 
 The second method is based on a SoS kernel in which everything is treated as SoS statement or directive. Some SoS magics are provided for convenience but they are handled by SoS, not ipython. You can use the sos kernel through a console (e.g. `ipython console --kernel sos` or `ipython qtconsole --kernel sos`) but it is much more convenient to use the kernel in Jupyter notebook with a web interface from which you can edit and debug SoS scripts, and save the result in Jupyter notebook (`.ipynb` files) or sos format. 
 
-## Setting up ipython
+## Using SoS with ipython
+
+### Setting up ipython
 
 * Install ipython
 * Get a copy of `misc/sos_magic.py` from [github](https://github.com/BoPeng/SOS/blob/master/misc/sos_magic.py) or your local SoS clone.
 * Copy `misc/sos_magic.py` to `~/.ipython/extensions/`
 * Load the extension using command `%load_ext sos_magic` after ipython starts. It is highly recommended that you edit `~/.ipython/profile_default/ipython_config.py` and add `sos_magic` to `c.InteractiveShellApp.extensions` so that the extension is loaded automatically. 
 
-## SoS ipython magics
+### SoS ipython magics
 
-### Magic `sosdict`
+#### Magic `sosdict`
 
 Let us starts with the basic. When you start an `ipython` interactive shell through `ipython` command or [ipython/Jupyter notebook](https://ipython.org/notebook.html), you are give a cell that you can enter python expression or statements, or iPython magic. There are two kinds of magics
 
@@ -75,7 +75,7 @@ Out[9]: dict_keys(['sos_run', 'bash', 'interpolate', 'sos_syntax', 'signature', 
 'zsh', 'download', '__builtins__', 'sos_executor'])
 ```
 
-### Magic `sos`
+#### Magic `sos`
 
 Magic `sos` can be either a line magic or cell magic. Using `sos` as a line magic, it simply executes the SoS (python) expression or statement in SoS. For example,
 
@@ -132,7 +132,7 @@ Out[12]: 3
 
 Here SoS executes the script but complains that a readonly variable `rep` is changed (which is set by a previous run).  This would cause the script to fail in command line but is allowed in interactive mode where changes to the script is expected. 
 
-### Magic `sospaste`
+#### Magic `sospaste`
 
 You will soon notice a problem with the cell magic `%%sos` in that it does not accept blank new lines, which is problematic for large piece of code. In this case, you can use line magic `%sospaste` to read the content directly from clipboard. Using the same example, you can select the text (with newline), and run
 
@@ -314,3 +314,85 @@ sleep 9 seconds.
 ```
 
 Using this method, you can execute your SoS script step by step and make sure everything works, before you execute it from a command line. 
+
+
+## Using SoS with Jupyter notebook
+
+### Installing the SoS kernel
+
+The SoS installation process will install a SoS kernel by default. The only catch is that ipython/jupyter needs to be installed before the kernel extension can be installed. To verify if you have the sos kernel installed, type
+
+```
+$ jupyter kernelspec list
+Available kernels:
+  python3    /Users/bpeng1/bin/anaconda/lib/python3.5/site-packages/ipykernel/resources
+  sos        /usr/local/share/jupyter/kernels/sos
+```
+and check if you have `sos` listed as one of the kernels. If not, try to re-install SoS using `pip3 install sos --upgrade` or clone SoS locally and run `python setup.py install`. At the end of the installation process, you should see
+
+```
+IPython kernel named "sos" is installed.
+```
+
+If the kernel is installed, fire Jupyter using command
+
+```
+$ jupyter notebook
+```
+
+from the `New` button to the top right corner, select `SoS`, and create a SoS notebook.
+
+### Creating a SoS Jupyter notebook
+
+You can enter SoS expression and statement in Jupyter notebook, or you can convert an existing SoS script to the `.ipynb` format using command
+
+```
+$ sos convert myscript.sos --notebook myscript.ipynb
+```
+
+and open the resulting notebook from the web interface. Each section of the script will be converted to a code block of Jupyter notebook.
+
+You can save the notebook to a SoS script using `File` -> `Download As` -> `SoS`. Note that a notebook can contain markdown comments and output of results, which will be removed during the conversion process.
+
+### Using the SoS kernel
+
+You can enter any SoS expression and statements in a Jupyter notebook but each cell needs to be a valid SoS script. That is to say, 
+
+* You can enter any Python expression and statements. For example, you can write pieces of SoS code
+
+```python
+res_path = '/path/to/resource'
+ref_genome = '${res_path}/hg19'
+```
+and evaluate them.
+
+* You can enter any SoS actions in function or script format. For example, you can execute a shell script using
+
+```python
+run:
+    echo Reference genome is located at ${ref_genome}
+```
+
+* You can create markdown cells to document your workflow but Jupyter notebook will not save them if you download the notebook in SoS format. A `sos convert` subcommand will be available soon to convert Jupyter notebook to SoS script and retain the markdown comments though.
+
+* Enter complete SoS steps. You will have to add a section header such as `[10]` to be able to specify step `input:`, step `output` etc. With improvement to the SoS kernel, the output of cells with SoS steps will display input and output files, report, and tables and figures in your step `output`.
+
+### SOS Magics
+
+In addition to SoS statements, you can use a few SoS magics in Jupyter notebook. They are similar to ipython sos magics but the syntax are a bit different. More specifically,
+
+* `#sosdict [reset|keys|all]` 
+
+The `#sosdict` magic lists or rests the content of SoS dict. Option `reset` resets the dictionary, `keys` lists the keys instead of keys and values, and option `all` lists all content of the SoS dict, including SoS functions.
+
+* `#sos [workflow] [command-options] [workflow-options]`
+
+The `%sos` magic allows you to specify the workflow to execute (if your notebook contains multiple workflows, which is discouraged), command line options such as `-p` (prepare), `-f` (force, ignore signature), `-v` (verbosity), and workflow-options for a `parameters` section.
+
+* `#sospaste [workflow] [command-options] [workflow-options]`
+
+This magic is used only for SoS kernel on a console (e.g. `ipython qtconsole --kernel sos`) where you can grab and execute 
+content from the clipboard.
+
+The `#` magics would be saved by Jupyter if you download the notebook in .sos file as regular comments. This is why the SoS kernel does not use `%magic` as in the ipython sos extension.
+
