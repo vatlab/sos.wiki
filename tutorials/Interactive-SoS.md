@@ -103,7 +103,7 @@ run:
    ....: 
 something
 ```
-runs a shell script within iPython. Similarly, you can run arbitrary shell, R, perl, python code in ipython/SoS, with string interpolation.
+runs a shell script within iPython. Similarly, you can run arbitrary shell, R, perl, python code in ipython/SoS, with string interpolation. Note that ipython already has a magic called `[%%script](https://ipython.org/ipython-doc/3/interactive/magics.html)` that allows you to execute scripts in a cell. The difference here is that SoS process passed script with string interpolation before executing it.
 
 You can also input one or more SoS steps and run the workflow
 
@@ -403,4 +403,3 @@ In addition to SoS statements, you can use a few SoS magics in Jupyter notebook.
 content from the clipboard.
 
 The `#` magics would be saved by Jupyter if you download the notebook in .sos file as regular comments. This is why the SoS kernel does not use `%magic` as in the ipython sos extension.
-
