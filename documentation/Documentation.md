@@ -11,7 +11,7 @@ Specification of SoS format version 1.0.
 * **Step output**: Specifies the output files of the step.
 * **Step dependencies**: Specifies the files that are required by the step.
 * **Step process**: The process that a step executes to complete specified work, specified as one or more Python statements. 
-* **Task**: Part or all step process that will be executed and monitored outside of SoS. These are usually resource intensive jobs that will take long time to complete. 
+* **Task**: Part or all step process that will be executed and monitored outside of SoS. These are usually resource intensive jobs that will take long time to complete.
 * **Action**: SoS or user-defined Python functions. They differ from regular Python functions in that they may behave differently in different running mode of SoS (e.g. ignore when executed in inspect mode).
 
 The SoS syntax obeys the following grammar, given in extended Backus-Naur form (EBNF):
@@ -35,7 +35,10 @@ step_header    = "[", names, [":", names | options], "]", NEWLINE
 input          = "input", ":", [expressions], [",", options], NEWLINE
 output         = "output", ":", [expressions], [",", options], NEWLINE
 depends        = "depends", ":", [expressions], [",", options], NEWLINE
-task           = "task" | name, ":",  [options]
+task           = "task", ":",  [options]
+action         = func_format | script_format
+func_format    = name, "(", [options], ")"
+script_format  = name, ":", [options], NEWLINE, script 
 names          = name, {",", name}
 workflow       = name, ['_', steps], {"+", name, ['_', steps}
 assignment     = name, "=", expression, NEWLINW
@@ -1097,11 +1100,8 @@ output:  aligned_reads, bam_stats
 output:  'aligned/*.bam'
 ```
 
-In case of `input` loop, step `output` actually generates variables `_output` for each input loop. `output`
-is the sum of all `_output` with duplicated filenames removed. For example, the following
-step accepts one or more bam files and index them using command `samtools index`. The input files are passed one
-by one so generate multiple `output` files (`'${_input}.bai'`). The output of this step is then the collection of
-all such output files.
+In case of `input` loop, step `output` actually determines variable `_output` for each input loop. For example, the following step accepts one or more bam files and index them using command `samtools index`. The input files are passed one
+by one so generate multiple `output` files (`'${_input}.bai'`). 
 
 ```python
 [10]
@@ -1114,14 +1114,11 @@ output:
 run('''samtools index ${_input} ''')
 ```
 
-Note that you can specify all output files, e.g.
+The use of variable `output` in this scenario is discouraged because `output`, as the collection of all `_output` increases with each input group. The accumulation only happens when `_output` and `output` are different so `output` will stay the same if all output files are specified as in the following example
 
 ```python
 output: [x + '.bai' for x in bamfiles]
 ```
-
-but specifying `_output` for each `_input` is usually easier and allows better execution of the repeated
-steps.
 
 #### Option `pattern`
 
@@ -1307,18 +1304,17 @@ run('command with ${_pars}')
 
 #### Script format
 
-SoS allows you to write `process step` in a special script format. For example,
+SoS allows you to write SoS `action` in a special script format. For example,
 
 ```
 [10]
 input: group_by='single'
 
-task: concurrent=True
 R('''
 pdf('${input}')
 plot(0, 0)
 dev.off()
-''')
+''', workdir='result')
 ```
 
 can be written as
@@ -1326,7 +1322,7 @@ can be written as
 ```
 [10]
 input: group_by='single'
-R: concurrent=True
+R:     workdir='result'
 pdf('${_input}')
 plot(0, 0)
 dev.off()
@@ -1338,7 +1334,7 @@ dev.off()
 [10]
 input:
     group_by='single'
-R: concurrent=True
+R:  workdir='result'
     pdf('${_input}')
     plot(0, 0)
     dev.off()
@@ -1346,21 +1342,7 @@ R: concurrent=True
 
 if you prefer. Because all SoS keywords starts from the first column, indentation can help avoid trouble if your script contains strings such as `[1]` and `option:`.
 
-More actions can be written in this way but runtime options can only be specified in the first action. For example, the following step calls two actions `run` and `R` in a step process.
-
-```
-[10]
-input: group_by='single'
-run: concurrent=True
-    samtools index {_input}
-
-R:
-    pdf('${_input}.pdf')
-    plot(0, 0)
-    dev.off()
-```
-
-Although the script format is more concise and easier to read, it is limited to actions that accept a single string as input and is less flexible (no flow control etc).
+Although the script format is more concise and easier to read, it is limited to actions that accept a string as its first parameter and cannot return value or be used within `try/except` of `if/else` statements.
 
 SoS accepts a list of runtime options that controls how the step process is executed.
 #### Option `workdir`
