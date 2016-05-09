@@ -26,29 +26,24 @@ docker run hello-world
 
 as suggested by the documentation. 
 
-### Access folders outside of `/Users` (Mac)
+### Configuration for Mac
 
 If you are using a Mac machine, docker containers are executed under a VirtualBox virtual machine. The docker daemon cannot see anything outside of `/Users` so if your data resides in a large volume outside of `/Users`, you will not be able to access it from inside a docker container. This can be very frustrating because Mac OS X's boot disk is usually very small so all important data likely reside in separate volumes under `/Volumes`.
 
-Before docker adds support to share directories other than `/Users`, you have two options
+In addition, the default docker machine has only 1 CPU, 2GB of RAM and 20GB diskspace. If you are using docker for any serious bioinformatics work and download a few docker images, you will need to add more RAM and more storage to the virtual box. To solve these problems, you would need to remove the default virtual machine and create a new one. 
 
-#### Mount data disks under `/Users`
-
-MacOSX is not flexible enough to allow you to create hard link or mount the volume under `/Users` automatically but you can mount the disks manually as follows
-
-```bash
-mount
-# write down the name of large volume, assuming /dev/disk6, then unmount it  
-sudo umount /dev/disk6
-# mount the disk to another location under /Users
-sudo mount -t hfs /dev/disk6 /Users/username/bigdisk
+From your command line, stop and remove the default virtual machine
 ```
+$ docker-machine stop
+$ docker-machine rm default
+```
+then create a new one with 
+```
+$ docker-machine create -d virtualbox --virtualbox-cpu-count 4 --virtualbox-memory 30000 --virtualbox-disk-size 100000 default
+```
+Here I am using 4CPU/core, 30G of RAM and 100G of disk. You can adjust these parameters according to the configuration of your machine. 
 
-This step needs to be repeated each time after reboot because MacOSX would automatically mount `bigdisk` to `/Volumes`.
-
-#### Add data volumes to Virtual Box
-
-You can also add the data volumes to virtual box using the following command
+After this, you would need to share `/volumes` to the virtual machine,
 
 ```bash
 # stop docker virtual machine
@@ -59,52 +54,9 @@ VBoxManage sharedfolder add "${DOCKER_MACHINE_NAME}" --name Volumes --hostpath /
 
 You would also need to mount `/Volumes` to the docker-machine using the following command
 ```
-# mount the shared drive to /Volumes
 docker-machine ssh "${DOCKER_MACHINE_NAME}" 'sudo mkdir -p /Volumes ; sudo  mount -t vboxsf Volumes /Volumes'
 ```
 but SoS would do this automatically for you if you are using SoS to interact with docker.
-
-### Using more than 1 CPU and 2G of memory (Mac)
-
-Unlike under linux for which the docker command can use all the resources of the host machine, the Virtual Box virtual machine uses one CPU and has a fixed amount of memory and you will find the default memory size of the virtual machine (2G) very limiting if you are running any serious bioinformatics command. To fix this problem, you can run
-
-```
-docker-machine stop
-docker-machine rm default
-docker-machine create -d virtualbox --virtualbox-cpu-count 4 --virtualbox-memory 30000 default
-```
-
-Here I am allocating 4 CPUs (I have a 12 core, do not do this if you have a 3core machine), 30G of RAM but you can set it to a larger or smaller number depending on your host machine configuration. This needs to be done only once after docker installation.
-
-You can test the new configuration by starting docker quickstart terminal and run the following command
-
-```
-docker run -it ubuntu
-top
-```
-
-### Enlarge virtual machine disk
-
-If you, like me, use a lot of docker images and build your own iamges, you will sooner or later runout of the disk space of the virtual machine, which has a default size of 20G. If you have already started using docker, you can resize the disk as follows:
-
-```
-# Locate the VM virtual disk
-$ cd ~/.docker/machine/machines/default
-# Clone the .vmdk image to a .vdi.
-$ vboxmanage clonehd "disk.vmdk" "new-virtualdisk.vdi" --format vdi
-# Resize the new .vdi image (100000 ~ 100 GB).
-vboxmanage modifyhd "new-virtualdisk.vdi" --resize 100000
-# switch back to a .vmdk.
-$ mv disk.vmdk disk_old.vmdk
-$ VBoxManage clonehd "new-virtualdisk.vdi" "disk.vmdk" --format vmdk
-# if everything works ok, remove extra files
-$ rm -f disk_old.vmdk new-virtualdisk.vdi
-```
-
-
-### Running multiple docker containers (docker swarm)
-
-
 
 ## Running a workflow with docker
 
