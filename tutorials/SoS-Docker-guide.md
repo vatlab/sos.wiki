@@ -83,6 +83,25 @@ docker run -it ubuntu
 top
 ```
 
+### Enlarge virtual machine disk
+
+If you, like me, use a lot of docker images and build your own iamges, you will sooner or later runout of the disk space of the virtual machine, which has a default size of 20G. If you have already started using docker, you can resize the disk as follows:
+
+```
+# Locate the VM virtual disk
+$ cd ~/.docker/machine/machines/default
+# Clone the .vmdk image to a .vdi.
+$ vboxmanage clonehd "disk.vmdk" "new-virtualdisk.vdi" --format vdi
+# Resize the new .vdi image (100000 ~ 100 GB).
+vboxmanage modifyhd "new-virtualdisk.vdi" --resize 100000
+# switch back to a .vmdk.
+$ mv disk.vmdk disk_old.vmdk
+$ VBoxManage clonehd "new-virtualdisk.vdi" "disk.vmdk" --format vmdk
+# if everything works ok, remove extra files
+$ rm -f disk_old.vmdk new-virtualdisk.vdi
+```
+
+
 ### Running multiple docker containers (docker swarm)
 
 
