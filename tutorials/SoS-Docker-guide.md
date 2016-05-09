@@ -20,8 +20,8 @@ Docker is relatively new and is evolving very fast. It is crucial for you to ins
 
 After installation, you should be able to start a docker terminal (On Mac, it is called *Docker QuickStart Terminal*) and run command
 
-```
-docker run hello-world
+```bash
+$ docker run hello-world
 ```
 
 as suggested by the documentation. 
@@ -33,12 +33,12 @@ If you are using a Mac machine, docker containers are executed under a VirtualBo
 In addition, the default docker machine has only 1 CPU, 2GB of RAM and 20GB diskspace. If you are using docker for any serious bioinformatics work and download a few docker images, you will need to add more RAM and more storage to the virtual box. To solve these problems, you would need to remove the default virtual machine and create a new one. 
 
 From your command line, stop and remove the default virtual machine
-```
+```bash
 $ docker-machine stop
 $ docker-machine rm default
 ```
 then create a new one with 
-```
+```bash
 $ docker-machine create -d virtualbox --virtualbox-cpu-count 4 \
     --virtualbox-memory 30000 --virtualbox-disk-size 100000 default
 ```
@@ -48,14 +48,14 @@ After this, you would need to share `/volumes` to the virtual machine,
 
 ```bash
 # stop docker virtual machine
-docker-machine stop
+$ docker-machine stop
 # add all /Volumes to /Volumes
-VBoxManage sharedfolder add "${DOCKER_MACHINE_NAME}" --name Volumes --hostpath /Volumes --automount
+$ VBoxManage sharedfolder add "${DOCKER_MACHINE_NAME}" --name Volumes --hostpath /Volumes --automount
 ```
 
 You would also need to mount `/Volumes` to the docker-machine using the following command
-```
-docker-machine ssh "${DOCKER_MACHINE_NAME}" 'sudo mkdir -p /Volumes ; sudo  mount -t vboxsf Volumes /Volumes'
+```bash
+$ docker-machine ssh "${DOCKER_MACHINE_NAME}" 'sudo mkdir -p /Volumes ; sudo  mount -t vboxsf Volumes /Volumes'
 ```
 but SoS would do this automatically for you if you are using SoS to interact with docker.
 
