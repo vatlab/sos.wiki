@@ -39,7 +39,8 @@ $ docker-machine rm default
 ```
 then create a new one with 
 ```
-$ docker-machine create -d virtualbox --virtualbox-cpu-count 4 --virtualbox-memory 30000 --virtualbox-disk-size 100000 default
+$ docker-machine create -d virtualbox --virtualbox-cpu-count 4 \
+    --virtualbox-memory 30000 --virtualbox-disk-size 100000 default
 ```
 Here I am using 4CPU/core, 30G of RAM and 100G of disk. You can adjust these parameters according to the configuration of your machine. 
 
