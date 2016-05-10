@@ -24,12 +24,12 @@ for mdfile in glob.glob('*/[!_]*.md'):
     # item[1] is the MD file name: file.md
     # Global navigator
     sidebar = '{}/_Sidebar.md'.format(item[0])
-    if item[0].capitalize() not in res:
-       res[item[0].capitalize()] = []
+    if item[0] not in res:
+       res[item[0]] = []
        with open(sidebar, 'w') as f:
             f.write("**[Wiki Home](https://github.com/BoPeng/SOS/wiki)**\n\n")
-    title = ' '.join([x.capitalize() for x in item[1][:-3].split('-')])
-    res[item[0].capitalize()].append('* [[{}|{}]]'.format(title, item[1][:-3]))
+    title = ' '.join([x for x in item[1][:-3].split('-')])
+    res[item[0]].append('* [[{}|{}]]'.format(title, item[1][:-3]))
     # Local navigator
     local_res = []
     cmd = 'python markdown_toclify.py {} --github'.format(mdfile)
