@@ -8,7 +8,7 @@
 **tutorials**
 
 * [[Examples|Examples]]
-* [[Interactive SOS|Interactive-SOS]]
+* [[Interactive SoS|Interactive-SoS]]
 * [[Quick Start|Quick-Start]]
 * [[SoS Docker guide|SoS-Docker-guide]]
 * [[SoS Reporting guide|SoS-Reporting-guide]]
