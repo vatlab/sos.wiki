@@ -428,13 +428,13 @@ The `#` magics would be saved by Jupyter if you download the notebook in .sos fi
 
 If you are a vim (gvim/mvim) user, you might want to use SoS with vim and ipython so that you can send your lines directly to ipython. This section give you a quick tutorial on how to set it up and use it.
 
-1. Make sure your vim has python support by running 
+* Make sure your vim has python support by running 
 ```
 :echo has('python')
 ```
 if you see `1`, you are ok.
 
-2. Make sure that ipython is install for **both the system python and the python you are using**. If you are using another distribution of python (e.g. anaconda python), you have to do something like
+* Make sure that ipython is install for **both the system python and the python you are using**. If you are using another distribution of python (e.g. anaconda python), you have to do something like
 
 ```
 # if you do not have system pip but have system easy_install
@@ -447,7 +447,7 @@ pip install ipython
 ```
 for your default python.
 
-3. Install SoS which installs the sos kernel. Because you are sending text directly from vim to ipython, you will need to use the sos kernel instead of the ipython sos magic.
+* Install SoS which installs the sos kernel. Because you are sending text directly from vim to ipython, you will need to use the sos kernel instead of the ipython sos magic.
 
 After installing sos with
 ```
@@ -458,15 +458,15 @@ verify you have the kernel installed using
 jupyter kernelspec list
 ```
 
-4. Start a ipython console with sos kernel using command
+* Start a ipython console with sos kernel using command
 
 ```
 ipython qtconsole --kernel sos
 ```
 
-5. Download [`vim-python`](https://github.com/ivanov/vim-ipython) and place both 'ipy.vim` and `vim_ipython.py` under `~/.vim/ftplugin/sos`.
+* Download [`vim-python`](https://github.com/ivanov/vim-ipython) and place both `ipy.vim` and `vim_ipython.py` under `~/.vim/ftplugin/sos`.
 
-6. In your `~/.vimrc` (or `~/.gvimrc), make sure you have something like the following:
+* In your `~/.vimrc` (or `~/.gvimrc), make sure you have something like the following:
 
 ```
 autocmd BufNewFile,BufRead *.sos set filetype=sos
@@ -474,7 +474,7 @@ syntax on
 filetype plugin on
 ```
 
-7. Now open a `.sos` file, and enter 
+* Now open a `.sos` file, and enter 
 ```
 :IPython
 ```
