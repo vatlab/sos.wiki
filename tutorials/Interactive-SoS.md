@@ -411,11 +411,14 @@ In addition to SoS statements, you can use a few SoS magics in Jupyter notebook.
 
 * `#sosrun [workflow] [command-options] [workflow-options]`
 
-  The `%sos` magic allows you to specify the workflow to execute (if your notebook contains multiple workflows, which is discouraged), command line options such as `-p` (prepare), `-f` (force, ignore signature), `-v` (verbosity), and workflow-options for a `parameters` section.
+  The `#sos` magic allows you to specify the workflow to execute (if your notebook contains multiple workflows, which is discouraged), command line options such as `-p` (prepare), `-f` (force, ignore signature), `-v` (verbosity), and workflow-options for a `parameters` section.
 
 * `#sospaste [workflow] [command-options] [workflow-options]`
 
-  This magic is used only for SoS kernel on a console (e.g. `ipython qtconsole --kernel sos`) where you can grab and execute 
-content from the clipboard.
+  This magic is used only for SoS kernel on a console (e.g. `ipython qtconsole --kernel sos`) where you can grab and execute content from the clipboard.
+
+* `#sosset command-options
+
+  The `sosset` magic sets a persistent sos options so you do not have to enter them each time after `#sosrun` or `#sospaste`. For example, if you set `#sosset -i`, you can execute the whole notebook in inspection mode.
 
 The `#` magics would be saved by Jupyter if you download the notebook in .sos file as regular comments. This is why the SoS kernel does not use `%magic` as in the ipython sos extension.
