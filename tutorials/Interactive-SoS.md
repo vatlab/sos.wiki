@@ -151,6 +151,22 @@ WARNING: readonly variable rep is changed from 3 to 4
 
 This is the most convenient way to execute pieces of SoS script in iPython and is used most frequently.
 
+#### Magic `sosset`
+
+If you are tired of entering certain SoS options after magic `%%sos` or `%sospaste`, you can set these options persistently using magic `sosset`. For example, if you set
+
+```
+sosset -p
+```
+
+a transcription will be printed after all commands executed by `%%sos` and `%sospaste` (namely with string interpolation expanded). If you do not want the SoS kernel to actually execute anything, you can set
+
+```
+sosset -i -p
+```
+
+to running sos in `inspection` mode. This allows you to use ipython to interpret SoS script, for debugging, and for pasting expanded scripts to other programs such as RStudio for debugging.
+
 ### A complete example
 
 Suppose you are working on a script
