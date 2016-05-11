@@ -419,7 +419,7 @@ In addition to SoS statements, you can use a few SoS magics in Jupyter notebook.
 
 * `#kernel name`
 
-   This magic set an alternative jupyter kernel to which expanded code (with string interpolation) will be sent. This option will affect all subsequent input, including text pasted using magic #paste. This option allows you to debug script in particular language (`ir` for `R`). You can switch back to the `sos` kernel using command `#set kernel=sos` afterwards. You will of course need to install the kernel before using it. Please refer to [IRKernel](https://github.com/IRkernel/IRkernel) for instructions on how to install the `ir` kernel for `R`.
+   This magic set an alternative jupyter kernel to which expanded code (with string interpolation) will be sent. This option will affect all subsequent input, including text pasted using magic #paste. This option allows you to debug script in particular language (`ir` for `R`). You can switch back to the `sos` kernel using command `#kernel` or `#kernel sos` afterwards. You will of course need to install the kernel before using it. Please refer to [IRKernel](https://github.com/IRkernel/IRkernel) for instructions on how to install the `ir` kernel for `R`.
  
 The `#` magics would be saved by Jupyter if you download the notebook in .sos file as regular comments. This is why the SoS kernel does not use `%magic` as in the ipython sos extension.
 
