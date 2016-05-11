@@ -150,13 +150,16 @@ read.csv("${_input}")
 
 because `${_input}` might contain quotation marks.
 
-SoS also supports a few other conversion operators,
+SoS also supports a few other conversion operators, for
+
+```
+file1='file 1.txt'
+file2='~/SoS/test.sos'
+files=['a.txt', 'b.txt']
+```
 
 | convertor | usage | input | output | Note |
 | :----------| :----- | :----- | :-------| :----- |
-|           |        | file1='file 1.txt' | | |
-|           |        | file2='~/SoS/test.sos' | | |
-|           |        | files=['a.txt', b.txt] | | |
 | s         | str()  | `${file1!s}` | `file 1.txt` |  |
 | r         | repr()  | `${file1!r}` | `'file 1.txt'` |  |
 | q         | quoted() | `${file1!q}` | `file\ 1.txt`| Does not quote string if no special character |
