@@ -1,8 +1,8 @@
-There are two ways to use SoS with ipython and ipython (now called jupyter) notebook.
+There are two ways to use SoS with ipython and ipython notebook ((now called jupyter).
 
 The first method uses sos as a plugin to the ipython interactive python shell, through a system called ipython magic. Under this system, you can enter any python statement (independent of SoS), magics (for example the execution of shell commands through shell magic), and interact with SoS through SoS ipython magic. This hybrid system offers great flexibility and can be very handy for the debugging of SoS scripts.
 
-The second method is based on a SoS kernel in which everything is treated as SoS statement or directive. Some SoS magics are provided for convenience but they are handled by SoS, not ipython. You can use the sos kernel through a console (e.g. `ipython console --kernel sos` or `ipython qtconsole --kernel sos`) but it is much more convenient to use the kernel in Jupyter notebook with a web interface from which you can edit and debug SoS scripts, and save the result in Jupyter notebook (`.ipynb` files) or sos format. 
+The second method is based on a SoS kernel in which everything is treated as SoS statement or directive. Some SoS magics are provided for convenience but they are handled by SoS, not ipython. You can use the sos kernel through a console (e.g. `ipython console --kernel sos` or `ipython qtconsole --kernel sos`) but it is usually more convenient to use the kernel in Jupyter notebook with a web interface from which you can edit and debug SoS scripts, and save the result in Jupyter notebook (`.ipynb` files) or sos format. 
 
 Both methods have their advantages and disadvantages but generally speaking the first method is suitable for (advanced) users who work directly with SoS scripts and use ipython for debugging purposes, and the second method is suitable for users who work with Jupyter notebook to create simple workflows with embedded outputs. 
 
@@ -423,7 +423,6 @@ In addition to SoS statements, you can use a few SoS magics in Jupyter notebook.
 
 The `#` magics would be saved by Jupyter if you download the notebook in .sos file as regular comments. This is why the SoS kernel does not use `%magic` as in the ipython sos extension.
 
-
 ## Using SoS with vim and ipython
 
 If you are a vim (gvim/mvim) user, you might want to use SoS with vim and ipython so that you can send your lines directly to ipython. This section give you a quick tutorial on how to set it up and use it.
@@ -432,9 +431,9 @@ If you are a vim (gvim/mvim) user, you might want to use SoS with vim and ipytho
 ```
 :echo has('python')
 ```
-if you see `1`, you are ok.
+in vim. If you see `1`, your vim is ok. Otherwise you will need to install another version of vim or compile vim from source.
 
-* Make sure that ipython is install for **both the system python and the python you are using**. If you are using another distribution of python (e.g. anaconda python), you have to do something like
+* Make sure that ipython is install for **both the system python and the python you are using**. If you are using another distribution of python (e.g. anaconda python), you might have to do something like
 
 ```
 # if you do not have system pip but have system easy_install
@@ -447,16 +446,15 @@ pip install ipython
 ```
 for your default python.
 
-* Install SoS which installs the sos kernel. Because you are sending text directly from vim to ipython, you will need to use the sos kernel instead of the ipython sos magic.
-
-After installing sos with
+* Install SoS which installs the sos kernel. 
 ```
 pip install sos
 ```
-verify you have the kernel installed using
+Because you are sending text directly from vim to ipython, you will need to use the sos kernel instead of the ipython sos magic. Use command
 ```
 jupyter kernelspec list
 ```
+to verify if the sos kernel is installed.
 
 * Start a ipython console with sos kernel using command
 
@@ -464,15 +462,14 @@ jupyter kernelspec list
 ipython qtconsole --kernel sos
 ```
 
-* Download [`vim-python`](https://github.com/ivanov/vim-ipython) and place both `ipy.vim` and `vim_ipython.py` under `~/.vim/ftplugin/sos`.
-
-* In your `~/.vimrc` (or `~/.gvimrc), make sure you have something like the following:
+* Download [`vim-python`](https://github.com/ivanov/vim-ipython) and place both `ipy.vim` and `vim_ipython.py` under `~/.vim/ftplugin/sos`. In your `~/.vimrc` (or `~/.gvimrc), make sure you have something like the following:
 
 ```
 autocmd BufNewFile,BufRead *.sos set filetype=sos
 syntax on
 filetype plugin on
 ```
+This instructs vim to look for the plugin in the `ftplugin/sos` folder when a file with type `sos` is loaded.
 
 * Now open a `.sos` file, and enter 
 ```
