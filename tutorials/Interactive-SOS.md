@@ -458,22 +458,22 @@ to verify if the sos kernel is installed.
 
 * Start a ipython console with sos kernel using command
 
-```
-ipython qtconsole --kernel sos
-```
+    ```
+    ipython qtconsole --kernel sos
+    ```
 
 * Download [`vim-python`](https://github.com/ivanov/vim-ipython) and place both `ipy.vim` and `vim_ipython.py` under `~/.vim/ftplugin/sos`. In your `~/.vimrc` (or `~/.gvimrc), make sure you have something like the following:
 
-```
-autocmd BufNewFile,BufRead *.sos set filetype=sos
-syntax on
-filetype plugin on
-```
-This instructs vim to look for the plugin in the `ftplugin/sos` folder when a file with type `sos` is loaded.
+    ```
+    autocmd BufNewFile,BufRead *.sos set filetype=sos
+    syntax on
+    filetype plugin on
+    ```
+    This instructs vim to look for the plugin in the `ftplugin/sos` folder when a file with type `sos` is loaded.
 
 * Now open a `.sos` file, and enter 
-```
-:IPython
-```
+    ```
+    :IPython
+    ```
 
 If everything goes smoothly, you should be able to use `Ctrl-S` to send lines to the ipython SoS kernel. 
