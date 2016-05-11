@@ -153,7 +153,7 @@ because `${_input}` might contain quotation marks.
 SoS also supports a few other conversion operators,
 
 | convertor | usage | input | output | Note |
-|<----------| ----- | ----- | -------| ----- |
+| :----------| :----- | :----- | :-------| :----- |
 |           |        | file1='file 1.txt' | | |
 |           |        | file2='~/SoS/test.sos' | | |
 |           |        | files=['a.txt', b.txt] | | |
