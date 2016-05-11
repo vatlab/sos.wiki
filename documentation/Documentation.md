@@ -160,12 +160,12 @@ files=['a.txt', 'b.txt']
 
 | convertor | usage | input | output |
 | :----------| :----- | :----- | :-------|
-| s         | str()  | `${file1!s}` | `file 1.txt` |
-| r         | repr()  | `${file1!r}` | `'file 1.txt'` |
-| q         | quoted() | `${file1!q}` | `file\ 1.txt`|
-| a         | abspath(expanduser()) |  `${file2!a}` | `/path/to/user/SoS/test.sos` |
-| b         | basename()) |  `${file2!a}` | `test.sos` |
-| ,         | ','.join() | `${files!,}` | `a.txt,b.txt`|
+| `s`         | `str()`  | `${file1!s}` | `file 1.txt` |
+| `r`         | `repr()`  | `${file1!r}` | `'file 1.txt'` |
+| `q`         | `quoted()` | `${file1!q}` | `file\ 1.txt`|
+| `a`         | `abspath(expanduser())` |  `${file2!a}` | `/path/to/user/SoS/test.sos` |
+| `b`         | `basename())` |  `${file2!a}` | `test.sos` |
+| `,`         | `','.join()` | `${files!,}` | `a.txt,b.txt`|
 
 For example, the following command
 
