@@ -150,8 +150,21 @@ read.csv("${_input}")
 
 because `${_input}` might contain quotation marks.
 
-SoS supports `!q` (quoted) conversion that converts filenames to proper filenames that can be safely used in shell command. For example, the following command
+SoS also supports a few other conversion operators,
 
+| convertor | usage | input | output | Note |
+|<----------| ----- | ----- | -------| ----- |
+|           |        | file1='file 1.txt' | | |
+|           |        | file2='~/SoS/test.sos' | | |
+|           |        | files=['a.txt', b.txt] | | |
+| s         | str()  | `${file1!s}` | `file 1.txt` |  |
+| r         | repr()  | `${file1!r}` | `'file 1.txt'` |  |
+| q         | quoted() | `${file1!q}` | `file\ 1.txt`| Does not quote string if no special character |
+| a         | abspath(expanduser()) |  `${file2!a}` | `/path/to/user/SoS/test.sos` | |
+| b         | basename()) |  `${file2!a}` | `test.sos` | |
+| ,         | ','.join() | `${files!,}` | `a.txt,b.txt`| |
+
+For example, the following command
 
 ```python
 run('cat ${_input!q}`)
@@ -169,17 +182,9 @@ instead of
 cat Bon Jovi.txt
 ```
 
-for `_input=['Bon Jovi.txt']`.
-
-
-SoS also supports a `,` conversion flag that can be appended to `!r`, `!q`, `!s` (for string representation of a Python object) or just `!`. This tells SoS to join items of sequences by comma instead of a space. For example, sequences results in the following example are joint by `','`:
+for `_input=['Bon Jovi.txt']`. The conversion flags can also be combined, as shown in
 
 ```python
-items   = ['A', 'B', 'C']
-inames  = '${items}'               # A B C
-inames  = '${items!,}'             # A,B,C
-inames  = '${items!r,}'            # 'A','B','C'
-
 files   = ['AB.txt', 'C D.txt']
 fname   = '${files!q,}'            # AB.txt,C\D.txt or AB.txt,'C D.txt'
 ```
