@@ -417,9 +417,9 @@ In addition to SoS statements, you can use a few SoS magics in Jupyter notebook.
 
   The `sosset` magic sets a persistent sos options so you do not have to enter them each time after `#sosrun` or `#sospaste`. For example, if you set `#sosset -i`, you can execute the whole notebook in inspection mode.
 
-* `#kernel name`
+* `#in name`
 
-   This magic set an alternative jupyter kernel to which expanded code (with string interpolation) will be sent. This option will affect all subsequent input, including text pasted using magic #paste. This option allows you to debug script in particular language (`ir` for `R`). You can switch back to the `sos` kernel using command `#kernel` or `#kernel sos` afterwards. You will of course need to install the kernel before using it. Please refer to [IRKernel](https://github.com/IRkernel/IRkernel) for instructions on how to install the `ir` kernel for `R`.
+   This magic set an alternative jupyter kernel to which expanded code (with string interpolation) will be sent. This option will affect all subsequent input, including text pasted using magic #paste. This option allows you to debug script in particular language (e.g. `R`). You can switch back to the `sos` kernel using command `#in` or `#in sos` afterwards. You will of course need to install the kernel before using it. Please refer to [IRKernel](https://github.com/IRkernel/IRkernel) for instructions on how to install the `ir` kernel for `R`.
  
 The `#` magics would be saved by Jupyter if you download the notebook in .sos file as regular comments. This is why the SoS kernel does not use `%magic` as in the ipython sos extension.
 
@@ -475,4 +475,4 @@ With SoS, iPython/Jupter, and vim configured, you can now open a `.sos` file, an
 ```
 :IPython
 ```
-This will connect your vim to the qtconsole you just opened. You can enter commands in the qtconsole directly, or use `Ctrl-S` to send lines to the ipython SoS kernel.
+This will connect your vim to the qtconsole you just opened. You can enter commands in the qtconsole directly, or use `Ctrl-S` to send lines to the ipython SoS kernel. In addition to SoS code, you could send pieces of R or shell scripts (or other languge) to sub-kernels of SoS, by using `#in R`, `#in python`, etc. SoS will expand the text (string interpolated) before they are sent to these kernels.
