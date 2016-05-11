@@ -428,33 +428,33 @@ The `#` magics would be saved by Jupyter if you download the notebook in .sos fi
 If you are a vim (gvim/mvim) user, you might want to use SoS with vim and ipython so that you can send your lines directly to ipython. This section give you a quick tutorial on how to set it up and use it.
 
 * Make sure your vim has python support by running 
-```
-:echo has('python')
-```
-in vim. If you see `1`, your vim is ok. Otherwise you will need to install another version of vim or compile vim from source.
+    ```
+    :echo has('python')
+    ```
+    in vim. If you see `1`, your vim is ok. Otherwise you will need to install another version of vim or compile vim from source.
 
 * Make sure that ipython is install for **both the system python and the python you are using**. If you are using another distribution of python (e.g. anaconda python), you might have to do something like
 
-```
-# if you do not have system pip but have system easy_install
-/usr/bin/easy_install pip   
-/usr/local/bin/pip install ipython notebook
-```
-for system python, and
-```
-pip install ipython
-```
-for your default python.
+    ```
+    # if you do not have system pip but have system easy_install
+    /usr/bin/easy_install pip   
+    /usr/local/bin/pip install ipython notebook
+    ```
+    for system python, and
+    ```
+    pip install ipython
+    ```
+    for your default python.
 
 * Install SoS which installs the sos kernel. 
-```
-pip install sos
-```
-Because you are sending text directly from vim to ipython, you will need to use the sos kernel instead of the ipython sos magic. Use command
-```
-jupyter kernelspec list
-```
-to verify if the sos kernel is installed.
+    ```
+    pip install sos
+    ```
+    Because you are sending text directly from vim to ipython, you will need to use the sos kernel instead of the ipython sos magic. Use command
+    ```
+    jupyter kernelspec list
+    ```
+    to verify if the sos kernel is installed.
 
 * Start a ipython console with sos kernel using command
 
