@@ -50,12 +50,12 @@ After this, you would need to share `/volumes` to the virtual machine,
 # stop docker virtual machine
 $ docker-machine stop
 # add all /Volumes to /Volumes
-$ VBoxManage sharedfolder add "${DOCKER_MACHINE_NAME}" --name Volumes --hostpath /Volumes --automount
+$ VBoxManage sharedfolder add default --name Volumes --hostpath /Volumes --automount
 ```
 
-You would also need to mount `/Volumes` to the docker-machine using the following command
+You would also need to mount `/Volumes` to the docker-machine using the following command after the docker machine starts,
 ```bash
-$ docker-machine ssh "${DOCKER_MACHINE_NAME}" 'sudo mkdir -p /Volumes ; sudo  mount -t vboxsf Volumes /Volumes'
+$ docker-machine ssh default 'sudo mkdir -p /Volumes ; sudo  mount -t vboxsf Volumes /Volumes'
 ```
 but SoS would do this automatically for you if you are using SoS to interact with docker.
 
