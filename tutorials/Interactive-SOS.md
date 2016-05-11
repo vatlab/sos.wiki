@@ -259,12 +259,8 @@ Traceback (most recent call last):
   File "/var/folders/ys/gnzk0qbx5wbdgm531v82xxljv5yqy8/T/tmpm5g6f7k7.py", line 2, in <module>
     print('sleep {} seconds.'.format(_seq))
 NameError: name '_seq' is not defined
----------------------------------------------------------------------------
-RuntimeError                              Traceback (most recent call last)
-<ipython-input-3-afd5a76759ed> in <module>()
-----> 1 get_ipython().magic('sosrunpaste ')
 
----- IGNORED -----
+# IGNORED
 
 RuntimeError: Failed to execute process
 "python(r'''import time
@@ -384,18 +380,18 @@ You can enter any SoS expression and statements in a Jupyter notebook but each c
 
 * You can enter any Python expression and statements. For example, you can write pieces of SoS code
 
-```python
-res_path = '/path/to/resource'
-ref_genome = '${res_path}/hg19'
-```
-and evaluate them.
+    ```python
+    res_path = '/path/to/resource'
+    ref_genome = '${res_path}/hg19'
+    ```
+    and evaluate them.
 
 * You can enter any SoS actions in function or script format. For example, you can execute a shell script using
 
-```python
-run:
-    echo Reference genome is located at ${ref_genome}
-```
+    ```python
+    run:
+        echo Reference genome is located at ${ref_genome}
+    ```
 
 * You can create markdown cells to document your workflow but Jupyter notebook will not save them if you download the notebook in SoS format. A `sos convert` subcommand will be available soon to convert Jupyter notebook to SoS script and retain the markdown comments though.
 
@@ -405,35 +401,45 @@ run:
 
 In addition to SoS statements, you can use a few SoS magics in Jupyter notebook. They are similar to ipython sos magics but the syntax are a bit different. More specifically,
 
-* `#sosdict [reset|keys|all]` 
+* `#dict [reset|keys|all]` 
 
-  The `#sosdict` magic lists or rests the content of SoS dict. Option `reset` resets the dictionary, `keys` lists the keys instead of keys and values, and option `all` lists all content of the SoS dict, including SoS functions.
+  The `#dict` magic lists or rests the content of SoS dict. Option `reset` resets the dictionary, `keys` lists the keys instead of keys and values, and option `all` lists all content of the SoS dict, including SoS functions.
 
-* `#sosrun [workflow] [command-options] [workflow-options]`
+* `#run [workflow] [command-options] [workflow-options]`
 
   The `#sos` magic allows you to specify the workflow to execute (if your notebook contains multiple workflows, which is discouraged), command line options such as `-p` (prepare), `-f` (force, ignore signature), `-v` (verbosity), and workflow-options for a `parameters` section.
 
-* `#sospaste [workflow] [command-options] [workflow-options]`
+* `#paste [workflow] [command-options] [workflow-options]`
 
   This magic is used only for SoS kernel on a console (e.g. `ipython qtconsole --kernel sos`) where you can grab and execute content from the clipboard.
 
-* `#sosset command-options
+* `#set command-options` and `#set kernel=ir`
 
   The `sosset` magic sets a persistent sos options so you do not have to enter them each time after `#sosrun` or `#sospaste`. For example, if you set `#sosset -i`, you can execute the whole notebook in inspection mode.
 
+   Alternatively, it can set an alternative jupyter kernel to which expanded code (with string interpolation) will be sent. This option will affect all subsequent input, including text pasted using magic #paste. This option allows you to debug script in particular language (`ir` for `R`). You can switch back to the `sos` kernel using command `#set kernel=sos` afterwards.
+ 
 The `#` magics would be saved by Jupyter if you download the notebook in .sos file as regular comments. This is why the SoS kernel does not use `%magic` as in the ipython sos extension.
 
 ## Using SoS with vim and ipython
 
 If you are a vim (gvim/mvim) user, you might want to use SoS with vim and ipython so that you can send your lines directly to ipython. This section give you a quick tutorial on how to set it up and use it.
 
-* Make sure your vim has python support by running 
-    ```
-    :echo has('python')
-    ```
-    in vim. If you see `1`, your vim is ok. Otherwise you will need to install another version of vim or compile vim from source.
+* SoS
 
-* Make sure that ipython is install for **both the system python and the python you are using**. If you are using another distribution of python (e.g. anaconda python), you might have to do something like
+    Install SoS with the sos kernel. 
+    ```
+    pip install sos
+    ```
+    Because you are sending text directly from vim to ipython, you will need to use the sos kernel instead of the ipython sos magic. Use command
+    ```
+    jupyter kernelspec list
+    ```
+    to verify if the sos kernel is installed.
+
+* ipython/jupyter
+
+   Make sure that ipython is install for **both the system python and the python you are using**. If you are using another distribution of python (e.g. anaconda python), you might have to do something like
 
     ```
     # if you do not have system pip but have system easy_install
@@ -444,26 +450,18 @@ If you are a vim (gvim/mvim) user, you might want to use SoS with vim and ipytho
     ```
     pip install ipython
     ```
-    for your default python.
-
-* Install SoS which installs the sos kernel. 
-    ```
-    pip install sos
-    ```
-    Because you are sending text directly from vim to ipython, you will need to use the sos kernel instead of the ipython sos magic. Use command
-    ```
-    jupyter kernelspec list
-    ```
-    to verify if the sos kernel is installed.
-
-* Start a ipython console with sos kernel using command
-
+    for your default python. Then, you can start an ipython console with sos kernel using command
     ```
     ipython qtconsole --kernel sos
     ```
 
-* Download [`vim-python`](https://github.com/ivanov/vim-ipython) and place both `ipy.vim` and `vim_ipython.py` under `~/.vim/ftplugin/sos`. In your `~/.vimrc` (or `~/.gvimrc), make sure you have something like the following:
-
+* Vim/Gvim/Mvim
+   
+    Make sure your vim has python support by running 
+    ```
+    :echo has('python')
+    ```
+    in vim. If you see `1`, your vim is ok. Then download [`vim-python`](https://github.com/ivanov/vim-ipython) and place both `ipy.vim` and `vim_ipython.py` under `~/.vim/ftplugin/sos`. In your `~/.vimrc` (or `~/.gvimrc), make sure you have something like the following:
     ```
     autocmd BufNewFile,BufRead *.sos set filetype=sos
     syntax on
@@ -471,9 +469,8 @@ If you are a vim (gvim/mvim) user, you might want to use SoS with vim and ipytho
     ```
     This instructs vim to look for the plugin in the `ftplugin/sos` folder when a file with type `sos` is loaded.
 
-* Now open a `.sos` file, and enter 
-    ```
-    :IPython
-    ```
-
-If everything goes smoothly, you should be able to use `Ctrl-S` to send lines to the ipython SoS kernel. 
+With SoS, iPython/Jupter, and vim configured, you can now open a `.sos` file, and enter 
+```
+:IPython
+```
+This will connect your vim to the qtconsole you just opened. You can enter commands in the qtconsole directly, or use `Ctrl-S` to send lines to the ipython SoS kernel.
