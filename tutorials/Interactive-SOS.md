@@ -417,9 +417,11 @@ In addition to SoS statements, you can use a few SoS magics in Jupyter notebook.
 
   The `sosset` magic sets a persistent sos options so you do not have to enter them each time after `#sosrun` or `#sospaste`. For example, if you set `#sosset -i`, you can execute the whole notebook in inspection mode.
 
-* `#in name`
+* `#with kernel` and `#use kernel`
 
-   This magic set an alternative jupyter kernel to which expanded code (with string interpolation) will be sent. This option will affect all subsequent input, including text pasted using magic #paste. This option allows you to debug script in particular language (e.g. `R`). You can switch back to the `sos` kernel using command `#in` or `#in sos` afterwards. You will of course need to install the kernel before using it. Please refer to [IRKernel](https://github.com/IRkernel/IRkernel) for instructions on how to install the `ir` kernel for `R`.
+   This magic set an alternative jupyter kernel to which expanded code (with string interpolation) will be sent. Kernel specified by `#with kernel` will be reset as soon as the cell is executed whereas kernel set by `#use kernel` will be persistent, affecting all subsequent input, including text pasted using magic #paste. This option allows you to debug script in particular language (e.g. `R`) by switching to the Jupyter kernel of that language. You will of course need to install the kernel before using it. 
+
+   `kernel` can be any [Jupyter supported kernels](https://github.com/ipython/ipython/wiki/IPython-kernels-for-other-languages). In particular, you can use `ir` for R kernel (alias `R` is also acceptable), `python3` for python3, `iperl` for perl, `bash` for bash. Please refer to [IRKernel](https://github.com/IRkernel/IRkernel) for instructions on how to install the `ir` kernel for `R`.
  
 The `#` magics would be saved by Jupyter if you download the notebook in .sos file as regular comments. This is why the SoS kernel does not use `%magic` as in the ipython sos extension.
 
