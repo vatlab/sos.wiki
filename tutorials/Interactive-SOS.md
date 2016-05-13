@@ -1,8 +1,8 @@
 There are two ways to use SoS with ipython and ipython notebook ((now called jupyter).
 
-The first method uses sos as a plugin to the ipython interactive python shell, through a system called ipython magic. Under this system, you can enter any python statement (independent of SoS), magics (for example the execution of shell commands through shell magic), and interact with SoS through SoS ipython magic. This hybrid system offers great flexibility and can be very handy for the debugging of SoS scripts.
+The first method uses sos as a plugin to the **ipython interactive python shell** or **jupyter notebook with python kernel** (with a web interface), through a system called **ipython magic**. Under this system, you can enter any python statement (independent of SoS), magics (for example the execution of shell commands through shell magic), and interact with SoS through SoS ipython magic. This hybrid system offers great flexibility and can be very handy for the debugging of SoS scripts.
 
-The second method is based on a SoS kernel in which everything is treated as SoS statement or directive. Some SoS magics are provided for convenience but they are handled by SoS, not ipython. You can use the sos kernel through a console (e.g. `ipython console --kernel sos` or `ipython qtconsole --kernel sos`) but it is usually more convenient to use the kernel in Jupyter notebook with a web interface from which you can edit and debug SoS scripts, and save the result in Jupyter notebook (`.ipynb` files) or sos format. 
+The second method is based on a **SoS kernel** in which everything is treated as SoS statement or directive. Some SoS magics are provided for convenience but they are handled by SoS, not ipython. You can use the sos kernel through a ipython console (e.g. `ipython console --kernel sos` or `ipython qtconsole --kernel sos`) but it is usually more convenient to use the kernel in **Jupyter notebook**  from which you can edit and debug SoS scripts, and save the result in Jupyter notebook (`.ipynb` files) or sos format. 
 
 Both methods have their advantages and disadvantages but generally speaking the first method is suitable for (advanced) users who work directly with SoS scripts and use ipython for debugging purposes, and the second method is suitable for users who work with Jupyter notebook to create simple workflows with embedded outputs. 
 
@@ -366,14 +366,6 @@ $ sos convert myscript.sos --notebook myscript.ipynb
 
 and open the resulting notebook from the web interface. Each section of the script will be converted to a code block of Jupyter notebook.
 
-You can save the notebook to a SoS script using `File` -> `Download As` -> `SoS`, or using command
-
-```
-$ sos convert myscript.ipynb --sos myscript.sos
-```
-
-The SoS conversion process is more clever in that it will insert markdown cells as comments, and add indexes if no section header is used. You can set `--index yes|no` to add or stop adding section headers.
-
 ### Using the SoS kernel
 
 You can enter any SoS expression and statements in a Jupyter notebook but each cell needs to be a valid SoS script. That is to say, 
@@ -424,6 +416,33 @@ In addition to SoS statements, you can use a few SoS magics in Jupyter notebook.
    `kernel` can be any [Jupyter supported kernels](https://github.com/ipython/ipython/wiki/IPython-kernels-for-other-languages). In particular, you can use `ir` for R kernel (alias `R` is also acceptable), `python3` for python3, `iperl` for perl, `bash` for bash. Please refer to [IRKernel](https://github.com/IRkernel/IRkernel) for instructions on how to install the `ir` kernel for `R`.
  
 We use shorter words for magics in SoS kernel because no other magics are allowed in this environment.
+
+### Convert `.ipynb` files to `.sos`
+
+You can save the notebook to a SoS script using `File` -> `Download As` -> `SoS`, or using command
+
+```
+$ sos convert myscript.ipynb --sos myscript.sos
+```
+
+The conversion process will strip all results (which can be useful if you would like to version control your notebook without results) but keep cell information and SoS magics. However, **SoS files converted from Jupyter notebooks cannot be executed by the `sos` command if it contains SoS magics such as `%use R` ** because of non-interactive execution of SoS steps and more rigorous structure required for SoS scripts. You will generally need to 
+
+1. Remove `%` magic from the notebook and replace cells with
+
+    ```
+    %with R
+      R code
+    ```
+    to
+    ```
+    R:
+      R code
+    ```
+    The latter quires the `R code` to be self-contained and does not require definitions from other cells.
+
+2. Add section headers such as `[10]`, and `[human_10]` to the SoS steps if they are executed separately. 
+
+These can be done either in Jupyter notebook or a text editor. Note that Jupyter notebooks converted from a working `.sos` file already have these features so they will work just fine if you convert back from Jupyter notebook, and you can keep your Jupyter notebook executable in batch mode by removing `%` magics after using them for debug, and use section headers for different steps.
 
 ## Using SoS with vim and ipython
 
