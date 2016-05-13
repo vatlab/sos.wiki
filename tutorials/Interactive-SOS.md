@@ -425,7 +425,7 @@ You can save the notebook to a SoS script using `File` -> `Download As` -> `SoS`
 $ sos convert myscript.ipynb --sos myscript.sos
 ```
 
-The conversion process will strip all results (which can be useful if you would like to version control your notebook without results) but keep cell information and SoS magics. However, **SoS files converted from Jupyter notebooks cannot be executed by the `sos` command if it contains SoS magics such as `%use R` ** because of non-interactive execution of SoS steps and more rigorous structure required for SoS scripts. You will generally need to 
+The conversion process will strip all results (which can be useful if you would like to version control your notebook without results) but keep cell information and SoS magics. However, **SoS files converted from Jupyter notebooks cannot be executed by the `sos` command if it contains SoS magics such as `%use R`** because of non-interactive execution of SoS steps and more rigorous structure required for SoS scripts. You will generally need to 
 
 1. Remove `%` magic from the notebook and replace cells with
 
