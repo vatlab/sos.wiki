@@ -401,29 +401,29 @@ You can enter any SoS expression and statements in a Jupyter notebook but each c
 
 In addition to SoS statements, you can use a few SoS magics in Jupyter notebook. They are similar to ipython sos magics but the syntax are a bit different. More specifically,
 
-* `#dict [reset|keys|all]` 
+* `%dict [reset|keys|all]` 
 
-  The `#dict` magic lists or rests the content of SoS dict. Option `reset` resets the dictionary, `keys` lists the keys instead of keys and values, and option `all` lists all content of the SoS dict, including SoS functions.
+  The `%dict` magic lists or rests the content of SoS dict. Option `reset` resets the dictionary, `keys` lists the keys instead of keys and values, and option `all` lists all content of the SoS dict, including SoS functions.
 
-* `#run [workflow] [command-options] [workflow-options]`
+* `%run [workflow] [command-options] [workflow-options]`
 
-  The `#sos` magic allows you to specify the workflow to execute (if your notebook contains multiple workflows, which is discouraged), command line options such as `-p` (prepare), `-f` (force, ignore signature), `-v` (verbosity), and workflow-options for a `parameters` section.
+  The `%sos` magic allows you to specify the workflow to execute (if your notebook contains multiple workflows, which is discouraged), command line options such as `-p` (prepare), `-f` (force, ignore signature), `-v` (verbosity), and workflow-options for a `parameters` section.
 
-* `#paste [workflow] [command-options] [workflow-options]`
+* `%paste [workflow] [command-options] [workflow-options]`
 
   This magic is used only for SoS kernel on a console (e.g. `ipython qtconsole --kernel sos`) where you can grab and execute content from the clipboard.
 
-* `#set command-options`
+* `%set command-options`
 
-  The `sosset` magic sets a persistent sos options so you do not have to enter them each time after `#sosrun` or `#sospaste`. For example, if you set `#sosset -i`, you can execute the whole notebook in inspection mode.
+  The `%set` magic sets a persistent sos options so you do not have to enter them each time after `%run` or `%paste`. For example, if you set `%set -i`, you can execute the whole notebook in inspection mode.
 
-* `#with kernel` and `#use kernel`
+* `%with kernel`, `%use kernel` and `%restart kernel`
 
-   This magic set an alternative jupyter kernel to which expanded code (with string interpolation) will be sent. Kernel specified by `#with kernel` will be reset as soon as the cell is executed whereas kernel set by `#use kernel` will be persistent, affecting all subsequent input, including text pasted using magic #paste. This option allows you to debug script in particular language (e.g. `R`) by switching to the Jupyter kernel of that language. You will of course need to install the kernel before using it. 
+   This magic set an alternative jupyter kernel to which expanded code (with string interpolation) will be sent. Kernel specified by `%with kernel` will be reset as soon as the cell is executed whereas kernel set by `%use kernel` will be persistent, affecting all subsequent input, including text pasted using magic `%paste`. `%restart` specified kernel without affecting the current kernel choice. This option allows you to debug script in particular language (e.g. `R`) by switching to the Jupyter kernel of that language. You will of course need to install the kernel before using it. 
 
    `kernel` can be any [Jupyter supported kernels](https://github.com/ipython/ipython/wiki/IPython-kernels-for-other-languages). In particular, you can use `ir` for R kernel (alias `R` is also acceptable), `python3` for python3, `iperl` for perl, `bash` for bash. Please refer to [IRKernel](https://github.com/IRkernel/IRkernel) for instructions on how to install the `ir` kernel for `R`.
  
-The `#` magics would be saved by Jupyter if you download the notebook in .sos file as regular comments. This is why the SoS kernel does not use `%magic` as in the ipython sos extension.
+We use shorter words for magics in SoS kernel because no other magics are allowed in this environment.
 
 ## Using SoS with vim and ipython
 
