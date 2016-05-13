@@ -1,4 +1,4 @@
-There are two ways to use SoS with ipython and ipython notebook ((now called jupyter).
+There are two ways to use SoS with [ipython](https://ipython.org/) and [Jupyter](http://jupyter.org/) (formerly ipython notebook).
 
 The first method uses sos as a plugin to the **ipython interactive python shell** or **jupyter notebook with python kernel** (with a web interface), through a system called **ipython magic**. Under this system, you can enter any python statement (independent of SoS), magics (for example the execution of shell commands through shell magic), and interact with SoS through SoS ipython magic. This hybrid system offers great flexibility and can be very handy for the debugging of SoS scripts.
 
