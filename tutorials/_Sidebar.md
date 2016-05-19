@@ -7,21 +7,22 @@
 - [Example 3: Use wildcards to derive output file names](Examples#example-3-use-wildcards-to-derive-output-file-names)
     - [Example 3: Use docker image to process data](Examples#example-3-use-docker-image-to-process-data)
 
-**Interactive SoS**
-- [Using SoS with ipython](Interactive-SoS#using-sos-with-ipython)
-    - [Setting up ipython](Interactive-SoS#setting-up-ipython)
-    - [SoS ipython magics](Interactive-SoS#sos-ipython-magics)
-        - [Magic `sosdict`](Interactive-SoS#magic-sosdict)
-        - [Magic `sos`](Interactive-SoS#magic-sos)
-        - [Magic `sospaste`](Interactive-SoS#magic-sospaste)
-        - [Magic `sosset`](Interactive-SoS#magic-sosset)
-    - [A complete example](Interactive-SoS#a-complete-example)
-- [Using SoS with Jupyter notebook](Interactive-SoS#using-sos-with-jupyter-notebook)
-    - [Installing the SoS kernel](Interactive-SoS#installing-the-sos-kernel)
-    - [Creating a SoS Jupyter notebook](Interactive-SoS#creating-a-sos-jupyter-notebook)
-    - [Using the SoS kernel](Interactive-SoS#using-the-sos-kernel)
-    - [SOS Magics](Interactive-SoS#sos-magics)
-- [Using SoS with vim and ipython](Interactive-SoS#using-sos-with-vim-and-ipython)
+**Interactive Sos**
+- [Using SoS with ipython](Interactive-SOS#using-sos-with-ipython)
+    - [Setting up ipython](Interactive-SOS#setting-up-ipython)
+    - [SoS ipython magics](Interactive-SOS#sos-ipython-magics)
+        - [Magic `sosdict`](Interactive-SOS#magic-sosdict)
+        - [Magic `sos`](Interactive-SOS#magic-sos)
+        - [Magic `sospaste`](Interactive-SOS#magic-sospaste)
+        - [Magic `sosset`](Interactive-SOS#magic-sosset)
+    - [A complete example](Interactive-SOS#a-complete-example)
+- [Using SoS with Jupyter notebook](Interactive-SOS#using-sos-with-jupyter-notebook)
+    - [Installing the SoS kernel](Interactive-SOS#installing-the-sos-kernel)
+    - [Creating a SoS Jupyter notebook](Interactive-SOS#creating-a-sos-jupyter-notebook)
+    - [Using the SoS kernel](Interactive-SOS#using-the-sos-kernel)
+    - [SOS Magics](Interactive-SOS#sos-magics)
+    - [Convert `.ipynb` files to `.sos`](Interactive-SOS#convert-ipynb-files-to-sos)
+- [Using SoS with vim and ipython](Interactive-SOS#using-sos-with-vim-and-ipython)
 
 **Quick Start**
 - [Organize your scripts as a SoS script](Quick-Start#organize-your-scripts-as-a-sos-script)
@@ -30,7 +31,7 @@
 - [Execute steps in parallel](Quick-Start#execute-steps-in-parallel)
 - [Generating reports for your analysis](Quick-Start#generating-reports-for-your-analysis)
 
-**SoS Docker guide**
+**Sos Docker Guide**
 - [What is docker and why it is helpful](SoS-Docker-guide#what-is-docker-and-why-it-is-helpful)
 - [Installing and configuring docker](SoS-Docker-guide#installing-and-configuring-docker)
     - [Configuration for Mac](SoS-Docker-guide#configuration-for-mac)
@@ -39,7 +40,7 @@
 - [Writing a workflow with docker support](SoS-Docker-guide#writing-a-workflow-with-docker-support)
 - [Limitations](SoS-Docker-guide#limitations)
 
-**SoS Reporting guide**
+**Sos Reporting Guide**
 - [Reporting features of Script of Scripts](SoS-Reporting-guide#reporting-features-of-script-of-scripts)
 - [Action `report`](SoS-Reporting-guide#action-report)
 - [Pandoc with HTML and pdf output](SoS-Reporting-guide#pandoc-with-html-and-pdf-output)
