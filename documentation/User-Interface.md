@@ -317,6 +317,20 @@ This subcommand can read/write three configuration files
 
 The global and local configuration files will be loaded by default. Other configuration files can be specified using option `-c` of the `sos run` command. Options defined in these configuration file will be available to the script as dictionary `CONFIG`. 
 
+Note that you can set complex datatypes from command line using Python expressions,
+
+```
+sos config --set 'a={"b":1}'
+```
+
+although 
+
+```
+sos config --set a.b=1
+```
+
+is easier to write if you only need to set one key `b` in dictionary `a`.
+
 ### subcommand `analyze` (or `summarize`) (Not Implemented)
 
 SoS saves runtime information during the execution of SoS script. Such information includes the start and end time of each step, CPU and memory usage, and the size of the current working directory. Users can learn the details of a previous run by running command
