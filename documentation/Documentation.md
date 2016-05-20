@@ -1576,6 +1576,12 @@ Note that version mismatch triggers a warning message, not an error. If you woul
 fail_if(check_R_library('ggplot2', '1.0.0+') != 0, 'Version 1.0.0 or newer version of ggplot2 is required')
 ```
 
+The default R library repo is `http://cran.us.r-project.org`. It is possible to customize the repo, for example:
+
+```
+check_R_library('Rmosek', repos = "http://download.mosek.com/R/7")
+```
+
 #### Action `perl`, `ruby`
 
 Action `perl(script)` execute the passed script using `perl` interpreter. Action `ruby(script)` execute the passed script using `ruby` interpreter.
