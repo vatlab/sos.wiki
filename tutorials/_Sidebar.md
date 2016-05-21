@@ -7,7 +7,7 @@
 - [Example 3: Use wildcards to derive output file names](Examples#example-3-use-wildcards-to-derive-output-file-names)
     - [Example 3: Use docker image to process data](Examples#example-3-use-docker-image-to-process-data)
 
-**Interactive Sos**
+**Interactive SOS**
 - [Using SoS with ipython](Interactive-SOS#using-sos-with-ipython)
     - [Setting up ipython](Interactive-SOS#setting-up-ipython)
     - [SoS ipython magics](Interactive-SOS#sos-ipython-magics)
@@ -31,7 +31,7 @@
 - [Execute steps in parallel](Quick-Start#execute-steps-in-parallel)
 - [Generating reports for your analysis](Quick-Start#generating-reports-for-your-analysis)
 
-**Sos Docker Guide**
+**SoS Docker guide**
 - [What is docker and why it is helpful](SoS-Docker-guide#what-is-docker-and-why-it-is-helpful)
 - [Installing and configuring docker](SoS-Docker-guide#installing-and-configuring-docker)
     - [Configuration for Mac](SoS-Docker-guide#configuration-for-mac)
@@ -40,7 +40,7 @@
 - [Writing a workflow with docker support](SoS-Docker-guide#writing-a-workflow-with-docker-support)
 - [Limitations](SoS-Docker-guide#limitations)
 
-**Sos Reporting Guide**
+**SoS Reporting guide**
 - [Reporting features of Script of Scripts](SoS-Reporting-guide#reporting-features-of-script-of-scripts)
 - [Action `report`](SoS-Reporting-guide#action-report)
 - [Pandoc with HTML and pdf output](SoS-Reporting-guide#pandoc-with-html-and-pdf-output)
