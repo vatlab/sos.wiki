@@ -981,32 +981,14 @@ $ sos run test.sos -v0
 
 Similar to option `for_each`, if the variable is an attribute of an object (e.g. `aligned.output`), the iterator variable will be named without the attribute part (e.g. `_aligned` for `paired_with='aligned.output'`).
 
-#### Option `expand`
+#### Option `pattern`
 
-This option uses named wildcards to expand pattern to multiple input files. It basically expand sequences between `{ }` and create one filename for each item in the sequence. For example, in the following example, variables `name` and `par` are expanded in pattern `{name}-{par}.txt' to form `a-10.txt` and `b-20.txt`. The same parameter is used in output for form output files. 
-
-```python
-[step]
-name = ['a', 'b']
-par = [10, 20]
-input:  expand='{name}-{par}.txt'
-output: expand='{name}-processed-{par}.txt'
-run('echo ${output}; touch ${output}')
-```
-
-Note that:
-
-1. Option `expand` will override default step input and generate input files for the step.
-2. Option `expand` accepts multiple patterns such as `expand=['{name}-{par}.txt', '{name}-{par}.cfg']`.
-
-#### Option `extract`
-
-This option does the reverse of option `expand`. It uses named wildcards to match pattern to all input files, and creates step variables for these wildcard objects. For example,
+This option does the reverse of function `expand_pattern`. It uses named wildcards to match pattern to all input files, and creates step variables for these wildcard objects. For example,
 
 ```python
 [step]
-input:  'a-20.txt', 'b-10.txt', extract = '{name}-{par}.txt'
-output: expand = '{name}-processed-{par}.txt'
+input:  'a-20.txt', 'b-10.txt', pattern = '{name}-{par}.txt'
+output: expand_pattern('{name}-processed-{par}.txt')
 run('echo ${output}; touch ${output}')
 ```
 
@@ -1021,12 +1003,12 @@ output: expand = '{_name}-processed-{_par}.txt'
 run('echo ${_output}; touch ${_output}')
 ```
 
-Option `extract` supports multiple pattern matching with different wildcards. For example:
+Option `pattern` supports multiple pattern matching with different wildcards. For example:
 
 ```
 [step]
-input: 'a-20.txt', 'b-10.txt', extract = ['{name}-{par}.txt', '{base}.{ext}']
-output: expand = ['{name}-processed-{par}.txt', '{base}-{ext}.out']
+input: 'a-20.txt', 'b-10.txt', pattern = ['{name}-{par}.txt', '{base}.{ext}']
+output: expand_pattern(['{name}-processed-{par}.txt', '{base}-{ext}.out'])
 run('echo ${_output}; touch ${_output}')
 ```
 
@@ -1053,7 +1035,7 @@ run('command to merge multiple fasta files.')
 Here the `skip` option gets the value of `True` if there is only one input file. The command to merge multiple input files would then be skipped.
 
 Another use of option `skip` is to assign it a function. In this case, this function will be applied
-to each input group with `_input` as the first variable and all `paired_with`, `extract`, `loop` variables (e.g. `_loopvar`) as keyword arguments. The input group will be skipped if this function returns `False`. For example,
+to each input group with `_input` as the first variable and all `paired_with`, `pattern`, `loop` variables (e.g. `_loopvar`) as keyword arguments. The input group will be skipped if this function returns `False`. For example,
 
 ```
 [10]
@@ -1094,15 +1076,14 @@ steps have been completed.
 Options of step `input` are evaluated in the following orders:
 
 1. A list of input files, if specified, would replace `input`, which is by default output from the previous step.
-2. Option `expand` replaces default input files with filenames expanded from pattern.
-3. Option `filetype` filters input files. **The output becomes `input`**.
-4. Option `group_by` groups the files into several groups, named `_input`
-5. Option `for_each` repeat `_input` for each loop var, named `_loopvar` if `for_each='loopvar'`.
-6. Option `paired_with` pairs one or more variables with `input`, variable `paired` is paired with `input`
+2. Option `filetype` filters input files. **The output becomes `input`**.
+3. Option `group_by` groups the files into several groups, named `_input`
+4. Option `for_each` repeat `_input` for each loop var, named `_loopvar` if `for_each='loopvar'`.
+5. Option `paired_with` pairs one or more variables with `input`, variable `paired` is paired with `input`
     and variable `_paired` is paired with `_input` in each loop if `paired_with='paired'`
-7. Option `extract` extract variables from filenames in `input`. Variable `extracted` is paired with `input`
+6. Option `pattern` extract variables from filenames in `input`. Variable `extracted` is paired with `input`
     and variable `_extracted` is paired with `_input` in each loop if `extract='{extracted}_other_part'`.
-8. Option `skip` optionally skip all or part of the input groups.
+7. Option `skip` optionally skip all or part of the input groups.
 
 The differences between looped and non-loop steps are sumarized in the following figure
 
@@ -1126,9 +1107,11 @@ output:  'accepted_hits.bam'
 output:  aligned_reads, bam_stats
 
 output:  'aligned/*.bam'
+
+output:  expand_pattern('aligned_{samples}.bam')
 ```
 
-In case of `input` loop, step `output` actually determines variable `_output` for each input loop. For example, the following step accepts one or more bam files and index them using command `samtools index`. The input files are passed one
+In the last example, function `expand_pattern` is used to contruct list of files from items of a sequence `samples`. In case of `input` loop, step `output` actually determines variable `_output` for each input loop. For example, the following step accepts one or more bam files and index them using command `samtools index`. The input files are passed one
 by one so generate multiple `output` files (`'${_input}.bai'`). 
 
 ```python
@@ -1147,24 +1130,6 @@ The use of variable `output` in this scenario is discouraged because `output`, a
 ```python
 output: [x + '.bai' for x in bamfiles]
 ```
-
-#### Option `expand`
-
-Option pattern treats variables in `{}` in the passed patterns (more than one pattern is allowed) as wildcard variables and generate output filenames from items of these variables. For example, if `samples=['A', 'B', 'C']` and `temp=[10, 20, 20]`,
-
-```
-expand='{}-{}-result.txt'
-```
-
-would produce three output files.
-
-```
-A-10-result.txt
-B-20-result.txt
-C-20-result.txt
-```
-
-This feature is usually used with [input extract](Documentation#option-extract) to derive output files from input files.
 
 #### Option `dynamic`
 
@@ -1772,7 +1737,7 @@ Function `get_output(cmd)` returns the output of command (decoded in `UTF-8`), w
 
 ### Function `expand_pattern`
 
-Function `expand_pattern` is the function alternative to output option `pattern`.
+Function `expand_pattern` expands a string to multiple ones using items of variables quoted between `{ }`. For example,
 
 ```python
 output: expand_pattern('{a}_{b}.txt')
@@ -1781,16 +1746,10 @@ output: expand_pattern('{a}_{b}.txt')
 is equivalent to
 
 ```python
-output: expand='{a}_{b}.txt'
+output: ['{x}_{y}.txt' for x,y in zip(a, b)]
 ```
 
-It can however be used if you would like to post-process outcome of the `pattern` option, for example,
-
-```
-output: [x for x in expand_pattern('{a}_{b}.txt') if '200' not in x]
-```
-
-removes output files if the output file contains `200`.
+if `a` and `b` are sequences of the same length.
 
 ### SoS `logger` object
 
