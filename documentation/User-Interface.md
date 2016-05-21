@@ -270,9 +270,8 @@ It is also worth noting that you are a VIM user, it is highly recommended that y
 ### subcommand `config`
 
 ```
-$ sos config -h
 usage: sos config [-h] [-g] [-c CONFIG_FILE]
-                  (--get [OPTION [OPTION ...]] | --unset OPTION [OPTION ...] | --set KEY=VALUE [KEY=VALUE ...])
+                  (--get [OPTION [OPTION ...]] | --unset OPTION [OPTION ...] | --set KEY VALUE [KEY VALUE ...])
                   [-v {0,1,2,3,4}]
 
 The config command displays, set, and unset configuration variables defined in
@@ -283,9 +282,9 @@ optional arguments:
   -g, --global          If set, change global (~/.sos/config.yaml) instead of
                         local (.sos/config.yaml) configuration
   -c CONFIG_FILE, --config CONFIG_FILE
-                        User specified configuration file. This file will not
-                        be automatically loaded by SoS but can be specified
-                        using option `-c`
+                        User specified configuration file in YAML format. This
+                        file will not be automatically loaded by SoS but can
+                        be specified using option `-c`
   --get [OPTION [OPTION ...]]
                         Display values of specified configuration. The
                         arguments of this option can be a single configuration
@@ -300,13 +299,19 @@ optional arguments:
                         allowed to match more options (e.g. '*timeout', or '*'
                         for all options, quotation is needed to avoid shell
                         expansion).
-  --set KEY=VALUE [KEY=VALUE ...]
-                        Set one or more arguments as one or more 'key=value'
-                        pairs. The value should be quoted if it is a string.
+  --set KEY VALUE [KEY VALUE ...]
+                        --set KEY VALUE sets VALUE to variable KEY. The value
+                        can be any valid python expression (e.g. 5 for integer
+                        5 and '{"c": 2, "d": 1}' for a dictionary) with
+                        invalid expression (e.g. val without quote) considered
+                        as string. Syntax 'A.B=v' can be used to add {'B': v}
+                        to dictionary 'A', and --set KEY VALUE1 VALUE2 ...
+                        will create a list with multiple values.
   -v {0,1,2,3,4}, --verbosity {0,1,2,3,4}
                         Output error (0), warning (1), info (2), debug (3) and
                         trace (4) information to standard output (default to
                         2).
+
 ```
 
 This subcommand can read/write three configuration files
@@ -320,13 +325,13 @@ The global and local configuration files will be loaded by default. Other config
 Note that you can set complex datatypes from command line using Python expressions,
 
 ```
-sos config --set 'a={"b":1}'
+sos config --set a '{"b":1}'
 ```
 
 although 
 
 ```
-sos config --set a.b=1
+sos config --set a.b 1
 ```
 
 is easier to write if you only need to set one key `b` in dictionary `a`.
