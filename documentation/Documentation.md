@@ -1005,8 +1005,8 @@ This option does the reverse of option `expand`. It uses named wildcards to matc
 
 ```python
 [step]
-input:  'a-20.txt', 'b-10.txt', pattern = '{name}-{par}.txt'
-output: pattern = '{name}-processed-{par}.txt'
+input:  'a-20.txt', 'b-10.txt', extract = '{name}-{par}.txt'
+output: expand = '{name}-processed-{par}.txt'
 run('echo ${output}; touch ${output}')
 ```
 
@@ -1016,8 +1016,8 @@ When wildcard objects are accessed as step variables, both variable names with a
 
 ```python
 [step]
-input:  'a-20.txt', 'b-10.txt', pattern = '{name}-{par}.txt', group_by='single'
-output: pattern = '{_name}-processed-{_par}.txt'
+input:  'a-20.txt', 'b-10.txt', extract = '{name}-{par}.txt', group_by='single'
+output: expand = '{_name}-processed-{_par}.txt'
 run('echo ${_output}; touch ${_output}')
 ```
 
@@ -1025,8 +1025,8 @@ Option `extract` supports multiple pattern matching with different wildcards. Fo
 
 ```
 [step]
-input: 'a-20.txt', 'b-10.txt', pattern = ['{name}-{par}.txt', '{base}.{ext}']
-output: pattern = ['{name}-processed-{par}.txt', '{base}-{ext}.out']
+input: 'a-20.txt', 'b-10.txt', extract = ['{name}-{par}.txt', '{base}.{ext}']
+output: expand = ['{name}-processed-{par}.txt', '{base}-{ext}.out']
 run('echo ${_output}; touch ${_output}')
 ```
 
@@ -1781,7 +1781,7 @@ output: expand_pattern('{a}_{b}.txt')
 is equivalent to
 
 ```python
-output: pattern='{a}_{b}.txt'
+output: expand='{a}_{b}.txt'
 ```
 
 It can however be used if you would like to post-process outcome of the `pattern` option, for example,
