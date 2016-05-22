@@ -450,7 +450,7 @@ If you are a vim (gvim/mvim) user, you might want to use SoS with vim and ipytho
 
 * SoS
 
-    Install SoS with the sos kernel. 
+    Install SoS with the sos kernel and vim-sos plugins. 
     ```
     pip install sos
     ```
@@ -480,20 +480,16 @@ If you are a vim (gvim/mvim) user, you might want to use SoS with vim and ipytho
 
 * Vim/Gvim/Mvim
    
-    Make sure your vim has python support by running 
-    ```
-    :echo has('python')
-    ```
-    in vim. If you see `1`, your vim is ok. Then download [`vim-python`](https://github.com/ivanov/vim-ipython) and place both `ipy.vim` and `vim_ipython.py` under `~/.vim/ftplugin/sos`. In your `~/.vimrc` (or `~/.gvimrc), make sure you have something like the following:
+    Edit your `~/.vimrc` (or `~/.gvimrc) and make sure you have something like the following:
     ```
     autocmd BufNewFile,BufRead *.sos set filetype=sos
     syntax on
     filetype plugin on
     ```
-    This instructs vim to look for the plugin in the `ftplugin/sos` folder when a file with type `sos` is loaded.
+    This instructs vim to look for the plugin in the sos-created `ftplugin/sos` folder when a file with type `sos` is loaded.
 
 With SoS, iPython/Jupter, and vim configured, you can now open a `.sos` file, and enter 
 ```
 :IPython
 ```
-This will connect your vim to the qtconsole you just opened. You can enter commands in the qtconsole directly, or use `Ctrl-S` to send lines to the ipython SoS kernel. In addition to SoS code, you could send pieces of R or shell scripts (or other languge) to sub-kernels of SoS, by using `#in R`, `#in python`, etc. SoS will expand the text (string interpolated) before they are sent to these kernels.
+This will connect your vim to the qtconsole you just opened. You can enter commands in the qtconsole directly, or use `Shift-Enter` (or `Ctrl-S`) to send current line or selection to the ipython SoS kernel. In addition to SoS code, you could send pieces of R or shell scripts (or other languge) to sub-kernels of SoS, by using `%use R`, `%use python`, etc. SoS will expand the text (string interpolated) before they are sent to these kernels.
