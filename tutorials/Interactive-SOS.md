@@ -477,6 +477,7 @@ If you are a vim (gvim/mvim) user, you might want to use SoS with vim and ipytho
     ```
     ipython qtconsole --kernel sos
     ```
+    Running the command in the background does not seem to work.
 
 * Vim/Gvim/Mvim
    
