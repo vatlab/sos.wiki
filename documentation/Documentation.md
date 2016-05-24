@@ -1003,17 +1003,6 @@ output: expand = '{_name}-processed-{_par}.txt'
 run('echo ${_output}; touch ${_output}')
 ```
 
-Option `pattern` supports multiple pattern matching with different wildcards. For example:
-
-```
-[step]
-input: 'a-20.txt', 'b-10.txt', pattern = ['{name}-{par}.txt', '{base}.{ext}']
-output: expand_pattern(['{name}-processed-{par}.txt', '{base}-{ext}.out'])
-run('echo ${_output}; touch ${_output}')
-```
-
-will produce 4 files: `a-processed-20.txt`, `b-processed-10.txt`, `a-20-txt.out`, `b-10-txt.out`, due to multiple pattern specifications.
-
 Please note that the sigil `{}` is exclusively used for named wildcards and you should not use `${}` because it will be interpreted as strings.
 
 #### Option `skip`
