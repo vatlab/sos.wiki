@@ -16,7 +16,7 @@ sos magic is installed by default when you install sos. A profile has been creat
 ipython --profile sos 
 ```
 
-You can slso load the extension using command `%load_ext sos_magic` after ipython starts in its default profile, or edit `~/.ipython/profile_default/ipython_config.py` and add `sos_magic` to `c.InteractiveShellApp.extensions` so that the extension is loaded automatically to your default profile. 
+You can slso load the extension using command `%load_ext sos_magic` after ipython starts in its default profile, or edit `~/.ipython/profile_default/ipython_config.py` and add `sos_magic` to `c.InteractiveShellApp.extensions` so that the extension is loaded automatically to your default profile. The latter is useful if you would like to use the ipython mode in Jupyter notebook (```jupyter notebook``` and select python as your kernel).
 
 ### SoS ipython magics
 
