@@ -388,9 +388,9 @@ You can enter any SoS expression and statements in a Jupyter notebook but each c
         echo Reference genome is located at ${ref_genome}
     ```
 
-* You can create markdown cells to document your workflow but Jupyter notebook will not save them if you download the notebook in SoS format. A `sos convert` subcommand will be available soon to convert Jupyter notebook to SoS script and retain the markdown comments though.
+* You can create markdown cells to document your workflow. They cannot be rendered in Jupyter notebook because Jupyter does not accept string interpolation for markdown cells. These cells will be saved as reports if you save notebook in .sos format.
 
-* Enter complete SoS steps. You will have to add a section header such as `[10]` to be able to specify step `input:`, step `output` etc. With improvement to the SoS kernel, the output of cells with SoS steps will display input and output files, report, and tables and figures in your step `output`.
+* Enter complete SoS steps with or without headers. Section headers are usually ignored because the cells are executed interactively regardless of the specified step indexes. 
 
 ### SOS Magics
 
