@@ -10,10 +10,13 @@ Both methods have their advantages and disadvantages but generally speaking the 
 
 ### Setting up ipython
 
-* Install ipython
-* Get a copy of `misc/sos_magic.py` from [github](https://github.com/BoPeng/SOS/blob/master/misc/sos_magic.py) or your local SoS clone.
-* Copy `misc/sos_magic.py` to `~/.ipython/extensions/`
-* Load the extension using command `%load_ext sos_magic` after ipython starts. It is highly recommended that you edit `~/.ipython/profile_default/ipython_config.py` and add `sos_magic` to `c.InteractiveShellApp.extensions` so that the extension is loaded automatically. 
+sos magic is installed by default when you install sos. A profile has been created for you so that you can use it by command
+
+```
+ipython --profile sos 
+```
+
+You can slso load the extension using command `%load_ext sos_magic` after ipython starts in its default profile, or edit `~/.ipython/profile_default/ipython_config.py` and add `sos_magic` to `c.InteractiveShellApp.extensions` so that the extension is loaded automatically to your default profile. 
 
 ### SoS ipython magics
 
