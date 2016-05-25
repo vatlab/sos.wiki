@@ -337,7 +337,7 @@ Using this method, you can execute your SoS script step by step and make sure ev
 
 ### Installing the SoS kernel
 
-The SoS installation process will install a SoS kernel by default. The only catch is that ipython/jupyter needs to be installed before the kernel extension can be installed. To verify if you have the sos kernel installed, type
+The SoS installation process will install a SoS kernel by default. To verify if you have the sos kernel installed, type
 
 ```
 $ jupyter kernelspec list
