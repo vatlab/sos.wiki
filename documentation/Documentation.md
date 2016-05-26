@@ -166,6 +166,7 @@ files=['a.txt', 'b.txt']
 | `e`         | `expanduser()` | `${file2!e}` | `/path/to/user/SoS/test.sos`|
 | `a`         | `abspath(expanduser())` |  `${file2!a}` | `/path/to/user/SoS/test.sos` |
 | `b`         | `basename())` |  `${file2!a}` | `test.sos` |
+| `d`         | `dirname())` |  `${file2!d}` | `/path/to/user/SoS/` |
 | `,`         | `', '.join()` | `${files!,}` | `a.txt, b.txt`|
 
 For example, the following command
