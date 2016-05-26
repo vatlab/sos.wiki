@@ -6,6 +6,8 @@ The second method is based on a **SoS kernel** in which everything is treated as
 
 Both methods have their advantages and disadvantages but generally speaking the first method is suitable for (advanced) users who work directly with SoS scripts and use ipython for debugging purposes, and the second method is suitable for users who work with Jupyter notebook to create simple workflows with embedded outputs. 
 
+Note: SoS can make use of imagemagick to preview images so please install imagemagick and python package `wand` (`pip install wand`) if you would like to preview some file types.
+
 ## Using SoS with ipython
 
 ### Setting up ipython
