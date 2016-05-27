@@ -510,16 +510,12 @@ Therefore two ways to use spyder with SoS:
     * Record connection file id from command line, or by running `%connect_info` from the console if you cannot find it.
     * Start `spyder`, select `consoles` -> `Connect an existing kernel`. Put connection id and connect.
 
-2. Make sos your default kernel.
+2. Make sos your default kernel by adding 
 
-    *  add 
-
-        ```
-        c.IPKernelApp.kernel_class =  'pysos.kernel.SoS_Kernel'
-        ```
-        to `~/.ipython/profile_default/ipython_config.py` .
-
-    * Start `spyder` and use spyder as usual.
+    ```
+    c.IPKernelApp.kernel_class =  'pysos.kernel.SoS_Kernel'
+    ```
+    to `~/.ipython/profile_default/ipython_config.py` . You can then start `spyder` and use spyder as usual.
 
 You can open and edit `.sos` files within spyder, and second pieces of SoS code to the embedded console. This makes `spyder` an excellent GUI for SoS.
 
