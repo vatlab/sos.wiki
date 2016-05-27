@@ -6,8 +6,6 @@ The second method is based on a **SoS kernel** in which everything is treated as
 
 Both methods have their advantages and disadvantages but generally speaking the first method is suitable for (advanced) users who work directly with SoS scripts and use ipython for debugging purposes, and the second method is suitable for users who work with Jupyter notebook to create simple workflows with embedded outputs. 
 
-Note: SoS can make use of imagemagick to preview images so please install imagemagick and python package `wand` (`pip install wand`) if you would like to preview some file types.
-
 ## Using SoS with ipython
 
 ### Setting up ipython
@@ -499,3 +497,39 @@ With SoS, iPython/Jupter, and vim configured, you can now open a `.sos` file, an
 :IPython
 ```
 This will connect your vim to the qtconsole you just opened. You can enter commands in the qtconsole directly, or use `Shift-Enter` (or `Ctrl-S`) to send current line or selection to the ipython SoS kernel. In addition to SoS code, you could send pieces of R or shell scripts (or other languge) to sub-kernels of SoS, by using `%use R`, `%use python`, etc. SoS will expand the text (string interpolated) before they are sent to these kernels.
+
+## Using SoS with spyder
+
+spyder is a Python GUI that works well with ipython, and therefore SoS if you configure it properly. Spyder should be readily available if you use Anaconda python, or you can install spyder according to instructions on the [spyder website](https://pythonhosted.org/spyder/).
+
+Therefore two ways to use spyder with SoS:
+
+1. Connect spyder to an existing qtconsole with sos kernel
+
+    * Start a qtconsole with sos kernel using command `jupyter qtconsole --kernel sos`
+    * Record connection file id from command line, or by running `%connect_info` from the console if you cannot find it.
+    * Start `spyder`, select `consoles` -> `Connect an existing kernel`. Put connection id and connect.
+
+2. Make sos your default kernel.
+
+    *  add 
+
+        ```
+        c.IPKernelApp.kernel_class =  'pysos.kernel.SoS_Kernel'
+        ```
+        to `~/.ipython/profile_default/ipython_config.py` .
+
+    * Start `spyder` and use spyder as usual.
+
+You can open and edit `.sos` files within spyder, and second pieces of SoS code to the embedded console. This makes `spyder` an excellent GUI for SoS.
+
+## More notes:
+
+1. Installing [imagemagick](http://www.imagemagick.org/script/index.php) and python package `wand` (`pip install wand`) helps SoS preview more image types. Please install imagemagick if some files cannot be previewed on your system.
+
+2. You can make sos your default kernel of qtconsole if you add 
+
+    ```
+    c.IPKernelApp.kernel_class =  'pysos.kernel.SoS_Kernel'
+    ```
+    to `~/.ipython/profile_default/ipython_config.py` .
