@@ -528,4 +528,8 @@ You can open and edit `.sos` files within spyder, and second pieces of SoS code 
     ```
     c.IPKernelApp.kernel_class =  'pysos.kernel.SoS_Kernel'
     ```
-    to `~/.ipython/profile_default/ipython_config.py` .
+    to `~/.ipython/profile_default/ipython_config.py` . With this setting, you can start a qtconsole with SoS kernel with command
+
+    ```
+    jupyter qtconsole
+    ```
