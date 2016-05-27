@@ -418,6 +418,10 @@ In addition to SoS statements, you can use a few SoS magics in Jupyter notebook.
 
    `kernel` can be any [Jupyter supported kernels](https://github.com/ipython/ipython/wiki/IPython-kernels-for-other-languages). In particular, you can use `ir` for R kernel (alias `R` is also acceptable), `python3` for python3, `iperl` for perl, `bash` for bash. Please refer to [IRKernel](https://github.com/IRkernel/IRkernel) for instructions on how to install the `ir` kernel for `R`.
 
+* `%cd`
+
+   Change current working directory to specified directory. This magic currently does not support special syntax of the `%cd` magic of ipython.
+
 * `%any-shell-command` such as `%ls` and `%pwd`
 
    If any other command is enterred after `%`, sos will treat the rest of the line as a shell command and execute it. Only single-line commands are supported.
