@@ -521,7 +521,7 @@ You can open and edit `.sos` files within spyder, and second pieces of SoS code 
 
 ## More notes:
 
-1. Installing [imagemagick](http://www.imagemagick.org/script/index.php) and python package `wand` (`pip install wand`) helps SoS preview more image types. Please install imagemagick if some files cannot be previewed on your system.
+1. Installing [imagemagick](http://www.imagemagick.org/script/index.php) and python package [`wand`](http://docs.wand-py.org/en/0.4.2/) helps SoS preview more image types. Please install imagemagick if some files cannot be previewed on your system.
 
 2. You can make sos your default kernel of qtconsole if you add 
 
