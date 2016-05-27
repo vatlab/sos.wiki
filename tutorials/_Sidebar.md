@@ -23,6 +23,8 @@
     - [SOS Magics](Interactive-SOS#sos-magics)
     - [Convert `.ipynb` files to `.sos`](Interactive-SOS#convert-ipynb-files-to-sos)
 - [Using SoS with vim and ipython](Interactive-SOS#using-sos-with-vim-and-ipython)
+- [Using SoS with spyder](Interactive-SOS#using-sos-with-spyder)
+- [More notes:](Interactive-SOS#more-notes)
 
 **Quick Start**
 - [Organize your scripts as a SoS script](Quick-Start#organize-your-scripts-as-a-sos-script)
