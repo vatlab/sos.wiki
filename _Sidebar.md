@@ -1,14 +1,14 @@
 
-**documentation**
+**Documentation**
 
 * [[Documentation|Documentation]]
-* [[Feature comparison|Feature-comparison]]
+* [[Feature Comparison|Feature-comparison]]
 * [[User Interface|User-Interface]]
 
-**tutorials**
+**Tutorials**
 
 * [[Examples|Examples]]
-* [[Interactive SOS|Interactive-SOS]]
+* [[Interactive Sos|Interactive-SOS]]
 * [[Quick Start|Quick-Start]]
-* [[SoS Docker guide|SoS-Docker-guide]]
-* [[SoS Reporting guide|SoS-Reporting-guide]]
+* [[Sos Docker Guide|SoS-Docker-guide]]
+* [[Sos Reporting Guide|SoS-Reporting-guide]]
