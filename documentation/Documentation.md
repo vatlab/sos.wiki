@@ -17,14 +17,13 @@ Specification of SoS format version 1.0.
 The SoS syntax obeys the following grammar, given in extended Backus-Naur form (EBNF):
 
 ```
-Script         = {comment}, {statement}, [parameter_step], {step};
+Script         = {comment}, {statement}, {step};
 comment        = "#", text, NEWLINE
 report         = "!", [" ", text], NEWLINE
-parameter_step = "[parameters]", NEWLINE, {[comment], assignment}
 assignment     = name, "=", expression, NEWLINE
 ```
 
-That is to say, a SoS script contains **comments**, **report**, **statements**, an optional **parameter step** with multiple assignment statements, and one or more SoS **steps**. Here `name`, `expression` and `statement` are arbitrary [Python](http://www.python.org) names, expression and statements with added SoS features. **SoS requires Python 3 and does not support Python 2.x specific syntax**
+That is to say, a SoS script contains **comments**, **report**, **statements**, and one or more SoS **steps**. Here `name`, `expression` and `statement` are arbitrary [Python](http://www.python.org) names, expression and statements with added SoS features. **SoS requires Python 3 and does not support Python 2.x specific syntax**
 
 ```
 step           = step_header,
@@ -32,6 +31,7 @@ step           = step_header,
                  {{statement}, [input | output | depends ]},
                  [process, NEWLINE, {script} ]
 step_header    = "[", names, [":", names | options], "]", NEWLINE
+parameter      = "parameter", ":", assignment
 input          = "input", ":", [expressions], [",", options], NEWLINE
 output         = "output", ":", [expressions], [",", options], NEWLINE
 depends        = "depends", ":", [expressions], [",", options], NEWLINE
@@ -214,7 +214,7 @@ Comments in a SoS script are mostly meaningful, meaning that they will be displa
 * **Script description**: Description of SoS script consists of comment blocks after the shabang block and before any workflow description or SoS statement.
 * **Workflow descriptions**: Description of individual workflows consists of comment blocks after a comment line with only workflow name and before any SoS statement. Workflow descriptions can be put at the front of the script or between sections.
 * **Step description**: Comments after section head and before the first SoS statement are step descriptions/
-* **Parameter description**: Comments before each parameter in the [parameters section](#command-line-options) are parameter descriptions.
+* **Parameter description**: Comments before each parameter are parameter descriptions.
 
 For example,
 
@@ -226,9 +226,9 @@ For example,
 
 # human
 # align raw reads to human genome
-[parameters]
+
 # path to STAR
-star_path = '~/bin/STAR'
+parameter: star_path = '~/bin/STAR'
 
 [*_1]
 # prepare index
@@ -282,9 +282,9 @@ For example,
 
 # human
 # align raw reads to human genome
-[parameters]
+
 # path to STAR
-star_path = '~/bin/STAR'
+parameter: star_path = '~/bin/STAR'
 
 [*_1]
 output:   'figure.png'
@@ -325,39 +325,40 @@ In addition to user-defined global variables, SoS defines the following variable
 
 ### Optional arguments
 
-SoS looks for a `[parameters]` section for command line options and their default arguments. The format of each variable is
+Any variable assignment prefixed with `parameter:` can accept values from command  line. The format of such lines are
+
 
 ```
 # comment
-var_name = default_value
+parameter: var_name = default_value
 ```
 
 The default value can be number, string, list of string, or expressions that return values of these types. Other types can be used as long as they can be converted to these types from user-provided values. For example
 
 ```
 # path to tool gatk
-gatk_path = '~/bin/GATK'
+parameter: gatk_path = '~/bin/GATK'
 ```
 
 defines a variable `gatk_path` with default value `'~/bin/GATK'`.
 
 ```
 # A list of sample names
-sample_names=[]
+parameter: sample_names=[]
 ```
 
 defines a variable `sample_name` with default value `[]`. And
 
 ```python
 # path to gatk
-gatk_path=CONFIG['gatk_path']
+parameter: gatk_path=CONFIG['gatk_path']
 ```
 
 uses `gatk_path` from a YAML-based configuration file (specified from command line using option `-c`) as default value. You can set default value for `CONFIG` inside SoS script via:
 
 ```python
 # path to gatk
-gatk_path=CONFIG.get('gatk_path', '/default/path/to/gatk')
+parameter: gatk_path=CONFIG.get('gatk_path', '/default/path/to/gatk')
 ```
 
 so that if configuration files are not supplied the default value `/default/path/to/gatk` will be used.
@@ -379,14 +380,14 @@ In cases where there is no suitable default values and/or command line arguments
 
 ```python
 # cutoff value
-cutoff = int
+parameter: cutoff = int
 ```
 
 This will force the users to provide an integer to this parameter. You can do the same for lists but SoS assumes that you need a **list of strings**. For example, the following definition
 
 ```python
 # input bam files
-bam_files = list
+parameter: bam_files = list
 ```
 
 request a list of strings from command line. SoS will return a list even if only one value is provided.
@@ -422,7 +423,7 @@ Because this SoS script defines only one workflow (`mapping`), you do not have t
 sos run myscript.sos --input input1.fasta
 ```
 
-Unnumbered workflow steps are assumed to be the first (with index `0`) of a workflow unless they have other meanings (e.g. `parameters` or
+Unnumbered workflow steps are assumed to be the first (with index `0`) of a workflow unless they have other meanings (e.g. 
 [auxiliary step](auxiliary-workflow-steps-and-makefile-style-dependency-rules)).
 
 ### Multiple workflows
@@ -532,13 +533,7 @@ A_0 + B        # step 0 of A, followed by B
 A_-50 + B + C  # up to step 50 of workflow A, followed by B, and C
 ```
 
-This syntax can be used from the command line (option `workflow`, e.g. `sos-runner myscript.sos align+call`) or used to execute [nested workflows](#nested-workflow) inside the SoS script. Note that parameters steps of each subworkflow will be executed before it. For example,
-
-```python
-A_0 + B
-```
-
-will execute parameters step of `A` (with command line arguments), step `0` of `A`, parameters step of `B` (with command line argument), and all steps of `B`. Command line arguments might be used multiple times and SoS is not be able to identify misspecified (and thus unused) arguments in this case.
+This syntax can be used from the command line (option `workflow`, e.g. `sos-runner myscript.sos align+call`) or used to execute [nested workflows](#nested-workflow) inside the SoS script. 
 
 It is worth noting that combined workflow might work differently from when they are executed individually (e.g. default input of `B` is changed from empty to output of `A_0`), and it is up to the user to resolve conflicts between them (e.g. the same parameters with different types might be used in the workflows). Running a combined workflow in `inspect` mode is always a good idea to test complex workflows.
 
@@ -576,7 +571,7 @@ sos_run('a+b')
 sos_run('a+c')
 ```
 
-defines workflows `d` that will execute steps `d_1`, `a_1`, `a_2`, `b_0`, `d_2`,  `a_1`, `a_2`, and `c_0`. The parameters step for each workflow will be executed before any step in the workflow is executed.
+defines workflows `d` that will execute steps `d_1`, `a_1`, `a_2`, `b_0`, `d_2`,  `a_1`, `a_2`, and `c_0`. 
 
 Nested workflows, like other SoS actions, can be executed repeatedly, for example,
 
@@ -597,9 +592,8 @@ would execute the complete workflow `b` 20 times each with a different parameter
 Nested workflows can also be used to compose workflows from user-provided options through command line arguments, configuration files, and even results from previous steps. For example, the following example
 
 ```
-[parameters]
 # aligner steps to use to align the reads 
-aligner = CONFIG.get('aligner', 'bwa')
+parameter: aligner = CONFIG.get('aligner', 'bwa')
 
 [bwa_1]
 [bwa_2]
@@ -618,8 +612,6 @@ Finally, if all or part of a nested work is defined in another script, you can s
 [default]
 sos_run('call+align', source=["call.sos", "align.sos"])
 ```
-
-The parameters steps of the current sos script and from `call.sos` and `align.sos` will be executed before `default`, `call` and `align` workflows, respectively.
 
 The `source` option of the example essentially inserts the specified scripts into the existing script and might introduce conflicting workflows or workflow steps. A safer way to execute workflows from other scripts is to import them with an alias (namespace), using the dictionary form of option `source`. For example, if both `call.sos` and `align.sos` defines a `default` workflow, you will have to call them as follows:
 
@@ -683,9 +675,8 @@ The whole step will be skipped as if it is not defined at all in the script. Thi
 The second format takes a value, which is usually an expression that will be evaluated when the step is executed. For example, in the following workflow,
 
 ```
-[parameters]
 # tool suite to align the reads
-quality_check = True
+parameter: quality_check = True
 
 [10: skip= not quality_check]
 ```
@@ -825,9 +816,8 @@ passes only files with the first line starting with string `##fileformat=VCF4.1`
 SoS by default passes all input files to step process as a single list. Option `group_by` pass input files in groups, each time with a subset of input files named `_input`. SoS allows you to group input by `single` (individual file), `pairs` (match first half of files with the second half),  `combinations` (all unordered combinations of 2-sets), `pairwise` (all adjacent 2-sets), or chunks of size `N` (integer `group_by=3` or string `group_by='4'`). For example, with the following sos script
 
 ```
-[parameters]
 # how to group input files
-group = 'all'
+parameter: group = 'all'
 
 [0]
 print('group_by=${group}')
