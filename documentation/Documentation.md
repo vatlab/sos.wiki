@@ -51,7 +51,7 @@ A SoS step consists of a header with one or more names, optional options. The bo
 
 This documentation is a comprehensive reference to all SoS features. Please refer to this [SoS quick start tutorial](https://github.com/bpeng2000/SOS/wiki/Quick-Start) to learn some basics of SoS before diving into the details.
 
-## Language (Python)
+## SoS Syntax
 
 SoS uses [Python](http://www.python.org) expressions and statements. If you are unfamiliar with Python, you can learn some basics of Python, usually in less than half a day, by reading some Python tutorials (e.g. [the official python tutorial](https://docs.python.org/3/tutorial/)). This [short introduction](https://docs.python.org/3/tutorial/introduction.html) is good enough for you to use SoS.
 
@@ -196,18 +196,8 @@ fname   = '${files!q,}'            # AB.txt,C\D.txt or AB.txt,'C D.txt'
 
 If the default sigil conflicts with the script used, an alternative sigil can be used. Please see section [option `sigil`](#option-sigil) for details.
 
-## File header
 
-A SoS script usually starts with lines
-
-```python
-#!/usr/bin/env sos-runner
-#fileformat=SOS1.0
-```
-
-The first line allows the script to be executed by command `sos-runner` if it is executed as an executable script. The second line tells SoS the format of the script. The `#fileformat` line does not have to be the first or second line but should be in the first comment block. SOS format 1.0 is assumed if no format line is present.
-
-## Comments
+### Comments
 
 Comments in a SoS script are mostly meaningful, meaning that they will be displayed in output of commands such as `sos show script`. More specifically
 
@@ -267,9 +257,85 @@ Workflow mouse:  align raw reads to mouse genome
   Step mouse_2:       align reads to mouse genome
 ```
 
-## Report
+### Sections
 
-Lines that start with `'! '` are report lines. Text after `'! '` (starts from the third column) will be written to a report file after string interpolation. A line with a single `'!'` is also accepted and will output a newline to the report.
+SoS defines workflows that consists of multiple steps. A step is marked by a section head in the format of
+
+```
+[names: options]
+```
+
+The detailed syntax of section names and acceptable options are described below.
+
+### Cells
+
+Cells define blocks of SoS steps that will be executed as a single block when a sos script is executed interactively in the Spyder IDE. Basically, a line starts with
+
+```
+#%% 
+```
+
+will be treated by Spyder as the start of a new cell. 
+
+### File formats and extensions
+
+SoS can be used in different ways with different file formats.
+
+* The first format is the SoS workflow format that is the focus of this documentation. It usually has extension `.sos` although the SoS interpreter does not require files with such an extension.
+* The second format is the Jupyter `.ipynb` format if you use the SoS kernel with Jupyter. SoS works as a kernel of Jupyter that accepts pieces of SoS scripts (cells) while keeping a global SoS dictionary. 
+* The last format is `.sosnb` format which is a transition format between interactive `.ipynb` and batch `.sos` format. Files in such format is 
+  usually exported from Jupyter (or converted by sos using command `sos convert mynotebook.ipynb --sos`). This format uses `#%%` to define cells and 
+  can be executed interactively in Spyder, or execute in from command line.
+
+### Script style function
+
+SoS allows you to write SoS `action` (basically a Python function) in a special script format. For example,
+
+```
+R('''
+pdf('${input}')
+plot(0, 0)
+dev.off()
+''', workdir='result')
+```
+
+can be written as
+
+```
+R:     workdir='result'
+pdf('${_input}')
+plot(0, 0)
+dev.off()
+```
+
+**The script is a string without quotation marks** and the normal string interpolation will take place. Also, SoS will dedent the text (remove all common leading white spaces) so you can write the example as
+
+```
+R:  workdir='result'
+    pdf('${_input}')
+    plot(0, 0)
+    dev.off()
+```
+
+if you prefer. Because all SoS keywords starts from the first column, indentation can help avoid trouble if your script contains strings such as `[1]` and `option:`.
+
+Although the script format is more concise and easier to read, it is limited to actions that accept a string as its first parameter and cannot return value or be used within `try/except` of `if/else` statements.
+
+
+### Report lines
+
+SoS provides a `[report](#action-report)` action that writes reports to a default or specified file. In addition
+to its function and script formats 
+
+```
+report('There are ${len(samples)} samples')
+report:
+  There are ${len(samples)} with names
+  ${sample_names}
+
+```
+
+sos treats lines that start with `'! '` as report lines. Text after `'! '` (starts from the third column) will be written to a report file after string interpolation. A line with a single `'!'` is also accepted and will output a newline to the report.
 
 For example,
 
@@ -304,11 +370,33 @@ Date: Apr. 2016
 ![result](figure.png)
 ```
 
-after the execution of the pipeline. Action [`report`](#action-report) can also write to this report and provides more flexible and powerful ways of reporting different types of results. Action [`pandoc`](#action-pandoc) can be used to convert the report to various formats. Note that
+after the execution of the pipeline. 
 
-* Although markdown is generally used, SoS does not restrict the type of report a script generates. If so desired, you can use this mechanism to generate a log file in plain text format, a HTML file with fancy style, any flavor of markdown that you can post-process, or a `.Rmd` file that can be loaded into RMarkdown.
+Parameters to the `report` action can be specified in the first line of the report block followed by an empty report line. For example
 
-* The report is generated from the steps that are executed so the content can be controlled with parameters and configuration files. 
+```
+
+! output='alternative.md'
+!
+! == some analysis
+! ![result](${output})
+```
+
+will write the report to a specified file, instead of the default report channel of sos.
+
+
+## File header
+
+A SoS script usually starts with lines
+
+```python
+#!/usr/bin/env sos-runner
+#fileformat=SOS1.0
+```
+
+The first line allows the script to be executed by command `sos-runner` if it is executed as an executable script. The second line tells SoS the format of the script. The `#fileformat` line does not have to be the first or second line but should be in the first comment block. SOS format 1.0 is assumed if no format line is present.
+
+
 
 ## Global definitions
 
@@ -1207,6 +1295,8 @@ run('echo "some text" > ${_output!q}')
 
 use inline (interpreted and executed by SoS) python code or shell script to generate `a.txt`. 
 
+SoS accepts a list of runtime options that controls how the step process is executed.
+
 #### External `task`
 
 If a job is long and time consuming, it is much preferred to submit them as separate tasks to be executed, for example, on a cluster system. These jobs should be specified using the `task` keyword, which marks the beginning of a task, with optional runtime options to control its execution. For example,
@@ -1275,49 +1365,6 @@ task: concurrent=True
 run('command with ${_pars}')
 ```
 
-#### Script format
-
-SoS allows you to write SoS `action` in a special script format. For example,
-
-```
-[10]
-input: group_by='single'
-
-R('''
-pdf('${input}')
-plot(0, 0)
-dev.off()
-''', workdir='result')
-```
-
-can be written as
-
-```
-[10]
-input: group_by='single'
-R:     workdir='result'
-pdf('${_input}')
-plot(0, 0)
-dev.off()
-```
-
-**The script is a string without quotation marks** and the normal string interpolation will take place. Also, SoS will dedent the text (remove all common leading white spaces) so you can write the example as
-
-```
-[10]
-input:
-    group_by='single'
-R:  workdir='result'
-    pdf('${_input}')
-    plot(0, 0)
-    dev.off()
-```
-
-if you prefer. Because all SoS keywords starts from the first column, indentation can help avoid trouble if your script contains strings such as `[1]` and `option:`.
-
-Although the script format is more concise and easier to read, it is limited to actions that accept a string as its first parameter and cannot return value or be used within `try/except` of `if/else` statements.
-
-SoS accepts a list of runtime options that controls how the step process is executed.
 #### Option `workdir`
 
 Default to current working directory.
@@ -1663,6 +1710,14 @@ Note that the `download` action uses up to 5 processes to download files. You ca
 #### Action `report`
 
 Action `report(script, filename=None, mode='a')` writes the specified script to the report channel, or to a file with specified `filename`. It will by default append to the report (`mode='a'`) but you can start a new report with `mode='w'`.
+
+
+Note that:
+
+* Although markdown is generally used, SoS does not restrict the type of report a script generates. If so desired, you can use this mechanism to generate a log file in plain text format, a HTML file with fancy style, any flavor of markdown that you can post-process, or a `.Rmd` file that can be loaded into RMarkdown.
+
+* The report is generated from the steps that are executed so the content can be controlled with parameters and configuration files. 
+
 
 #### Action `pandoc`
 
