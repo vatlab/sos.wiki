@@ -54,12 +54,17 @@ This documentation is a comprehensive reference to all SoS features. Please refe
 
 SoS uses [Python](http://www.python.org) expressions and statements. If you are unfamiliar with Python, you can learn some basics of Python, usually in less than half a day, by reading some Python tutorials (e.g. [the official python tutorial](https://docs.python.org/3/tutorial/)). This [short introduction](https://docs.python.org/3/tutorial/introduction.html) is good enough for you to use SoS.
 
-SoS makes two modifications to standard Python syntax.
+SoS makes two modifications to standard Python syntax
 
 * String literals quoted by single triple quotes (`''' '''`) are considered to be raw strings.
 * String literals are format string that will be [interpolated](#string-interpolation) using SoS defined sigil.
 
-These changes are made to make the inclusion of scripts easier in a SoS script and are only effective for Python statements in SoS scripts. Modules defined and imported in other python files are interpreted by a standard Python interpreter.
+and introduces the following SoS-specific syntax:
+
+* `[names: options]` line to define steps of workflows
+* special directives such as `input:`
+* A special script style of function calls for SoS actions
+
 
 ### Raw multi-line strings
 
@@ -123,8 +128,6 @@ title      = 'Result for the first sample {} is invalid'.format(sample_names[0])
 ```
 
 but string interpolation is recommended for multi-line scripts because it is easier to read.
-
-### Conversion and format
 
 SoS interpolation also support all string format and conversion specification as in the [Python string format specifier](https://docs.python.org/2/library/string.html#formatspec), that is to say, you can use `: specifier` at the end of the expression to control the format of the output. For example
 
@@ -196,67 +199,7 @@ fname   = '${files!q,}'            # AB.txt,C\D.txt or AB.txt,'C D.txt'
 If the default sigil conflicts with the script used, an alternative sigil can be used. Please see section [option `sigil`](#option-sigil) for details.
 
 
-### Comments
-
-Comments in a SoS script are mostly meaningful, meaning that they will be displayed in output of commands such as `sos show script`. More specifically
-
-* **Script description**: Description of SoS script consists of comment blocks after the shabang block and before any workflow description or SoS statement.
-* **Workflow descriptions**: Description of individual workflows consists of comment blocks after a comment line with only workflow name and before any SoS statement. Workflow descriptions can be put at the front of the script or between sections.
-* **Step description**: Comments after section head and before the first SoS statement are step descriptions/
-* **Parameter description**: Comments before each parameter are parameter descriptions.
-
-For example,
-
-```python
-#!/usr/bin/env sos-runner
-#fileformat=SOS1.0
-
-# This is a demo script for SoS comments.
-
-# human
-# align raw reads to human genome
-
-# path to STAR
-parameter: star_path = '~/bin/STAR'
-
-[*_1]
-# prepare index
-run:
-   command1
-
-[human_2]
-# align reads to human genome
-run:
-   command2
-
-# mouse
-# align raw reads to mouse genome
-[mouse_2]
-# align reads to mouse genome
-run:
-   command3
-```
-
-defines two workflows (`human` and `mouse`). Assuming the sos script is named `test.sos`, the output of command `sos show test.sos` would be
-
-```
-This is a demo script for SoS comments.
-
-Available workflows: human, mouse
-Workflow human:  align raw reads to human genome
-  Parameters:
-    star_path         path to STAR  (default: '~/bin/STAR' )
-  Step human_1:       prepare index
-  Step human_2:       align reads to human genome
-
-Workflow mouse:  align raw reads to mouse genome
-  Parameters:
-    star_path         path to STAR  (default: '~/bin/STAR' )
-  Step mouse_1:       prepare index
-  Step mouse_2:       align reads to mouse genome
-```
-
-### Sections
+### Section header for workflow steps
 
 SoS defines workflows that consists of multiple steps. A step is marked by a section head in the format of
 
@@ -264,27 +207,16 @@ SoS defines workflows that consists of multiple steps. A step is marked by a sec
 [names: options]
 ```
 
-The detailed syntax of section names and acceptable options are described below.
+The header should start with a `[` from the beginning of a line and end with a `]`. It can contain one or more names with optional section options. 
 
-### Cells
+### SoS directives
 
-Cells define blocks of SoS steps that will be executed as a single block when a sos script is executed interactively in the Spyder IDE. Basically, a line starts with
+SoS introduces a number of directives to specify elements of workflows, including
 
-```
-#%% 
-```
+* `parameter:` to define command line options
+* `input:`, `output:`, `depends:` to define input, output, and dependent files of workflow steps, and 
+* `task:` to define (long) tasks that will be executed as separate tasks
 
-will be treated by Spyder as the start of a new cell. 
-
-### File formats and extensions
-
-SoS can be used in different ways with different file formats.
-
-* The first format is the SoS workflow format that is the focus of this documentation. It usually has extension `.sos` although the SoS interpreter does not require files with such an extension.
-* The second format is the Jupyter `.ipynb` format if you use the SoS kernel with Jupyter. SoS works as a kernel of Jupyter that accepts pieces of SoS scripts (cells) while keeping a global SoS dictionary. 
-* The last format is `.sosnb` format which is a transition format between interactive `.ipynb` and batch `.sos` format. Files in such format is 
-  usually exported from Jupyter (or converted by sos using command `sos convert mynotebook.ipynb --sos`). This format uses `#%%` to define cells and 
-  can be executed interactively in Spyder, or execute in from command line.
 
 ### Script style function
 
