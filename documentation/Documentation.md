@@ -19,7 +19,6 @@ The SoS syntax obeys the following grammar, given in extended Backus-Naur form (
 ```
 Script         = {comment}, {statement}, {step};
 comment        = "#", text, NEWLINE
-report         = "!", [" ", text], NEWLINE
 assignment     = name, "=", expression, NEWLINE
 ```
 
@@ -320,69 +319,6 @@ R:  workdir='result'
 if you prefer. Because all SoS keywords starts from the first column, indentation can help avoid trouble if your script contains strings such as `[1]` and `option:`.
 
 Although the script format is more concise and easier to read, it is limited to actions that accept a string as its first parameter and cannot return value or be used within `try/except` of `if/else` statements.
-
-
-### Report lines
-
-SoS provides a `[report](#action-report)` action that writes reports to a default or specified file. In addition
-to its function and script formats 
-
-```
-report('There are ${len(samples)} samples')
-report:
-  There are ${len(samples)} with names
-  ${sample_names}
-
-```
-
-sos treats lines that start with `'! '` as report lines. Text after `'! '` (starts from the third column) will be written to a report file after string interpolation. A line with a single `'!'` is also accepted and will output a newline to the report.
-
-For example,
-
-```python
-#!/usr/bin/env sos-runner
-#fileformat=SOS1.0
-
-! == My report
-! Date: Apr. 2016
-
-# human
-# align raw reads to human genome
-
-# path to STAR
-parameter: star_path = '~/bin/STAR'
-
-[*_1]
-output:   'figure.png'
-R:
-   R script
-
-! == some analysis
-! ![result](${output})
-```
-
-will generate a text file
-
-```
-== My report
-Date: Apr. 2016
-== some analysis
-![result](figure.png)
-```
-
-after the execution of the pipeline. 
-
-Parameters to the `report` action can be specified in the first line of the report block followed by an empty report line. For example
-
-```
-
-! output='alternative.md'
-!
-! == some analysis
-! ![result](${output})
-```
-
-will write the report to a specified file, instead of the default report channel of sos.
 
 
 ## File header
