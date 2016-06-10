@@ -11,7 +11,6 @@
     - [Cells](Documentation#cells)
     - [File formats and extensions](Documentation#file-formats-and-extensions)
     - [Script style function](Documentation#script-style-function)
-    - [Report lines](Documentation#report-lines)
 - [File header](Documentation#file-header)
 - [Global definitions](Documentation#global-definitions)
 - [Command line options](Documentation#command-line-options)
