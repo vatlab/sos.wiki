@@ -13,7 +13,16 @@ Specification of SoS format version 1.0.
 * **Task**: Part or all step process that will be executed and monitored outside of SoS. These are usually resource intensive jobs that will take long time to complete.
 * **Action**: SoS or user-defined Python functions. They differ from regular Python functions in that they may behave differently in different running mode of SoS (e.g. ignore when executed in inspect mode).
 
-The SoS syntax obeys the following grammar, given in extended Backus-Naur form (EBNF):
+A SoS **script** defines one or more **workflows**, and each workflow consits of one or more **steps**. 
+
+[[/media/workflow.png]]
+
+Each step has its own **input**, **output**, and **dependents** files, it executes **step process** that consists of one or more Python statements and SoS actions (special python function). 
+Part or all the step process, called **tasks**, can be executed and monitored externally.
+
+[[/media/sos_step.png]]
+
+A SoS script contains **comments**, **statements**, and one or more SoS **steps**. A SoS step consists of a header with one or more names, optional options. The body of a SoS step consists of optional comments, statements, input, output, or depends parameters, followed by step process. The SoS syntax obeys the following grammar, given in extended Backus-Naur form (EBNF):
 
 ```
 Script         = {comment}, {statement}, {step};
@@ -21,9 +30,7 @@ comment        = "#", text, NEWLINE
 assignment     = name, "=", expression, NEWLINE
 ```
 
-That is to say, a SoS script contains **comments**, **statements**, and one or more SoS **steps**. Here `name`, `expression` and `statement` are arbitrary [Python](http://www.python.org) names, expression and statements with added SoS features. **SoS requires Python 3 and does not support Python 2.x specific syntax**
-
-[[/media/workflow.png]]
+with SoS steps defined as
 
 ```
 step           = step_header,
@@ -46,9 +53,7 @@ options        = option, {"," option}
 option         = name, "=", expression
 ```
 
-A SoS step consists of a header with one or more names, optional options. The body of a SoS step consists of optional comments, statements, input, output, or depends parameters, followed by step process.
-
-[[/media/sos_step.png]]
+Here `name`, `expression` and `statement` are arbitrary [Python](http://www.python.org) names, expression and statements with added SoS features. **SoS requires Python 3 and does not support Python 2.x specific syntax**
 
 This documentation is a comprehensive reference to all SoS features. Please refer to this [SoS quick start tutorial](https://github.com/bpeng2000/SOS/wiki/Quick-Start) to learn some basics of SoS before diving into the details.
 
