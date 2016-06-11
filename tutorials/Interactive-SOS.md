@@ -414,7 +414,7 @@ In addition to SoS statements, you can use a few SoS magics in Jupyter notebook.
 
 * `%with kernel`, `%use kernel` and `%restart kernel`
 
-   This magic set an alternative jupyter kernel to which expanded code (with string interpolation) will be sent. Kernel specified by `%with kernel` will be reset as soon as the cell is executed whereas kernel set by `%use kernel` will be persistent, affecting all subsequent input, including text pasted using magic `%paste`. `%restart` specified kernel without affecting the current kernel choice. This option allows you to debug script in particular language (e.g. `R`) by switching to the Jupyter kernel of that language. You will of course need to install the kernel before using it. 
+   This magic sets an alternative jupyter kernel to which expanded code (with string interpolation) will be sent. Kernel specified by `%with kernel` will be reset as soon as the cell is executed whereas kernel set by `%use kernel` will be persistent, affecting all subsequent input, including text pasted using magic `%paste`. `%restart` specified kernel without affecting the current kernel choice. This option allows you to debug script in particular language (e.g. `R`) by switching to the Jupyter kernel of that language. You will of course need to install the kernel before using it. 
 
    `kernel` can be any [Jupyter supported kernels](https://github.com/ipython/ipython/wiki/IPython-kernels-for-other-languages). In particular, you can use `ir` for R kernel (alias `R` is also acceptable), `python3` for python3, `iperl` for perl, `bash` for bash. Please refer to [IRKernel](https://github.com/IRkernel/IRkernel) for instructions on how to install the `ir` kernel for `R`.
 
