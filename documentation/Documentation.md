@@ -4,7 +4,6 @@ Specification of SoS format version 1.0.
 
 * **Script**: A SoS script that defines one or more workflows.
 * **Workflow**: A sequence of processes that can be executed to complete certain task.
-* **Report**: A report (usually in markdown format) that is generated after the execution of the workflow.
 * **Step**: A step of a workflow that perform one piece of the workflow.
 * **Step options**: Options of the step that assist the definition of the workflow.
 * **Step input**: Specifies the input files of the step.
@@ -22,12 +21,13 @@ comment        = "#", text, NEWLINE
 assignment     = name, "=", expression, NEWLINE
 ```
 
-That is to say, a SoS script contains **comments**, **report**, **statements**, and one or more SoS **steps**. Here `name`, `expression` and `statement` are arbitrary [Python](http://www.python.org) names, expression and statements with added SoS features. **SoS requires Python 3 and does not support Python 2.x specific syntax**
+That is to say, a SoS script contains **comments**, **statements**, and one or more SoS **steps**. Here `name`, `expression` and `statement` are arbitrary [Python](http://www.python.org) names, expression and statements with added SoS features. **SoS requires Python 3 and does not support Python 2.x specific syntax**
+
+[[/media/workflow.png]]
 
 ```
 step           = step_header,
-                 {comment}, {report}
-                 {{statement}, [input | output | depends ]},
+                 {comment}, {{statement}, [input | output | depends ]},
                  [process, NEWLINE, {script} ]
 step_header    = "[", names, [":", names | options], "]", NEWLINE
 parameter      = "parameter", ":", assignment
@@ -46,7 +46,9 @@ options        = option, {"," option}
 option         = name, "=", expression
 ```
 
-A SoS step consists of a header with one or more names, optional options. The body of a SoS step consists of optional comments, report, statements, input, output, or depends parameters, followed by step process.
+A SoS step consists of a header with one or more names, optional options. The body of a SoS step consists of optional comments, statements, input, output, or depends parameters, followed by step process.
+
+[[/media/sos_step.png]]
 
 This documentation is a comprehensive reference to all SoS features. Please refer to this [SoS quick start tutorial](https://github.com/bpeng2000/SOS/wiki/Quick-Start) to learn some basics of SoS before diving into the details.
 
