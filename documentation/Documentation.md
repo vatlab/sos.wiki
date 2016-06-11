@@ -22,11 +22,14 @@ Part or all the step process, called **tasks**, can be executed and monitored ex
 
 [[/media/sos_step.png]]
 
-A SoS script contains **comments**, **statements**, and one or more SoS **steps**. A SoS step consists of a header with one or more names, optional options. The body of a SoS step consists of optional comments, statements, input, output, or depends parameters, followed by step process. 
+A SoS script contains **comments**, **statements**, and one or more SoS **steps**. A SoS **step** consists of a **header**
+with one or more step names and optional options. The body of a SoS step consists of optional **comments**, 
+**statements**, **input**, **output**, **depends** files, **parameter** definitions, followed by step **process**. The following figure 
+shows a sample script that defines a workflow with two steps:
 
-[[/media/sample_script.png]]
+[[/media/sample_script.jpg]]
 
-The SoS syntax obeys the following grammar, given in extended Backus-Naur form (EBNF):
+More formally defined, the SoS syntax obeys the following grammar, given in extended Backus-Naur form (EBNF):
 
 ```
 Script         = {comment}, {statement}, {step};
