@@ -17,12 +17,16 @@ A SoS **script** defines one or more **workflows**, and each workflow consits of
 
 [[/media/workflow.png]]
 
-Each step has its own **input**, **output**, and **dependents** files, it executes **step process** that consists of one or more Python statements and SoS actions (special python function). 
+Each step has its own **input**, **output**, and **dependents** files, it executes a **step process** that consists of one or more Python statements and SoS actions (special python functions). 
 Part or all the step process, called **tasks**, can be executed and monitored externally.
 
 [[/media/sos_step.png]]
 
-A SoS script contains **comments**, **statements**, and one or more SoS **steps**. A SoS step consists of a header with one or more names, optional options. The body of a SoS step consists of optional comments, statements, input, output, or depends parameters, followed by step process. The SoS syntax obeys the following grammar, given in extended Backus-Naur form (EBNF):
+A SoS script contains **comments**, **statements**, and one or more SoS **steps**. A SoS step consists of a header with one or more names, optional options. The body of a SoS step consists of optional comments, statements, input, output, or depends parameters, followed by step process. 
+
+[[/media/sample_script.png]]
+
+The SoS syntax obeys the following grammar, given in extended Backus-Naur form (EBNF):
 
 ```
 Script         = {comment}, {statement}, {step};
@@ -54,6 +58,7 @@ option         = name, "=", expression
 ```
 
 Here `name`, `expression` and `statement` are arbitrary [Python](http://www.python.org) names, expression and statements with added SoS features. **SoS requires Python 3 and does not support Python 2.x specific syntax**
+
 
 This documentation is a comprehensive reference to all SoS features. Please refer to this [SoS quick start tutorial](https://github.com/bpeng2000/SOS/wiki/Quick-Start) to learn some basics of SoS before diving into the details.
 
