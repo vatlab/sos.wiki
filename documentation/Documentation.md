@@ -288,7 +288,7 @@ Python functions, classes, variables can be defined or imported (using Python `i
 In addition to user-defined global variables, SoS defines the following variables before any variables are defined
 
 * **`SOS_VERSION`**: version of SoS command.
-* **`CONFIG`**: A dictionary of configurations specified by the global sos configuration file (`~/.sos/config.yaml`), local configuration file (`~/.sos/config.yaml`) and command line option `-c config_file`. The configuration files should be in the format of [`YAML`](http://yaml.org/) or its subset format ['JSON'](http://json-schema.org/implementations.html). Inside SoS script you can access these variables via, for example, either `CONFIG['gatk_path']` or `CONFIG.gatk_path`.
+* **`CONFIG`**: A dictionary of configurations specified by the global sos configuration file (`~/.sos/config.yaml`), local configuration file (`~/.sos/config.yaml`) and command line option `-c config_file`. The configuration files should be in the format of [`YAML`](http://yaml.org/) or its subset format [`JSON`](http://json-schema.org/implementations.html). Inside SoS script you can access these variables via, for example, either `CONFIG['gatk_path']` or `CONFIG.gatk_path`.
 * **`run_mode`**: A string indicating the run mode in which the script is executed, can be `inspect`, `prepare` or `run`. Because the script and therefore all Python statements in the script will be executed in all three modes, this variable allows the execution of some statement only in selected modes.
 
 
@@ -394,8 +394,7 @@ Because this SoS script defines only one workflow (`mapping`), you do not have t
 sos run myscript.sos --input input1.fasta
 ```
 
-Unnumbered workflow steps are assumed to be the first (with index `0`) of a workflow unless they have other meanings (e.g. 
-[auxiliary step](auxiliary-workflow-steps-and-makefile-style-dependency-rules)).
+Unnumbered workflow steps are assumed to be the first steps (with index `0`) of a workflow unless they have other meanings (e.g. [auxiliary step](auxiliary-workflow-steps-and-makefile-style-dependency-rules)).
 
 ### Multiple workflows
 
@@ -506,7 +505,7 @@ A_-50 + B + C  # up to step 50 of workflow A, followed by B, and C
 
 This syntax can be used from the command line (option `workflow`, e.g. `sos-runner myscript.sos align+call`) or used to execute [nested workflows](#nested-workflow) inside the SoS script. 
 
-It is worth noting that combined workflow might work differently from when they are executed individually (e.g. default input of `B` is changed from empty to output of `A_0`), and it is up to the user to resolve conflicts between them (e.g. the same parameters with different types might be used in the workflows). Running a combined workflow in `inspect` mode is always a good idea to test complex workflows.
+It is worth noting that combined workflow might work differently from when they are executed individually (e.g. default input of `B` is changed from empty to output of `A_0`), and it is up to the user to resolve conflicts between them.
 
 ### Nested workflow
 
@@ -611,17 +610,11 @@ statements (executed in SoS)
 depends:  dependent files, opt1=value1, opt2=value2
 
 statements (executed in SoS)
-process/action:  opt1=value1, opt2=value2
-
-statements or script (can executed in separate process)
-
-action:
-script
-
+task:  opt1=value1, opt2=value2 (executed outside of SoS)
+statements or script 
 ```
 
-Basically, a step can have `input`, `output`, `depends`, `process` keywords with their options, with arbitrary Python statements before and in between, followed by a step process with one or more step actions.
-
+Basically, a step can have `input`, `output`, `depends`, `task` keywords with their options, with arbitrary Python statements around them.
 
 ### Step options
 
@@ -675,7 +668,7 @@ Option `sigil` accept only a constant string (not a variable or expression).
 
 #### Option `alias`
 
-SoS executes each step in a separate process and by default does not return any result to the master SoS process. If an option `alias` is specified with a name, a SoS step will return an object with specified name and attributes `name`, `input`, `depends`, `output`, and all variables defined in the step. The value of this option should be a quoted string (e.g. `alias='align'`). For example, the following step assigns `index` (10), `input` (`fasta_files`), `output` (`['accepted_reads.bam', 'summary.stat']`) to variable `align` so that a later step can refer to it.
+SoS executes each step in a separate process and by default does not return any result to the master SoS process. If an option `alias` is specified with a name, a SoS step will return an object with specified name and attributes `name`, `input`, `depends`, `output`, and all variables defined in the step. The value of this option should be a quoted string (e.g. `alias='align'`). For example, the following step assigns `input` (`fasta_files`), `output` (`['accepted_reads.bam', 'summary.stat']`) to variable `align` so that a later step can refer to it.
 
 ```python
 [10: alias='align']
@@ -704,8 +697,8 @@ This option turns the step into an [auxiliary step](Format-Specification#auxilia
 
 The input of SoS step follows the following rules:
 
-* **the input of a SoS step is by default the output of the previous step**, which is `[]` for the first step.
-* **`input` option**, which could be **a list** of filenames (string literal, variables, or expressions that return filenames).  Wildcard characters (`*`, which matches everything and `?`, which matches any single character) are always expanded. Nested lists are flattened.
+* **the input of a SoS step is by default the output of the previous step**, which is `None` for the first step.
+* **`input` option**, which could be **a list** of filenames (string literal, variables, or expressions that return filenames).  Wildcard characters (`*`, which matches everything and `?`, which matches any single character) are acceptable. Nested lists are flattened.
 
 Examples of input specification are as follows:
 
@@ -917,6 +910,20 @@ $ sos run test.sos -v0
 0: _input=file1 file2 _method=m1, _pars=1
 1: _input=file1 file2 _method=m2, _pars=2
 ```
+
+The variable passed to option `for_each` can a sequence, or a Pandas dataframe. In this case, each `_loop` variable presents a line in the dataframe and you can access single values using format `_loop["header"]`. For example
+
+```
+[0]
+import pandas as pd
+data = pd.DataFrame([(1, 2, 'Hello'), (2, 4, 'World')], columns=['A', 'B', 'C'])
+input: for_each='data'
+output: '${_data["A"]}_${_data["B"]}_${_data["C"]}.txt'
+sh:
+    touch ${_output}
+```
+
+would produce results with names `1_2_Hello.txt` and `2_4_World.txt`.
 
 #### Option `paired_with`
 
