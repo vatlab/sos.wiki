@@ -254,16 +254,36 @@ plot(0, 0)
 dev.off()
 ```
 
-**The script is a string without quotation marks** and the normal string interpolation will take place. Also, SoS will dedent the text (remove all common leading white spaces) so you can write the example as
+**The script is a string without quotation marks** and the normal string interpolation will take place. You can also indent the script (add leading white spaces to all lines) and write the action as
 
 ```
 R:  workdir='result'
-    pdf('${_input}')
-    plot(0, 0)
-    dev.off()
+   pdf('${_input}')
+   plot(0, 0)
+   dev.off()
 ```
 
-if you prefer. Because all SoS keywords starts from the first column, indentation can help avoid trouble if your script contains strings such as `[1]` and `option:`.
+The latter is much preferred because it avoids trouble if your script contains strings such as `[1]` and `option:` (and be treated as SoS directives), and more importantly, allows starting a new statement from a non-indented line. For example, `check_command('dot')` would be considered part of a R script in
+
+```
+R:  workdir='result'
+pdf('${_input}')
+plot(0, 0)
+dev.off()
+
+check_command('dot')
+```
+
+but a separate action in 
+
+```
+R:  workdir='result'
+   pdf('${_input}')
+   plot(0, 0)
+   dev.off()
+
+check_command('dot')
+```
 
 Although the script format is more concise and easier to read, it is limited to actions that accept a string as its first parameter and cannot return value or be used within `try/except` of `if/else` statements.
 
