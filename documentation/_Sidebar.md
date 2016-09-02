@@ -62,6 +62,7 @@
         - [Action `check_command`](Documentation#action-check_command)
         - [Action `fail_if`](Documentation#action-fail_if)
         - [Action `warn_if`](Documentation#action-warn_if)
+        - [Action `abort_if`](Documentation#action-abort_if)
 - [Utility functions and `logger`](Documentation#utility-functions-and-logger)
     - [Function `get_output`](Documentation#function-get_output)
     - [Function `expand_pattern`](Documentation#function-expand_pattern)
