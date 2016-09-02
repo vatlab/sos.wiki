@@ -1672,6 +1672,20 @@ Action `fail_if(expr, msg='')` raises an exception with `msg` (and terminate the
 
 Action `warn_if(expr, msg)` yields a warning message `msg` if `expr` is evaluate to be true.
 
+#### Action `abort_if`
+
+Action `abort_if(expr, msg='')` stops the execution of the current step (or current processes if within `for_each` loop) and gives a warning message if `msg` is specified. For example,
+
+```
+[10]
+input: '*.txt', for_each=1
+
+abort_if(os.path.getsize(_input[0]) > 10000)
+do_something_else
+```
+
+skips files that are larger than `10k`.
+
 ## Utility functions and `logger`
 
 SoS exposes a few utility functions that can be helpful from time to time. 
