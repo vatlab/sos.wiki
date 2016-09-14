@@ -79,7 +79,7 @@ and introduces the following SoS-specific syntax:
 * `[names: options]` line to define steps of workflows
 * special directives such as `input:`
 * A special script style of function calls for SoS actions
-
+* An `include` keyword to include steps from other SoS scripts into the current script
 
 ### Raw multi-line strings
 
@@ -287,6 +287,18 @@ check_command('dot')
 
 Although the script format is more concise and easier to read, it is limited to actions that accept a string as its first parameter and cannot return value or be used within `try/except` of `if/else` statements.
 
+### `include` keyword
+
+SoS allows you to include steps of another script into the current script using keyword `include script`. The `include` statement should be used before any other SoS statements. For example
+
+```
+#!/usr/bin/env sos-runner
+#fileformat=SOS1.0
+
+include alignment
+```
+
+would include all steps from sos script `alignment.sos` (within search path). A file extension is allowed (e.g. `include alignment.txt` if the script does not have extension `.sos` although this usage is strongly discouraged.
 
 ## File header
 
@@ -707,9 +719,9 @@ if align.result == 'success':
 
 Note that **the returned object is readonly** and cannot be changed in another step.
 
-#### Option `target` (Not implemented)
+#### Option `provides`
 
-This option turns the step into an [auxiliary step](Format-Specification#auxiliary-workflow-steps-and-makefile-style-dependency-rules) that is not part of the workflow but will be called if the target file is not required but does not exist.
+This option turns the step into an [auxiliary step](Format-Specification#auxiliary-workflow-steps-and-makefile-style-dependency-rules) that is not part of the workflow but will be called if the target file is required but does not exist.
 
 ### Step input
 
@@ -750,7 +762,7 @@ It is worth noting that
 
 * The first examples shows that the step does not need any input file (so it does not depend on any other step).
 * It does not matter if `aligned_reads` and `reference_genome` are strings or lists of strings because SoS will flatten nested lists to a single list of filenames.
-* The `input` option tries to expand filenames with wildcard characters (`*` and `?`). This can be very useful for workflows that, for example, regularly scan a directory and process unprocessed files. However, because the value of this step depends on availability of files, the output of `sos show script` and the execution path will be unpredictable, and even wrong if there is no available file during the execution of `sos show script`. Option `dynamic` is required for such input files if they are meant to be determined at runtime.
+* The `input` option tries to expand filenames with wildcard characters (`*` and `?`). This can be very useful for workflows that, for example, regularly scan a directory and process unprocessed files. However, because the value of this step depends on availability of files, the output of `sos show script` and the execution path will be unpredictable, and even wrong if there is no available file during the execution of `sos show script`.
 
 The input files will be evaluated and form a list of input files. They are by default sent to the step process all at once as varible `_input`, but can also be sent in groups, each time
 with different `_input`. Here `_input` is a temporary variable that is available only within the step.
@@ -1026,7 +1038,7 @@ input: group_by='combinations', skip=filter_group
 will check all input groups and skip groups with one or two empty files (file size = 0).
 
 
-#### Option `dynamic` 
+#### `dynamic` input files
 
 In order to determine the best execution strategy, SoS evaluates all expressions for all steps before the execution of a workflow to figure
 out input and output of steps. This works most of the time but sometimes the input of a step can only be determined at runtime. For example,
@@ -1038,11 +1050,10 @@ input: 'input/*.fasta'
 ```
 
 The problem is that no file or a wrong set files might exist during the planing stage so SoS might skip this step or start the step
-with a wrong set of files. To address this problem, you can declare the input of this step as **dynamic** by passing option
-`dynamic=True` to it,
+with a wrong set of files. To address this problem, you can declare the input files as **dynamic** by passing a `dynamic` object
 
 ```python
-input: 'input/*.fasta', dynamic=True
+input: dynamic('input/*.fasta')
 ```
 
 This tells SoS that the input of this step can only be determined at runtime and will execute the step only after all its previous
@@ -1109,9 +1120,9 @@ The use of variable `output` in this scenario is discouraged because `output`, a
 output: [x + '.bai' for x in bamfiles]
 ```
 
-#### Option `dynamic`
+#### `dynamic` output files
 
-Similar to the cases with [dynamic input files](#dynamically-determined-input-files-option-dynamic), the
+Similar to the cases with [dynamic input files](#dynamically-determined-input-files-function-dynamic), the
 output of some steps could also not be determined beforehand. For example, with the following script that generates `html` files that cannot be determined during dry run, 
 
 ```python
@@ -1141,7 +1152,7 @@ WARNING: *.html does not expand to any valid file.
 INFO: output:  []
 ```
 
-In this case, you will need to append option `dynamic=True` to the step output
+In this case, you will need to define the output as `dynamic` using
 
 ```
 [0]
@@ -1150,7 +1161,7 @@ run:
 
 [10]
 input: []
-output: '*.html', dynamic=True
+output: dynamic('*.html')
 
 import random
 for i in range(5):
@@ -1730,71 +1741,41 @@ INFO: I am at default_0
 INFO: output:  unspecified
 ```
 
-## Auxiliary workflow steps (Not implemented)
+## Auxiliary workflow steps
 
 Auxiliary steps are special steps that are used only when a target is needed but not available. Such steps are defined in the format of
 
 ```python
-[step_name_without_index : target=pattern]
-
-step_input = expression involving step_output
-
-input:
-depends:
-action()
-
+[step_name : provides=pattern]
 ```
 
-where
+where `pattern` can be
 
-* Step name does not have an index.
-* An option `target` specifies that pattern of files that triggers the step.
-* There is no `output` option.
-* `step_input` should be explicitly calculated from a SoS provided `step_output`
+* A file pattern such as `{sample}.bam.idx`
+* A `target` such as `executable("ms")`
+* A list (sequence) of one or more file patterns and targets.
 
-For example,
+When a target is required, SoS will look in the script for steps that provides such a target. It will then
+
+1. Create one or more variables defined by the pattern. For example, if the step matches to `AS123.bam.idx`, a variable named `sample` would be defined with value `AS123`.
+2. The default `input` of the step would be `None` instead of output of previous step because there is no previous step for auxiliary steps.
+3. The default `output` of the step would be the matched target, although you are free to generate more output files.
+
+For example, step
 
 ```python
-[index_bam : target='*.bam.bai']
-#
-# index bam file if its index is needed
-
-# input file should be filename.bam if the output is filename.bam.bai
-step_input = [x[:-4] for x in step_output]
-
-input: group_by='single'
-
-# create ${_input}.bai from ${_input}
+[index_bam : provides='{sample}.bam.bai']
+input: '${sample}.bam'
 run:
-
-samtools index ${_input}
-
-
+     samtools index ${input}
 ```
 
-defines a step called `index_bam`. When a file with extension `*.bam.bai` is required but does not exist,
-for example when the following step
-
-```python
-[align_100]
-
-depends: input[0] + '.bai'
-...
-
-```
-
-is executed with input `['A1.bam']`, SoS will check if there is an auxiliary step to produce it and
-call that step with `step_output=['A1.bam.bai']` but no `step_input`. In this example the `index_bam` step
-will figure out what the input files are needed (`step_input=...`) and execute the step as a regular SoS step
-if files specified by `step_input` exist, and execute other auxiliary steps to produce required files otherwise.
+would be called when a target `AS123.bam.bai` is required. This step would have variable `sample` defined as `AS123`, default input `None`, and default output `["AS123.bam.bai"]`. The input would be redefined by `input: ${sample}.bam` as `AS123.bam` and be passed to the `run` action.
 
 You might have already realized that an auxiliary step is a makefile style step and you can use this technique to build complete
 workflows in a way similar to [snakemake](https://bitbucket.org/johanneskoester/snakemake). That is to say, you can define multiple
 auxiliary steps (rules in snakemake's term) and let SoS determine what steps to execute depending on what workflow target to produce.
-You can even mix the forward, input-oriented style with backward, output-oriented style in SoS. However, **auxiliary steps are
-designed to be helper steps that could be called multiple times during the execution of a workflow**. If you are strongly inclined
-to the makefile-like rule-based workflow system, make or snakemake should be better because they are specifically designed around
-that paradigm.
+You can even mix the forward, input-oriented style with backward, output-oriented style in SoS.
 
 ## Execution of workflows
 
@@ -1886,7 +1867,7 @@ Logically speaking, for a given script and workflow, SoS will
 
 Actual execution order depends on step actions, input output options of SoS steps, and option `-j`.
 In the sequential execution mode (by default),
-all steps are executed one by one with auxillary steps called when necessary. If a script is written without any step option and
+all steps are executed one by one with auxiliary steps called when necessary. If a script is written without any step option and
 input and output files, it will be executed sequentially even in parallel execution mode (with `-j` option).
 
 If the steps are described with necessary input and output information, steps in SoS workflows can be executed in parallel. The
