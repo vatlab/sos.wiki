@@ -627,20 +627,6 @@ sos_run(aligner)
 
 defines workflows `bwa` and `novaalign` to align raw reads. The `align` workflow is a master workflow that executes `bwa` or `novaalign` determined by option `aligner` defined in a configuration file (command line option `-c`) and command line option `--aligner`.
 
-Finally, if all or part of a nested work is defined in another script, you can specify it using the `source` step option. For example, the following step defines a `default` workflow that combined two workflows defined in `call.sos` and `align.sos`.
-
-```
-[default]
-sos_run('call+align', source=["call.sos", "align.sos"])
-```
-
-The `source` option of the example essentially inserts the specified scripts into the existing script and might introduce conflicting workflows or workflow steps. A safer way to execute workflows from other scripts is to import them with an alias (namespace), using the dictionary form of option `source`. For example, if both `call.sos` and `align.sos` defines a `default` workflow, you will have to call them as follows:
-
-```
-[default]
-sos_run('call.default + align.default', source={'call': 'call.sos', 'align': 'align.sos'})
-```
-
 ## Workflow steps
 
 Although no item is required for a SoS step, a complete SoS step can have the following form
