@@ -79,7 +79,7 @@ and introduces the following SoS-specific syntax:
 * `[names: options]` line to define steps of workflows
 * special directives such as `input:`
 * A special script style of function calls for SoS actions
-* An `include` keyword to include steps from other SoS scripts into the current script
+* An `include` keyword to include global variables and steps from other SoS scripts into the current script
 
 ### Raw multi-line strings
 
@@ -289,16 +289,35 @@ Although the script format is more concise and easier to read, it is limited to 
 
 ### `include` keyword
 
-SoS allows you to include steps of another script into the current script using keyword `include script`. The `include` statement should be used before any other SoS statements. For example
+SoS allows you to include variables and steps of another script into the current script using keyword `include`. The `include` statement should be used before any other SoS statements and follows the same syntax as the python `import` keyword. For example, the following statements are allowed
+
+```
+include alignment
+include alignment as ag
+include alignment, calling
+include alignment as ag, calling as ca
+
+from alignment include *
+from alignment include var1, workflow1
+from alignment include workflow1 as wf
+```
+
+Similar to python `import` statement, variables and workflows included using the `include ... as ...` syntax can be accessed using `module.name` (e.g. `alignment.var1`, `ag.var1` (for `include alignment as ag`)), whereas variables and workflows included using the `from ... include ...` syntax are available directly (e.g. `var1`, `workflow1`, and `wf` (for `workflow1 as wf`).
+
+For example
 
 ```
 #!/usr/bin/env sos-runner
 #fileformat=SOS1.0
 
 include alignment
+include call
+[10]
+sos_run('alignment.default + call.default')
 ```
 
-would include all steps from sos script `alignment.sos` (within search path). A file extension is allowed (e.g. `include alignment.txt` if the script does not have extension `.sos` although this usage is strongly discouraged.
+would execute two workflows defined in `alignment.sos` and `call.sos`. The files should be in SoS search path to be included.
+
 
 ## File header
 
