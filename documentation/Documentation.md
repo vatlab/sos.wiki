@@ -1312,50 +1312,6 @@ Default to `False`.
 
 If the step process is repeated for different input files or parameters (using input options `group_by` or `for_each`), the loop process can be execute in parallel, up to the maximum number of concurrent jobs specified by command line option `-j`.
 
-#### Option `docker_image`
-
-If a docker image is specified (either a name, an Id, or a file), the action is assumed to be executed in the specified docker. The image will be automatically downloaded (pulled) or loaded (if a `.tar` or `.tar.gz` file is specified`) if it is not available locally. Note that this option only affect script executing actions such as `run`, `python` and `perl` so other actions such as `check_command` will be executed on the host machine even if it is included in the step process.
-
-For example, executing the following script 
-
-```
-[10]
-python3: docker_image='python'
-  set = {'a', 'b'}
-  print(set)
-```
-
-under a docker terminal (that is connected to the docker daemon) will
-
-1. Pull docker image `python`,  which is the official docker image for Python 2 and 3.
-2. Create a python script with the specified content
-3. Run the docker container `python` and make the script available inside the container
-4. Use the `python3` command inside the container to execute the script.
-
-Additional `docker_run` parameters can be passed to actions when the action
-is executed in a docker image. These options include
-
-* `name`: name of the container (option `--name`)
-* `tty`: if a tty is attached (default to `True`, option `-t`)
-* `stdin_open`: if stdin should be open (default to `False`, option `-i`)
-* `user`: username (default o `root`, option `-u`)
-* `environment`: Can be a string, a list of string or dictinary of environment variables for docker (option `-e`)
-* `volumes`: string or list of string, extra volumes that need to be link, in addition to SoS mounted (`/tmp`, `/Users` (if mac), `/Volumes` (if [properly configured](https://github.com/bpeng2000/SOS/wiki/SoS-Docker-guide) under mac) and script file)
-* `volumes_from`: container names or Ids to get volumes from
-* `working_dir`: working directory (option `-w`), default working directory, or working directory set by runtime option `workdir`.
-* `port`: port opened (option `-p`)
-* `extra_args`: If there is any extra arguments you would like to pass to the `docker run` process (after you check the actual command of `docker run` of SoS
-
-#### Option `docker_file`
-
-This option allows you to import a docker from specified `docker_file`, which can be an archive file (`.tar`, `.tar.gz`, `.tgz`, `.bzip`, `.tar.xz`, `.txz`) or a URL to an archive file (e.g. `http://example.com/exampleimage.tgz`). SoS will use command `docker import` to import the `docker_file`. However, because SoS does not know the repository and tag names of the imported docker file, you will still need to use option `docker_image` to specify the image to use.
-
-#### Option `blocking` (Not implemented)
-
-Default to `False`.
-
-The step process can only be executed by one instance of SoS. All other SoS instances will wait until one instance complete this step. Option `blocking=True` should be used for processes such as the creation of file index and downloading of resources.
-
 ### Step action
 
 Although arbitrary python functions can be used in SoS step process, SoS defines some **`actions`** (e.g. the `run` function in the aforementioned examples)
@@ -1404,6 +1360,57 @@ def my_action(parameters):
 ```
 
 `run_mode='run'` can also be `run_mode=('inspect', 'run')` or `run_mode='inspect'` indicating in which mode the function will be executed (instead of returning 0 directly).
+
+#### Option `run_mode`
+
+All actions have pre-defined run_mode. For example, `sh` action runs at `run` mode and `download` runs at `prepare` mode. If for some applications you would like to run an action in different mode, you can change it by setting option `run_mode` to a mode at which an action would be executed. For example, the following step
+
+```
+[install_fastq: provides=executable('fastq')]
+run: run_mode='prepare'
+  script_to_install_fastq
+```
+
+would be called when an executable `fastq` is required. The commands would be running in `prepare` mode to install the program for the execution of the workflow.
+
+
+#### Option `docker_image`
+
+If a docker image is specified (either a name, an Id, or a file), the action is assumed to be executed in the specified docker. The image will be automatically downloaded (pulled) or loaded (if a `.tar` or `.tar.gz` file is specified`) if it is not available locally. Note that this option only affect script executing actions such as `run`, `python` and `perl` so other actions such as `check_command` will be executed on the host machine even if it is included in the step process.
+
+For example, executing the following script 
+
+```
+[10]
+python3: docker_image='python'
+  set = {'a', 'b'}
+  print(set)
+```
+
+under a docker terminal (that is connected to the docker daemon) will
+
+1. Pull docker image `python`,  which is the official docker image for Python 2 and 3.
+2. Create a python script with the specified content
+3. Run the docker container `python` and make the script available inside the container
+4. Use the `python3` command inside the container to execute the script.
+
+Additional `docker_run` parameters can be passed to actions when the action
+is executed in a docker image. These options include
+
+* `name`: name of the container (option `--name`)
+* `tty`: if a tty is attached (default to `True`, option `-t`)
+* `stdin_open`: if stdin should be open (default to `False`, option `-i`)
+* `user`: username (default o `root`, option `-u`)
+* `environment`: Can be a string, a list of string or dictinary of environment variables for docker (option `-e`)
+* `volumes`: string or list of string, extra volumes that need to be link, in addition to SoS mounted (`/tmp`, `/Users` (if mac), `/Volumes` (if [properly configured](https://github.com/bpeng2000/SOS/wiki/SoS-Docker-guide) under mac) and script file)
+* `volumes_from`: container names or Ids to get volumes from
+* `working_dir`: working directory (option `-w`), default working directory, or working directory set by runtime option `workdir`.
+* `port`: port opened (option `-p`)
+* `extra_args`: If there is any extra arguments you would like to pass to the `docker run` process (after you check the actual command of `docker run` of SoS
+
+#### Option `docker_file`
+
+This option allows you to import a docker from specified `docker_file`, which can be an archive file (`.tar`, `.tar.gz`, `.tgz`, `.bzip`, `.tar.xz`, `.txz`) or a URL to an archive file (e.g. `http://example.com/exampleimage.tgz`). SoS will use command `docker import` to import the `docker_file`. However, because SoS does not know the repository and tag names of the imported docker file, you will still need to use option `docker_image` to specify the image to use.
 
 #### Action `sos_run`
 
