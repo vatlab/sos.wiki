@@ -87,10 +87,9 @@ defining a command line argument and passing files name to a **SoS variable**:
 # to the reference genome and compare the expression values
 # of the samples at genes A, B and C.
 
-[parameters]
 # Two input files in .fasta formats. The first one for control sample
 # and the second one for mutated sample.
-fasta_files=['control.fasta', 'mutated.fasta']
+parameter: fasta_files=['control.fasta', 'mutated.fasta']
 
 [1]
 # index reference genome
@@ -117,8 +116,9 @@ pdf('myfigure.pdf')
 # plot results
 dev.off()
 ```
-A command line argument `fasta_files` is defined in the `[parameters]`
-section of the script. With this definition, you can pass two filenames to
+
+A command line argument `fasta_files` is defined in with `parameter` 
+keyword. With this definition, you can pass two filenames to
 variable `fasta_files` from command line
 
 ```bash
@@ -140,10 +140,9 @@ Although the SoS script now accepts command line arguments, it is still no more 
 # to the reference genome and compare the expression values
 # of the samples at genes A, B and C.
 
-[parameters]
 # Two input files in .fasta formats. The first one for control sample
 # and the second one for mutated sample.
-fasta_files=['control.fasta', 'mutated.fasta']
+parameter: fasta_files=['control.fasta', 'mutated.fasta']
 
 [1]
 # create a index for reference genome
@@ -202,10 +201,9 @@ be executed in parallel. You can tell this to SoS by modifying the script as fol
 # to the reference genome and compare the expression values
 # of the samples at genes A, B and C.
 
-[parameters]
 # Two input files in .fasta formats. The first one for control sample
 # and the second one for mutated sample.
-fasta_files=['control.fasta', 'mutated.fasta']
+parameter: fasta_files=['control.fasta', 'mutated.fasta']
 
 [1]
 # create a index for reference genome
@@ -249,6 +247,50 @@ sos run myanalysis.sos --input control1.fasta control2.fasta -j 2
 
 the second step would be run in parallel.
 
+# Writing in Makefile style
+
+Makefile style rules can be very useful in that you do not have to specify the order of execution, just the steps required for certain tasks. SoS' unique design allows both forward- and makefile-style specification of workflows. For example, you can rewrite the first step of the workflow as:
+
+```
+#!/usr/bin/env sos-runner
+#fileformat=SOS1.0
+
+# This script aligns raw reads of a control and a mutated sample
+# to the reference genome and compare the expression values
+# of the samples at genes A, B and C.
+# Two input files in .fasta formats. The first one for control sample
+# and the second one for mutated sample.
+parameter: fasta_files=['control.fasta', 'mutated.fasta']
+
+[build_index: provides='START_index/chrName.txt']
+# create a index for reference genome
+run:
+STAR --runMode genomeGenerate --genomeFastaFile human38.fasta --genomeDir STAR_index
+
+[2]
+# align the reads to the reference genome
+sample_type = ['control', 'mutated']
+input:    fasta_files, group_by='single', paired_with='sample_type'
+depends:  'STAR_index/chrName.txt'
+output:   ['aligned/control.out.tab', 'aligned/mutated.out.tab']
+run:      concurrent=True
+STAR --genomeDir STAR_index --outSAMtype BAM SortedByCoordinate  --readFilesIn ${_input!q}  \
+    --quantMode GeneCounts --outFileNamePrefix aligned/${_sample_type}
+
+[3]
+# compare expression values
+output: 'myfigure.pdf'
+R:
+control.count <- read.table(${input[0]})
+mutated.count <- read.table(${input[1]})
+# normalize, compare, output etc, ignored.
+pdf('${output}')
+# plot results
+dev.off()
+```
+
+Here the `build_index` step is called an auxiliary step, which will only be called when it `provides` a target that is required (but does not exist) by another step. The workflow will execute similarly, but `build_index` will only be called the first time when `START_index/chrName.txt` does not exist.
+
 # Generating reports for your analysis
 
 You can intertwine reports with data analysis so that you can generate reports during the execution of workflow (instead of collecting results and write a report afterwards). All you need to do is to write your report after `'! '`, and using function `report` if needed.
@@ -261,13 +303,13 @@ You can intertwine reports with data analysis so that you can generate reports d
 # to the reference genome and compare the expression values
 # of the samples at genes A, B and C.
 
-[parameters]
 # Two input files in .fasta formats. The first one for control sample
 # and the second one for mutated sample.
-fasta_files=['control.fasta', 'mutated.fasta']
+parameter: fasta_files=['control.fasta', 'mutated.fasta']
 
-! Author: Your Name
-! Date: ${time.strftime("%d/%m/%Y")}
+report:
+Author: Your Name
+Date: ${time.strftime("%d/%m/%Y")}
 
 [1]
 # create a index for reference genome
@@ -285,7 +327,7 @@ run:      concurrent=True
 STAR --genomeDir STAR_index --outSAMtype BAM SortedByCoordinate  --readFilesIn ${_input!q}  \
     --quantMode GeneCounts --outFileNamePrefix aligned/${_sample_type}
 
-! # Alignment summary
+report('# Alignment summary')
 report(from_file='Log.final.out')
 
 [3]
@@ -299,10 +341,11 @@ pdf('${output}')
 # plot results
 dev.off()
 
-! # Expression count
-! ```
-! ![Caption](${output}) 
-! ```
+report:
+  # Expression count
+  ```
+  ![Caption](${output}) 
+  ```
 
 [4]
 Rmarkdown(output='report.html')
