@@ -1,15 +1,15 @@
 
 **documentation**
 
-* [[Introduction|1._Introduction]]
-* [[20_Syntax|20_Syntax]]
-* [[30_Structure|30_Structure]]
-* [[40_Workflow|40_Workflow]]
-* [[50_Steps|50_Steps]]
-* [[60_Make Style Rules|60_Make-Style-Rules]]
-* [[70_Actions|70_Actions]]
-* [[80_Execution|80_Execution]]
-* [[90_User Interface|90_User-Interface]]
+* [[ Introduction|1. Introduction]]
+* [[ SoS Syntax|2. SoS Syntax]]
+* [[ File Structure|3. File Structure]]
+* [[ Workflow Definition|4. Workflow Definition]]
+* [[ SoS Steps|5. SoS Steps]]
+* [[ Make Style Rules|6. Make Style Rules]]
+* [[ Actions|7. Actions]]
+* [[ Workflow Execution|8. Workflow Execution]]
+* [[ User Interface|9. User Interface]]
 
 **tutorials**
 
