@@ -1,5 +1,8 @@
 **[Wiki Home](https://github.com/BoPeng/SOS/wiki)**
 
+**0_Introduction**
+- [Terminology & Grammar](0_Introduction#terminology--grammar)
+
 **Actions**
 - [Step action](Actions#step-action)
     - [Option `run_mode`](Actions#option-run_mode)
@@ -29,9 +32,6 @@
     - [`inspect`, `prepare`, and `run` mode](Execution#inspect-prepare-and-run-mode)
     - [Configuration file](Execution#configuration-file)
     - [Parallel execution](Execution#parallel-execution)
-
-**Introduction**
-- [Terminology & Grammar](Introduction#terminology--grammar)
 
 **MakefileStyle**
 - [Makefile-style steps](MakefileStyle#makefile-style-steps)
