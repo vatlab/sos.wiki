@@ -17,8 +17,9 @@ git pull
 python:
 import os, subprocess
 import glob
+import re
 res = {}
-for mdfile in glob.glob('*/[!_]*.md'):
+for mdfile in sorted(glob.glob('*/[!_]*.md')):
     item = os.path.split(mdfile)
     # item[0] is subdir name
     # item[1] is the MD file name: file.md
@@ -29,7 +30,8 @@ for mdfile in glob.glob('*/[!_]*.md'):
        with open(sidebar, 'w') as f:
             f.write("**[Wiki Home](https://github.com/BoPeng/SOS/wiki)**\n\n")
     title = ' '.join([x for x in item[1][:-3].split('-')])
-    res[item[0]].append('* [[{}|{}]]'.format(title, item[1][:-3]))
+    res[item[0]].append('* [[{}|{}]]'.format(re.sub(r'^\d*_', '', title),
+		re.sub(r'^\d*_', '', item[1][:-3])))
     # Local navigator
     local_res = []
     cmd = 'python markdown_toclify.py {} --github'.format(mdfile)
@@ -39,8 +41,8 @@ for mdfile in glob.glob('*/[!_]*.md'):
            break
         if line == '# Table of Contents':
            # line = '**[{}]({})**'.format(title, item[1][:-3])
-           line = '**{}**'.format(title)
-        local_res.append(line.replace('#', item[1][:-3] + '#'))
+           line = '**{}**'.format(re.sub(r'^\d*_', '', title))
+        local_res.append(line.replace('#', re.sub(r'^\d*_', '', item[1][:-3]) + '#'))
     if len(local_res) > 1:
        with open(sidebar, 'a') as f:
             for line in local_res:
@@ -48,7 +50,7 @@ for mdfile in glob.glob('*/[!_]*.md'):
             f.write('\n')
 with open('_Sidebar.md', 'w') as f:
     for key in sorted(res.keys()):
-        f.write('\n**' + key + '**\n\n')
+        f.write('\n**' + re.sub(r'^\d*_', '', key) + '**\n\n')
         for item in res[key]:
             f.write(item + '\n')
 
