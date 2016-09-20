@@ -1,7 +1,7 @@
 
 **documentation**
 
-* [[Introduction|1.Introduction]]
+* [[Introduction|1._Introduction]]
 * [[20_Syntax|20_Syntax]]
 * [[30_Structure|30_Structure]]
 * [[40_Workflow|40_Workflow]]
