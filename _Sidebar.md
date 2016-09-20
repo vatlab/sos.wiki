@@ -2,14 +2,14 @@
 **documentation**
 
 * [[Introduction|10_Introduction]]
-* [[Syntax|Syntax]]
-* [[Structure|Structure]]
-* [[Workflow|Workflow]]
-* [[Steps|Steps]]
-* [[Make Style Rules|Make-Style-Rules]]
-* [[Actions|Actions]]
-* [[Execution|Execution]]
-* [[User Interface|User-Interface]]
+* [[Syntax|20_Syntax]]
+* [[Structure|30_Structure]]
+* [[Workflow|40_Workflow]]
+* [[Steps|50_Steps]]
+* [[Make Style Rules|60_Make-Style-Rules]]
+* [[Actions|70_Actions]]
+* [[Execution|80_Execution]]
+* [[User Interface|90_User-Interface]]
 
 **tutorials**
 
