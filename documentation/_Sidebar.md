@@ -1,9 +1,9 @@
 **[Wiki Home](https://github.com/BoPeng/SOS/wiki)**
 
-**10_Introduction**
+**Introduction**
 - [Terminology & Grammar](10_Introduction#terminology--grammar)
 
-**20_Syntax**
+**Syntax**
 - [SoS Syntax](20_Syntax#sos-syntax)
     - [Raw multi-line strings](20_Syntax#raw-multi-line-strings)
     - [String interpolation](20_Syntax#string-interpolation)
@@ -12,14 +12,14 @@
     - [Script style function](20_Syntax#script-style-function)
     - [`include` keyword](20_Syntax#include-keyword)
 
-**30_Structure**
+**Structure**
 - [File Structure](30_Structure#file-structure)
     - [Global definitions](30_Structure#global-definitions)
     - [Command line options](30_Structure#command-line-options)
     - [Optional arguments](30_Structure#optional-arguments)
     - [Required arguments](30_Structure#required-arguments)
 
-**40_Workflow**
+**Workflow**
 - [Workflow definitions](40_Workflow#workflow-definitions)
     - [Single workflow](40_Workflow#single-workflow)
     - [Multiple workflows](40_Workflow#multiple-workflows)
@@ -28,7 +28,7 @@
     - [Combined workflow](40_Workflow#combined-workflow)
     - [Nested workflow](40_Workflow#nested-workflow)
 
-**50_Steps**
+**Steps**
 - [Workflow steps](50_Steps#workflow-steps)
     - [Step options](50_Steps#step-options)
         - [Option `skip`](50_Steps#option-skip)
@@ -55,10 +55,10 @@
         - [Option `workdir`](50_Steps#option-workdir)
         - [Option `concurrent`](50_Steps#option-concurrent)
 
-**60_MakeStyleSteps**
+**MakeStyleSteps**
 - [Makefile-style steps](60_MakeStyleSteps#makefile-style-steps)
 
-**70_Actions**
+**Actions**
 - [Step action](70_Actions#step-action)
     - [Option `run_mode`](70_Actions#option-run_mode)
     - [Option `docker_image`](70_Actions#option-docker_image)
@@ -82,13 +82,13 @@
     - [Function `expand_pattern`](70_Actions#function-expand_pattern)
     - [SoS `logger` object](70_Actions#sos-logger-object)
 
-**80_Execution**
+**Execution**
 - [Execution of workflows](80_Execution#execution-of-workflows)
     - [`inspect`, `prepare`, and `run` mode](80_Execution#inspect-prepare-and-run-mode)
     - [Configuration file](80_Execution#configuration-file)
     - [Parallel execution](80_Execution#parallel-execution)
 
-**90_User Interface**
+**User Interface**
 - [Command `sos`](90_User-Interface#command-sos)
     - [subcommand `run`](90_User-Interface#subcommand-run)
         - [Run modes (option `-i`, `-p`, and `-f`)](90_User-Interface#run-modes-option-i-p-and-f)
