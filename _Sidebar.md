@@ -6,7 +6,7 @@
 * [[Structure|Structure]]
 * [[Workflow|Workflow]]
 * [[Steps|Steps]]
-* [[MakeStyleSteps|MakeStyleSteps]]
+* [[DependencyRules|DependencyRules]]
 * [[Actions|Actions]]
 * [[Execution|Execution]]
 * [[User Interface|User-Interface]]
