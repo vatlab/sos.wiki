@@ -1,6 +1,4 @@
-## Execution of workflows
-
-### `inspect`, `prepare`, and `run` mode
+## `inspect`, `prepare`, and `run` mode
 
 **A sos script will be by default executed three times**, in `inspect`, `prepare` and `run` modes. Basically,
 
@@ -62,7 +60,7 @@ sos-runner -p script
 sos-runner script
 ```
 
-### Configuration file
+## Configuration file
 
 SoS reads a global (`~/.sos/config.yaml`) and a local (`.sos/config.yaml`) configuration files before executing any SoS script. The content of these files are available in the `CONFIG` variable. 
 
@@ -80,7 +78,7 @@ $ sos config --global --set 'sos_inspect_timeout=10'
 
 You can put machine-dependent settings in this file (e.g. password to a MySQL database) to be used by all SoS scripts but please keep in mind that your script will become less portable with these global settings.
 
-### Parallel execution
+## Parallel execution
 Logically speaking, for a given script and workflow, SoS will
 
 * Evaluate parameters with either command line input or their default values

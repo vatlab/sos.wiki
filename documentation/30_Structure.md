@@ -1,5 +1,3 @@
-## File Structure
-
 A SoS script usually starts with lines
 
 ```python
@@ -11,7 +9,7 @@ The first line allows the script to be executed by command `sos-runner` if it is
 
 
 
-### Global definitions
+## Global definitions
 
 Python functions, classes, variables can be defined or imported (using Python `import` statement) before any SoS step is defined. These definitions usually contains variables such as version and date of the script, paths to various resources, and utility functions that will be used by later steps. **They will be executed before each step process**. In addition, **variables defined globally are readonly** and change of these variables in later steps will trigger an error.
 
@@ -22,9 +20,9 @@ In addition to user-defined global variables, SoS defines the following variable
 * **`run_mode`**: A string indicating the run mode in which the script is executed, can be `inspect`, `prepare` or `run`. Because the script and therefore all Python statements in the script will be executed in all three modes, this variable allows the execution of some statement only in selected modes.
 
 
-### Command line options
+## Command line options
 
-### Optional arguments
+## Optional arguments
 
 Any variable assignment prefixed with `parameter:` can accept values from command  line. The format of such lines are
 
@@ -75,7 +73,7 @@ Attempts to pass more than one values (a list) to `gatk_path` (e.g. `--gatk_path
 
 Note that bool values can be specified from command line as `yes`, `true`, `t`, `1` (case insensitive) for `True` and `no`, `false`, `f`, `0` for `False`.
 
-### Required arguments
+## Required arguments
 
 In cases where there is no suitable default values and/or command line arguments are mandatary, you can list the type of arguments (e.g. `int`, `bool`, `str`, `list` of strings) in place of default values. For example, if an integer parameter `cutoff` is required, you can define it as
 

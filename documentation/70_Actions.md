@@ -1,5 +1,3 @@
-## Step action
-
 Although arbitrary python functions can be used in SoS step process, SoS defines some **`actions`** (e.g. the `run` function in the aforementioned examples)
 that can be used in a SoS script. The only difference between a SoS action and a regular Python function is that they can behave differently
 in different `run_mode`. For example,
@@ -47,7 +45,7 @@ def my_action(parameters):
 
 `run_mode='run'` can also be `run_mode=('inspect', 'run')` or `run_mode='inspect'` indicating in which mode the function will be executed (instead of returning 0 directly).
 
-### Option `run_mode`
+## Option `run_mode`
 
 All actions have pre-defined run_mode. For example, `sh` action runs at `run` mode and `download` runs at `prepare` mode. If for some applications you would like to run an action in different mode, you can change it by setting option `run_mode` to a mode at which an action would be executed. For example, the following step
 
@@ -60,7 +58,7 @@ run: run_mode='prepare'
 would be called when an executable `fastq` is required. The commands would be running in `prepare` mode to install the program for the execution of the workflow.
 
 
-### Option `docker_image`
+## Option `docker_image`
 
 If a docker image is specified (either a name, an Id, or a file), the action is assumed to be executed in the specified docker. The image will be automatically downloaded (pulled) or loaded (if a `.tar` or `.tar.gz` file is specified`) if it is not available locally. Note that this option only affect script executing actions such as `run`, `python` and `perl` so other actions such as `check_command` will be executed on the host machine even if it is included in the step process.
 
@@ -94,11 +92,11 @@ is executed in a docker image. These options include
 * `port`: port opened (option `-p`)
 * `extra_args`: If there is any extra arguments you would like to pass to the `docker run` process (after you check the actual command of `docker run` of SoS
 
-### Option `docker_file`
+## Option `docker_file`
 
 This option allows you to import a docker from specified `docker_file`, which can be an archive file (`.tar`, `.tar.gz`, `.tgz`, `.bzip`, `.tar.xz`, `.txz`) or a URL to an archive file (e.g. `http://example.com/exampleimage.tgz`). SoS will use command `docker import` to import the `docker_file`. However, because SoS does not know the repository and tag names of the imported docker file, you will still need to use option `docker_image` to specify the image to use.
 
-### Action `sos_run`
+## Action `sos_run`
 
 Action `sos_run(workflow, source)` executes a specified workflow. The workflow can be a single workflow, a subworkflow (e.g. `A_-10`), or a combined workflow (e.g. `A + B`). Because the workflow is executed from a step, it takes step `_input` as the input of the nested workflow and it can access local step variables. For example,
 
@@ -132,11 +130,11 @@ sos_run('A+B', source="AB.sos")
 
 defines a nested workflow with workflow `A` and/or `B` defined in `AB.sos`. The nested workflow is a combination of two workflows `A` and `B` with their own parameters sections. SoS searches the specified files in the current working directory, the directory of the master script, and a search path specified by variable `sos_path` defined in the SoS global (`~/.sos/config.yaml`) or local (`.sos/config.yaml`) configuration files, and will produce an error if no file can be found.
 
-### Action `run`, `bash`, `sh`, `csh`, `tcsh`, `zsh`
+## Action `run`, `bash`, `sh`, `csh`, `tcsh`, `zsh`
 
 Actions `run(script)` and `bash(script)` accepts a shell script and execute it using `bash`. `sh`, `csh`, `tcsh`, `zsh` uses respective shell to execute the provided script.
 
-### Action `python` and `python3`
+## Action `python` and `python3`
 
 Action `python(script)` and `python3(script)` accepts a Python script and execute it with python or python3, respectively.
 
@@ -174,7 +172,7 @@ composes a Python script for each input file and calls separate Python interpret
 the Python statement in the first example will always be executed, the statements in `python` will not be executed
 in `inspect` mode.
 
-### Action `R` and `check_R_library`
+## Action `R` and `check_R_library`
 
 Action `R(script)` exexute the passed script using `Rscript` command. Action `check_R_library` accept an R library and optionally can check for required versions. If the libraries are not available, it will try to install it from [CRAN](https://cran.r-project.org/), [bioconductor](https://www.bioconductor.org/), or [github](https://github.com/). Github package name should be formatted as `repo/pkg`. Action `check_R_library` is available in both `run` and `inspect` mode.
 
@@ -212,15 +210,15 @@ The default R library repo is `http://cran.us.r-project.org`. It is possible to 
 check_R_library('Rmosek', repos = "http://download.mosek.com/R/7")
 ```
 
-### Action `perl`, `ruby`
+## Action `perl`, `ruby`
 
 Action `perl(script)` execute the passed script using `perl` interpreter. Action `ruby(script)` execute the passed script using `ruby` interpreter.
 
-### Action `node`, `JavaScript`
+## Action `node`, `JavaScript`
 
 Action `node(script)` and `JavaScript(script)` execute the passed script using `node` interpreter.
 
-### Action `docker_build`
+## Action `docker_build`
 
 Build a docker image from an inline Docker file. The inline version of the action currently does not support adding any file from local machine because the docker file will be saved to a random directory. You can walk around this problem by creating a `Dockerfile` and pass it to the action through option `path`. This action accepts all parameters as specified in https://docker-py.readthedocs.org/en/stable/api/#build because SoS simply pass additional parameters to the `build` function.
 
@@ -267,7 +265,7 @@ docker_build: tag='mdabioinfo/miso:latest'
 	RUN pip install misopy
 ```
 
-### Action `download`
+## Action `download`
 
 Action `download(URLs, dest_dir='.', dest_file=None, decompress=False)` download files from specified URLs, which can be a list of URLs, or a string with tab, space or newline separated URLs. 
 
@@ -326,7 +324,7 @@ download(['${GATK_URL}/${x}' for x in GATK_RESOURCE_FILES], dest=GATK_RESOURCE_D
 Note that the `download` action uses up to 5 processes to download files. You can change this number by adjusting system configuration `sos_download_processes`.
 
 
-### Action `report`
+## Action `report`
 
 Action `report(script, filename=None, mode='a')` writes the specified script to the report channel, or to a file with specified `filename`. It will by default append to the report (`mode='a'`) but you can start a new report with `mode='w'`.
 
@@ -338,12 +336,12 @@ Note that:
 * The report is generated from the steps that are executed so the content can be controlled with parameters and configuration files. 
 
 
-### Action `pandoc`
+## Action `pandoc`
 
 Action `pandoc` converts the report generated so far to another format. Parameters `outputfile`, `format`, `to`, `filter` and `extra_args` can be used to customize the output. Please refer to [pandoc and pypandoc documentation](https://pypi.python.org/pypi/pypandoc/) for details about these parameters.
  
 
-### Action `check_command`
+## Action `check_command`
 
 Action `check_command(cmd, pattern)` check existence of command or the output of the command. This action works in both dyrun and run mode so it can be used to check the existence of command in inspect mode.
 
@@ -373,15 +371,15 @@ Note that
 
 2. `check_command` will timeout after 2 seconds because it is intended to check basic information of specified command. The action will produce a warning message and return 1 in this case.
 
-### Action `fail_if`
+## Action `fail_if`
 
 Action `fail_if(expr, msg='')` raises an exception with `msg` (and terminate the execution of the workflow if the exception is not caught) if `expr` returns True.
 
-### Action `warn_if`
+## Action `warn_if`
 
 Action `warn_if(expr, msg)` yields a warning message `msg` if `expr` is evaluate to be true.
 
-### Action `abort_if`
+## Action `abort_if`
 
 Action `abort_if(expr, msg='')` stops the execution of the current step (or current processes if within `for_each` loop) and gives a warning message if `msg` is specified. For example,
 
@@ -399,11 +397,11 @@ skips files that are larger than `10k`.
 
 SoS exposes a few utility functions that can be helpful from time to time. 
 
-### Function `get_output`
+## Function `get_output`
 
 Function `get_output(cmd)` returns the output of command (decoded in `UTF-8`), which is a shortcut for `subprocess.check_output(cmd, shell=True).decode()`. It is worth noting that SoS kills any function call after 5 seconds in inspect mode so you will need to put this function call inside a step process if it will take more than 5 seconds to execute.
 
-### Function `expand_pattern`
+## Function `expand_pattern`
 
 Function `expand_pattern` expands a string to multiple ones using items of variables quoted between `{ }`. For example,
 
@@ -419,7 +417,7 @@ output: ['{x}_{y}.txt' for x,y in zip(a, b)]
 
 if `a` and `b` are sequences of the same length.
 
-### SoS `logger` object
+## SoS `logger` object
 
 The SoS logger object is a `logging` object used by SoS to produce various outputs. You can use this object
 to output error, warning, info, debug, and trace messages to terminal. For example, 

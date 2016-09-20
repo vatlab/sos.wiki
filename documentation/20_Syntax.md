@@ -1,5 +1,3 @@
-## SoS Syntax
-
 SoS uses [Python](http://www.python.org) expressions and statements. If you are unfamiliar with Python, you can learn some basics of Python, usually in less than half a day, by reading some Python tutorials (e.g. [the official python tutorial](https://docs.python.org/3/tutorial/)). This [short introduction](https://docs.python.org/3/tutorial/introduction.html) is good enough for you to use SoS.
 
 SoS makes two modifications to standard Python syntax
@@ -14,7 +12,7 @@ and introduces the following SoS-specific syntax:
 * A special script style of function calls for SoS actions
 * An `include` keyword to include global variables and steps from other SoS scripts into the current script
 
-### Raw multi-line strings
+## Raw multi-line strings
 
 Whereas the following string literal in regular python
 
@@ -37,7 +35,7 @@ SoS will treat it as
 
 so that it can be sent to the underlying interpreters as it is. Basically, SoS does not require the raw string prefix `r` for multiple line strings quoted by triple single quotation marks.
 
-### String interpolation
+## String interpolation
 
 On top of python string manipulation functions and similar to recently introduced (Python 3.6) format string, SoS uses string interpolation to replace variables and expressions within a string with their values. For example, expressions `resource_path`, `sample_names[0]` and `sample_names` would be replaced by their values in the following string definitions.
 
@@ -147,7 +145,7 @@ fname   = '${files!q,}'            # AB.txt,C\D.txt or AB.txt,'C D.txt'
 If the default sigil conflicts with the script used, an alternative sigil can be used. Please see section [option `sigil`](#option-sigil) for details.
 
 
-### Section header for workflow steps
+## Section header for workflow steps
 
 SoS defines workflows that consists of multiple steps. A step is marked by a section head in the format of
 
@@ -157,7 +155,7 @@ SoS defines workflows that consists of multiple steps. A step is marked by a sec
 
 The header should start with a `[` from the beginning of a line and end with a `]`. It can contain one or more names with optional section options. 
 
-### SoS directives
+## SoS directives
 
 SoS introduces a number of directives to specify elements of workflows, including
 
@@ -166,7 +164,7 @@ SoS introduces a number of directives to specify elements of workflows, includin
 * `task:` to define (long) tasks that will be executed as separate tasks
 
 
-### Script style function
+## Script style function
 
 SoS allows you to write SoS `action` (basically a Python function) in a special script format. For example,
 
@@ -220,7 +218,7 @@ check_command('dot')
 
 Although the script format is more concise and easier to read, it is limited to actions that accept a string as its first parameter and cannot return value or be used within `try/except` of `if/else` statements.
 
-### `include` keyword
+## `include` keyword
 
 SoS allows you to include variables and steps of another script into the current script using keyword `include`. The `include` statement should be used before any other SoS statements and follows the same syntax as the python `import` keyword. For example, the following statements are allowed
 

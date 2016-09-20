@@ -1,8 +1,6 @@
-## Workflow definitions
-
 A SoS script can specify one or more workflows. Each workflow consists of one or more numbered steps. The numbers (should be non-negative) specify the **logical order** by which the steps are executed, but a later step might be executed before the completion of previous steps if it does not depend on the output of these steps.
 
-### Single workflow
+## Single workflow
 
 A single workflow can be specified without a name in a SoS script. For example, the following sections specify a workflow with four steps `5`, `10`, `20`, and `100`.
 As you can see, the workflow steps can be specified in any order and do not have to be consecutive (which is actually preferred because it allows easy insertion of extra steps).
@@ -31,7 +29,7 @@ sos run myscript.sos --input input1.fasta
 
 Unnumbered workflow steps are assumed to be the first steps (with index `0`) of a workflow unless they have other meanings (e.g. [auxiliary step](auxiliary-workflow-steps-and-makefile-style-dependency-rules)).
 
-### Multiple workflows
+## Multiple workflows
 
 A SoS script can define multiple workflows. For example, the following sections of SoS script defines two workflows named ``mouse`` and ``human``.
 
@@ -73,7 +71,7 @@ The `test` workflow will be executed if its name is specified from the command l
 sos run myscript.sos test
 ```
 
-### Shared workflow steps
+## Shared workflow steps
 
 The most common motivation of defining multiple workflows in a single SoS script is that they share certain processing steps. If this is the case, you can define sections such as
 
@@ -116,7 +114,7 @@ depends: reference
 
 Here the variable `step_name` is `mouse_20` or `human_20` depending on the workflow being executed, and expression `mouse_reference if step_name.startswith('mouse') else human_reference` returns `mouse_reference` if the workflow `mouse` is executed, and `human_reference` otherwise.
 
-### Subworkflow
+## Subworkflow
 
 Although workflows are defined separately with all their steps, they do not have to be executed in their entirety. A `subworkflow` refers to a workflow that is defined from one or more steps of an existing workflows. It is specified using syntax `workflow[_steps]` where step can be `n` (step `n`), `-n` (up to `n`), `n-m` (step `n` to `m`) and `m-` (from `m`). For example
 
@@ -128,7 +126,7 @@ A_-10          # up to step 10 of A
 A_10           # step 10 of workflow A can be considered a subworkflow
 ```
 
-### Combined workflow
+## Combined workflow
 
 You can also combine subworkflows to execute multiple workflows one after another. For example,
 
@@ -142,7 +140,7 @@ This syntax can be used from the command line (option `workflow`, e.g. `sos-runn
 
 It is worth noting that combined workflow might work differently from when they are executed individually (e.g. default input of `B` is changed from empty to output of `A_0`), and it is up to the user to resolve conflicts between them.
 
-### Nested workflow
+## Nested workflow
 
 SoS also supports nested workflow in which a complete workflow is treated as part of a step process.
 The workflow is execute by SoS action `sos_run`, e.g.

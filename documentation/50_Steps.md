@@ -1,5 +1,3 @@
-## Workflow steps
-
 Although no item is required for a SoS step, a complete SoS step can have the following form
 
 ```
@@ -24,11 +22,11 @@ statements or script
 
 Basically, a step can have `input`, `output`, `depends`, `task` keywords with their options, with arbitrary Python statements around them.
 
-### Step options
+## Step options
 
 **Step options** are specified after step name that assists the specification of workflows. SoS provides the following options
 
-#### Option `skip`
+### Option `skip`
 
 Option `skip` takes two formats, the first format has no value
 
@@ -55,7 +53,7 @@ parameter: quality_check = True
 
 Step 10 will be skipped if option `--quality_check no` is specified from command line.
 
-#### Option `sigil`
+### Option `sigil`
 
 Because a SoS script can include scripts in different languages with different sigils (special characters used to enclose expression), **SoS allows the use of different sigils** in the script. Whereas the default sigil (`${ }`) has to be used for global variables, other sigils can be used for different sections of the script. For example
 
@@ -74,7 +72,7 @@ uses a different sigil style because the embedded shell script uses `${ }`. In t
 
 Option `sigil` accept only a constant string (not a variable or expression).
 
-#### Option `alias`
+### Option `alias`
 
 SoS executes each step in a separate process and by default does not return any result to the master SoS process. If an option `alias` is specified with a name, a SoS step will return an object with specified name and attributes `name`, `input`, `depends`, `output`, and all variables defined in the step. The value of this option should be a quoted string (e.g. `alias='align'`). For example, the following step assigns `input` (`fasta_files`), `output` (`['accepted_reads.bam', 'summary.stat']`) to variable `align` so that a later step can refer to it.
 
@@ -95,13 +93,13 @@ if align.result == 'success':
 
 Note that **the returned object is readonly** and cannot be changed in another step.
 
-#### Option `provides`
+### Option `provides`
 
 This option turns the step into an [auxiliary step](Format-Specification#auxiliary-workflow-steps-and-makefile-style-dependency-rules) that is not part of the workflow but will be called if the target file is required but does not exist.
 
-### Step input
+## Step input
 
-#### Input files
+### Input files
 
 The input of SoS step follows the following rules:
 
@@ -143,7 +141,7 @@ It is worth noting that
 The input files will be evaluated and form a list of input files. They are by default sent to the step process all at once as varible `_input`, but can also be sent in groups, each time
 with different `_input`. Here `_input` is a temporary variable that is available only within the step.
 
-#### Option `filetype`
+### Option `filetype`
 
 SoS allows the specification of input options, which are appended to input file list as comma separated `name=value` pairs.
 
@@ -183,7 +181,7 @@ input:
 passes only files with the first line starting with string `##fileformat=VCF4.1``.
 
 
-#### Option `group_by`
+### Option `group_by`
 
 SoS by default passes all input files to step process as a single list. Option `group_by` pass input files in groups, each time with a subset of input files named `_input`. SoS allows you to group input by `single` (individual file), `pairs` (match first half of files with the second half),  `combinations` (all unordered combinations of 2-sets), `pairwise` (all adjacent 2-sets), or chunks of size `N` (integer `group_by=3` or string `group_by='4'`). For example, with the following sos script
 
@@ -259,7 +257,7 @@ run('echo ${input}')
 
 will take all input files and sort them by `_R1_` and `_R2_` and by filename, and pair them.
 
-#### Option `for_each`
+### Option `for_each`
 
 Option `for_each` allows you to repeat step process for each value of a variable. For example,
 
@@ -333,7 +331,7 @@ sh:
 
 would produce results with names `1_2_Hello.txt` and `2_4_World.txt`.
 
-#### Option `paired_with`
+### Option `paired_with`
 
 Input files might might come with additional information such as sample type, and sample name, and you can pair these information to input files using the `paired_with` option. For example, `bam_files` in the following example have matched `mutated` and `sample_name`, you can atteched these information to groups of input files `_input` with looped paired with variables.
 
@@ -358,7 +356,7 @@ $ sos run test.sos -v0
 
 Similar to option `for_each`, if the variable is an attribute of an object (e.g. `aligned.output`), the iterator variable will be named without the attribute part (e.g. `_aligned` for `paired_with='aligned.output'`).
 
-#### Option `pattern`
+### Option `pattern`
 
 This option does the reverse of function `expand_pattern`. It uses named wildcards to match pattern to all input files, and creates step variables for these wildcard objects. For example,
 
@@ -382,7 +380,7 @@ run('echo ${_output}; touch ${_output}')
 
 Please note that the sigil `{}` is exclusively used for named wildcards and you should not use `${}` because it will be interpreted as strings.
 
-#### Option `skip`
+### Option `skip`
 
 Option `skip` takes either a constant (`True` or `False`) or a function. Option `skip=True`  will make SoS skip the execution of the current step. Using `skip=True` is not very useful so this option is often used with a SoS variable. For example
 
@@ -414,7 +412,7 @@ input: group_by='combinations', skip=filter_group
 will check all input groups and skip groups with one or two empty files (file size = 0).
 
 
-#### `dynamic` input files
+### `dynamic` input files
 
 In order to determine the best execution strategy, SoS evaluates all expressions for all steps before the execution of a workflow to figure
 out input and output of steps. This works most of the time but sometimes the input of a step can only be determined at runtime. For example,
@@ -436,7 +434,7 @@ This tells SoS that the input of this step can only be determined at runtime and
 steps have been completed.
 
 
-#### Summary
+### Summary
 
 Options of step `input` are evaluated in the following orders:
 
@@ -455,9 +453,9 @@ The differences between looped and non-loop steps are sumarized in the following
 [[/media/step_loop.jpg]]
 
 
-### Step output
+## Step output
 
-#### Output files
+### Output files
 
 Output files of a step can be specified by step `output`. Whereas step `input` override or
 change SoS provided variable `input` to produce one or more variable `_input`,
@@ -496,7 +494,7 @@ The use of variable `output` in this scenario is discouraged because `output`, a
 output: [x + '.bai' for x in bamfiles]
 ```
 
-#### `dynamic` output files
+### `dynamic` output files
 
 Similar to the cases with [dynamic input files](#dynamically-determined-input-files-function-dynamic), the
 output of some steps could also not be determined beforehand. For example, with the following script that generates `html` files that cannot be determined during dry run, 
@@ -546,7 +544,7 @@ for i in range(5):
 
 so that SoS knows that the output can only be determined after the completion of the step. Because of this, variable `output` is unavailable to the step process.
 
-### Step dependencies
+## Step dependencies
 
 This item specifies files that are required for the step. Although not required, it is a good practice to list resource files and other dependency files for a particular step. For example
 
@@ -569,9 +567,9 @@ of input and output files and related variables.
 
 [[/media/step_options.jpg]]
 
-### Step process
+## Step process
 
-#### Step process
+### Step process
 
 A step process is the Python statements that perform certain tasks and produce step output from step input. A step process can contain arbitrary Python statements. For example,
 
@@ -594,7 +592,7 @@ use inline (interpreted and executed by SoS) python code or shell script to gene
 
 SoS accepts a list of runtime options that controls how the step process is executed.
 
-#### External `task`
+### External `task`
 
 If a job is long and time consuming, it is much preferred to submit them as separate tasks to be executed, for example, on a cluster system. These jobs should be specified using the `task` keyword, which marks the beginning of a task, with optional runtime options to control its execution. For example,
 
@@ -662,7 +660,7 @@ task: concurrent=True
 run('command with ${_pars}')
 ```
 
-#### Option `workdir`
+### Option `workdir`
 
 Default to current working directory.
 
@@ -677,7 +675,7 @@ run: workdir=resource_dir
 
 ```
 
-#### Option `concurrent`
+### Option `concurrent`
 
 Default to `False`.
 

@@ -1,4 +1,3 @@
-## Command `sos`
 Command `sos` accepts a number of subcommands (similar to `svn`, `git` etc). Its syntax follows
 
 ```bash
@@ -38,7 +37,7 @@ sos subcommand -h
 to get detailed description of a particular subcommand.
 
 
-### subcommand `run`
+## subcommand `run`
 
 ```
 $ sos run -h
@@ -134,11 +133,11 @@ The list of acceptable workflow options for `script` can be displayed using comm
 sos show script
 ```
 
-#### Run modes (option `-i`, `-p`, and `-f`)
+### Run modes (option `-i`, `-p`, and `-f`)
 
 Please refer to [documentation](Documentation#inspect-prepare-and-run-mode) for details on executing a SoS script in `inspect`, `prepare` and `run` mode.
 
-#### Use of configuration file (option `-c`)
+### Use of configuration file (option `-c`)
 
 The `-c` option allows the specification of a configuration file in YAML format. YAML is a superset of JSON so any configuration file in JSON format should also be acceptable. Variables defined in the configuration file are available in SoS script as a dictionary `CONFIG`. For example
 
@@ -170,15 +169,15 @@ gatk_path = CONFIG.get('gatk_path', '/path/to/default/gatk')
 
 In this way, users have the freedom to use the default value, define a value in a configuration file, and provide another value from command line. 
 
-### subcommand `inspect` or `dryrun`
+## subcommand `inspect` or `dryrun`
 
 This command execute the script in inspect mode. It is alias to command `sos run -i`.
 
-### subcommand `prepare`
+## subcommand `prepare`
 
 This command execute the script in prepare mode. It is alias to command `sos run -p`.
 
-### subcommand `view` or `show`
+## subcommand `view` or `show`
 
 ```bash
 $ sos view -h
@@ -267,7 +266,7 @@ It is also worth noting that you are a VIM user, it is highly recommended that y
 
  [[/media/QuickStart.sos.vim.png]]
 
-### subcommand `config`
+## subcommand `config`
 
 ```
 usage: sos config [-h] [-g] [-c CONFIG_FILE]
@@ -336,7 +335,7 @@ sos config --set a.b 1
 
 is easier to write if you only need to set one key `b` in dictionary `a`.
 
-### subcommand `analyze` (or `summarize`) (Not Implemented)
+## subcommand `analyze` (or `summarize`) (Not Implemented)
 
 SoS saves runtime information during the execution of SoS script. Such information includes the start and end time of each step, CPU and memory usage, and the size of the current working directory. Users can learn the details of a previous run by running command
 
@@ -365,7 +364,7 @@ Other options include
   
 
 
-### TBD Features (Not Implemented)
+## TBD Features (Not Implemented)
 
 * subcommand **`convert`**:
   It might be useful to convert SoS scripts to other workflow language, at least partially. A complete translation is unlikely to be possible so SoS might simply export the SoS script to shell scripts (`sos export`) and create a pipeline for the master shell script.
