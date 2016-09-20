@@ -5,7 +5,7 @@
 * [[Syntax|Syntax]]
 * [[Structure|Structure]]
 * [[Workflow|Workflow]]
-* [[Steps|50_Steps]]
+* [[50_Steps|Steps]]
 * [[MakeStyleSteps|MakeStyleSteps]]
 * [[Actions|Actions]]
 * [[Execution|Execution]]
