@@ -1,9 +1,16 @@
 
 **documentation**
 
-* [[Documentation|Documentation]]
+* [[Actions|Actions]]
+* [[Execution|Execution]]
 * [[Feature comparison|Feature-comparison]]
+* [[Introduction|Introduction]]
+* [[MakefileStyle|MakefileStyle]]
+* [[Steps|Steps]]
+* [[Structure|Structure]]
+* [[Syntax|Syntax]]
 * [[User Interface|User-Interface]]
+* [[Workflow|Workflow]]
 
 **tutorials**
 
