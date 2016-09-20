@@ -31,6 +31,7 @@
 - [Make the script work for other input files](Quick-Start#make-the-script-work-for-other-input-files)
 - [Ignore steps that do not need to be rerun](Quick-Start#ignore-steps-that-do-not-need-to-be-rerun)
 - [Execute steps in parallel](Quick-Start#execute-steps-in-parallel)
+- [Writing in Makefile style](Quick-Start#writing-in-makefile-style)
 - [Generating reports for your analysis](Quick-Start#generating-reports-for-your-analysis)
 
 **SoS Docker guide**
