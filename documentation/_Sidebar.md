@@ -55,8 +55,8 @@
         - [Option `workdir`](Steps#option-workdir)
         - [Option `concurrent`](Steps#option-concurrent)
 
-**DependencyRules**
-- [Makefile-style steps](DependencyRules#makefile-style-steps)
+**Make Style Rules**
+- [Makefile-style steps](Make-Style-Rules#makefile-style-steps)
 
 **Actions**
 - [Step action](Actions#step-action)
