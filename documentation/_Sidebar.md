@@ -15,7 +15,8 @@
 - [Command line options](3.-File-Structure#command-line-options)
 - [Optional arguments](3.-File-Structure#optional-arguments)
 - [Required arguments](3.-File-Structure#required-arguments)
-- [`%include` macro](3.-File-Structure#include-macro)
+    - [Redefinition of `parameter`](3.-File-Structure#redefinition-of-parameter)
+- [`%include` preprocessor](3.-File-Structure#include-preprocessor)
 - [`%if .. %elif ..%else .. %endif`](3.-File-Structure#if-elif-else-endif)
 
 **4. Workflow Definition**
