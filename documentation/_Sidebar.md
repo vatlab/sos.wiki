@@ -13,8 +13,8 @@
 **3. File Structure**
 - [Global definitions](3.-File-Structure#global-definitions)
 - [Command line options](3.-File-Structure#command-line-options)
-- [Optional arguments](3.-File-Structure#optional-arguments)
-- [Required arguments](3.-File-Structure#required-arguments)
+    - [Optional arguments](3.-File-Structure#optional-arguments)
+    - [Required arguments](3.-File-Structure#required-arguments)
     - [Redefinition of `parameter`](3.-File-Structure#redefinition-of-parameter)
 - [`%include` preprocessor](3.-File-Structure#include-preprocessor)
 - [`%if .. %elif ..%else .. %endif`](3.-File-Structure#if-elif-else-endif)
