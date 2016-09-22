@@ -2,6 +2,7 @@
 **documentation**
 
 * [[ Introduction|1. Introduction]]
+* [[ SoS Syntax|2.-SoS-Syntax]]
 * [[ File Structure|3.-File-Structure]]
 * [[ Workflow Definition|4. Workflow Definition]]
 * [[ SoS Steps|5. SoS Steps]]
