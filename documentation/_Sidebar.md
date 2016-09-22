@@ -1,5 +1,8 @@
 **[Wiki Home](https://github.com/BoPeng/SOS/wiki)**
 
+**1. Introduction**
+- [Terminology & Grammar](1. Introduction#terminology--grammar)
+
 **2. SoS Syntax**
 - [Raw multi-line strings](2. SoS Syntax#raw-multi-line-strings)
 - [String interpolation](2. SoS Syntax#string-interpolation)
@@ -8,11 +11,13 @@
 - [Script style function](2. SoS Syntax#script-style-function)
 - [`include` keyword](2. SoS Syntax#include-keyword)
 
-**3. File Structure**
-- [Global definitions](3. File Structure#global-definitions)
-- [Command line options](3. File Structure#command-line-options)
-- [Optional arguments](3. File Structure#optional-arguments)
-- [Required arguments](3. File Structure#required-arguments)
+**4. Workflow Definition**
+- [Single workflow](4. Workflow Definition#single-workflow)
+- [Multiple workflows](4. Workflow Definition#multiple-workflows)
+- [Shared workflow steps](4. Workflow Definition#shared-workflow-steps)
+- [Subworkflow](4. Workflow Definition#subworkflow)
+- [Combined workflow](4. Workflow Definition#combined-workflow)
+- [Nested workflow](4. Workflow Definition#nested-workflow)
 
 **5. SoS Steps**
 - [Step options](5. SoS Steps#step-options)
