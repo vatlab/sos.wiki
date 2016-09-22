@@ -3,19 +3,13 @@
 **1. Introduction**
 - [Terminology & Grammar](1. Introduction#terminology--grammar)
 
-**2. SoS Syntax**
-- [Raw multi-line strings](2. SoS Syntax#raw-multi-line-strings)
-- [String interpolation](2. SoS Syntax#string-interpolation)
-- [Section header for workflow steps](2. SoS Syntax#section-header-for-workflow-steps)
-- [SoS directives](2. SoS Syntax#sos-directives)
-- [Script style function](2. SoS Syntax#script-style-function)
-- [`include` keyword](2. SoS Syntax#include-keyword)
-
 **3. File Structure**
 - [Global definitions](3.-File-Structure#global-definitions)
 - [Command line options](3.-File-Structure#command-line-options)
 - [Optional arguments](3.-File-Structure#optional-arguments)
 - [Required arguments](3.-File-Structure#required-arguments)
+- [`%include` macro](3.-File-Structure#include-macro)
+- [`%if .. %elif ..%else .. %endif`](3.-File-Structure#if-elif-else-endif)
 
 **4. Workflow Definition**
 - [Single workflow](4. Workflow Definition#single-workflow)
