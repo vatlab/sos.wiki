@@ -11,6 +11,12 @@
 - [Script style function](2. SoS Syntax#script-style-function)
 - [`include` keyword](2. SoS Syntax#include-keyword)
 
+**3. File Structure**
+- [Global definitions](3.-File-Structure#global-definitions)
+- [Command line options](3.-File-Structure#command-line-options)
+- [Optional arguments](3.-File-Structure#optional-arguments)
+- [Required arguments](3.-File-Structure#required-arguments)
+
 **4. Workflow Definition**
 - [Single workflow](4. Workflow Definition#single-workflow)
 - [Multiple workflows](4. Workflow Definition#multiple-workflows)
