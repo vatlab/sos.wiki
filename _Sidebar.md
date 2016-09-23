@@ -15,6 +15,8 @@
 
 * [[ Quick Start|1. Quick Start]]
 * [[ Examples|2. Examples]]
-* [[ Interactive SoS|3. Interactive SoS]]
-* [[ SoS Docker Guide|4. SoS Docker Guide]]
-* [[ SoS Reporting Guide|5. SoS Reporting Guide]]
+* [[ Using SoS with iPython|3.-Using-SoS-with-iPython]]
+* [[ SoS Notebook Using Jupyter|4.-SoS-Notebook-Using-Jupyter]]
+* [[ Using Spyder as SoS IDE|5.-Using-Spyder-as-SoS-IDE]]
+* [[ SoS Docker Guide|6.-SoS-Docker-Guide]]
+* [[ Generating Report with SoS|7.-Generating-Report-with-SoS]]
