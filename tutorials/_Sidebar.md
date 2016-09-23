@@ -16,27 +16,25 @@
     - [Example 3: Use docker image to process data](2. Examples#example-3-use-docker-image-to-process-data)
 
 **3. Using SoS with iPython**
-- [Using SoS with ipython](3.-Using-SoS-with-iPython#using-sos-with-ipython)
-    - [Setting up ipython](3.-Using-SoS-with-iPython#setting-up-ipython)
-    - [SoS ipython magics](3.-Using-SoS-with-iPython#sos-ipython-magics)
-        - [Magic `sosdict`](3.-Using-SoS-with-iPython#magic-sosdict)
-        - [Magic `sos`](3.-Using-SoS-with-iPython#magic-sos)
-        - [Magic `sospaste`](3.-Using-SoS-with-iPython#magic-sospaste)
-        - [Magic `sosset`](3.-Using-SoS-with-iPython#magic-sosset)
-    - [A complete example](3.-Using-SoS-with-iPython#a-complete-example)
+- [Setting up ipython](3.-Using-SoS-with-iPython#setting-up-ipython)
+- [SoS ipython magics](3.-Using-SoS-with-iPython#sos-ipython-magics)
+    - [Magic `sosdict`](3.-Using-SoS-with-iPython#magic-sosdict)
+    - [Magic `sos`](3.-Using-SoS-with-iPython#magic-sos)
+    - [Magic `sospaste`](3.-Using-SoS-with-iPython#magic-sospaste)
+    - [Magic `sosset`](3.-Using-SoS-with-iPython#magic-sosset)
+- [A complete example](3.-Using-SoS-with-iPython#a-complete-example)
+- [More notes:](3.-Using-SoS-with-iPython#more-notes)
+- [Using SoS with vim and ipython](3.-Using-SoS-with-iPython#using-sos-with-vim-and-ipython)
 
 **4. SoS Notebook Using Jupyter**
-- [Using SoS with Jupyter notebook](4.-SoS-Notebook-Using-Jupyter#using-sos-with-jupyter-notebook)
-    - [Installing the SoS kernel](4.-SoS-Notebook-Using-Jupyter#installing-the-sos-kernel)
-    - [Creating a SoS Jupyter notebook](4.-SoS-Notebook-Using-Jupyter#creating-a-sos-jupyter-notebook)
-    - [Using the SoS kernel](4.-SoS-Notebook-Using-Jupyter#using-the-sos-kernel)
-    - [SOS Magics](4.-SoS-Notebook-Using-Jupyter#sos-magics)
-    - [Convert `.ipynb` files to `.sos`](4.-SoS-Notebook-Using-Jupyter#convert-ipynb-files-to-sos)
-- [Using SoS with vim and ipython](4.-SoS-Notebook-Using-Jupyter#using-sos-with-vim-and-ipython)
+- [Installing the SoS kernel](4.-SoS-Notebook-Using-Jupyter#installing-the-sos-kernel)
+- [Creating a SoS Jupyter notebook](4.-SoS-Notebook-Using-Jupyter#creating-a-sos-jupyter-notebook)
+- [Using the SoS kernel](4.-SoS-Notebook-Using-Jupyter#using-the-sos-kernel)
+- [SOS Magics](4.-SoS-Notebook-Using-Jupyter#sos-magics)
+- [Convert `.ipynb` files to `.sos`](4.-SoS-Notebook-Using-Jupyter#convert-ipynb-files-to-sos)
 
 **5. Using Spyder as SoS IDE**
 - [Using SoS with spyder](5.-Using-Spyder-as-SoS-IDE#using-sos-with-spyder)
-- [More notes:](5.-Using-Spyder-as-SoS-IDE#more-notes)
 
 **6. SoS Docker Guide**
 - [What is docker and why it is helpful](6.-SoS-Docker-Guide#what-is-docker-and-why-it-is-helpful)
