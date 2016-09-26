@@ -1,15 +1,15 @@
 
 **documentation**
 
-* [[ Introduction|1. Introduction]]
+* [[ Introduction|1.-Introduction]]
 * [[ SoS Syntax|2.-SoS-Syntax]]
 * [[ File Structure|3.-File-Structure]]
-* [[ Workflow Definition|4. Workflow Definition]]
-* [[ SoS Steps|5. SoS Steps]]
-* [[ Make Style Rules|6. Make Style Rules]]
-* [[ Actions|7. Actions]]
-* [[ Workflow Execution|8. Workflow Execution]]
-* [[ User Interface|9. User Interface]]
+* [[ Command line options and configuration file|4.-Command-line-options-and-configuration-file]]
+* [[ Workflow Definition|5.-Workflow-Definition]]
+* [[ SoS Steps|6.-SoS-Steps]]
+* [[ Make Style Rules|7.-Make-Style-Rules]]
+* [[ SoS Actions|8.-SoS-Actions]]
+* [[ User Interface|9.-User-Interface]]
 
 **tutorials**
 
