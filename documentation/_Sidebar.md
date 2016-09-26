@@ -35,6 +35,7 @@
     - [Option `skip`](6.-SoS-Steps#option-skip)
     - [Option `sigil`](6.-SoS-Steps#option-sigil)
     - [Option `alias`](6.-SoS-Steps#option-alias)
+    - [Option `shared`](6.-SoS-Steps#option-shared)
     - [Option `provides`](6.-SoS-Steps#option-provides)
 - [Step input](6.-SoS-Steps#step-input)
     - [Input files](6.-SoS-Steps#input-files)
