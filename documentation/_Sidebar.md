@@ -20,6 +20,7 @@
     - [Optional arguments](4.-Command-line-options-and-configuration-file#optional-arguments)
     - [Required arguments](4.-Command-line-options-and-configuration-file#required-arguments)
     - [Redefinition of `parameter`](4.-Command-line-options-and-configuration-file#redefinition-of-parameter)
+- [Configuration files](4.-Command-line-options-and-configuration-file#configuration-files)
 
 **5. Workflow Definition**
 - [Single workflow](5.-Workflow-Definition#single-workflow)
@@ -84,7 +85,6 @@
 **9. User Interface**
 - [subcommand `run`](9.-User-Interface#subcommand-run)
     - [Run modes (option `-i`, `-p`, and `-f`)](9.-User-Interface#run-modes-option-i-p-and-f)
-    - [Use of configuration file (option `-c`)](9.-User-Interface#use-of-configuration-file-option-c)
 - [subcommand `inspect` or `dryrun`](9.-User-Interface#subcommand-inspect-or-dryrun)
 - [subcommand `prepare`](9.-User-Interface#subcommand-prepare)
 - [subcommand `view` or `show`](9.-User-Interface#subcommand-view-or-show)
