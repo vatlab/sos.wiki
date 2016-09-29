@@ -4,7 +4,6 @@
 - [Terminology & Grammar](1.-Introduction#terminology--grammar)
 
 **2. SoS Syntax**
-- [Raw multi-line strings](2.-SoS-Syntax#raw-multi-line-strings)
 - [String interpolation](2.-SoS-Syntax#string-interpolation)
 - [Section header for workflow steps](2.-SoS-Syntax#section-header-for-workflow-steps)
 - [SoS directives](2.-SoS-Syntax#sos-directives)
