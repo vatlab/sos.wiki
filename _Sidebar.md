@@ -1,20 +1,22 @@
 
 **documentation**
 
-* [[ Introduction|1. Introduction]]
+* [[ Introduction|1.-Introduction]]
 * [[ SoS Syntax|2.-SoS-Syntax]]
 * [[ File Structure|3.-File-Structure]]
-* [[ Workflow Definition|4. Workflow Definition]]
-* [[ SoS Steps|5. SoS Steps]]
-* [[ Make Style Rules|6. Make Style Rules]]
-* [[ Actions|7. Actions]]
-* [[ Workflow Execution|8. Workflow Execution]]
-* [[ User Interface|9. User Interface]]
+* [[ Command line options and configuration file|4.-Command-line-options-and-configuration-file]]
+* [[ Workflow Definition|5.-Workflow-Definition]]
+* [[ SoS Steps|6.-SoS-Steps]]
+* [[ Make Style Rules|7.-Make-Style-Rules]]
+* [[ SoS Actions|8.-SoS-Actions]]
+* [[ User Interface|9.-User-Interface]]
 
 **tutorials**
 
 * [[ Quick Start|1. Quick Start]]
 * [[ Examples|2. Examples]]
-* [[ Interactive SoS|3. Interactive SoS]]
-* [[ SoS Docker Guide|4. SoS Docker Guide]]
-* [[ SoS Reporting Guide|5. SoS Reporting Guide]]
+* [[ Using SoS with iPython|3.-Using-SoS-with-iPython]]
+* [[ SoS Notebook Using Jupyter|4.-SoS-Notebook-Using-Jupyter]]
+* [[ Using Spyder as SoS IDE|5.-Using-Spyder-as-SoS-IDE]]
+* [[ SoS Docker Guide|6.-SoS-Docker-Guide]]
+* [[ Generating Report with SoS|7.-Generating-Report-with-SoS]]
