@@ -30,6 +30,7 @@
 - [Nested workflow](5.-Workflow-Definition#nested-workflow)
 
 **6. SoS Steps**
+- [Step name and alias](6.-SoS-Steps#step-name-and-alias)
 - [Step options](6.-SoS-Steps#step-options)
     - [Option `skip`](6.-SoS-Steps#option-skip)
     - [Option `sigil`](6.-SoS-Steps#option-sigil)

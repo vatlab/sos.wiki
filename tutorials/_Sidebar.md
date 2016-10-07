@@ -8,13 +8,6 @@
 - [Writing in Makefile style](1. Quick Start#writing-in-makefile-style)
 - [Generating reports for your analysis](1. Quick Start#generating-reports-for-your-analysis)
 
-**2. Examples**
-- [Feature list](2. Examples#feature-list)
-- [Example 1: Update sidebars of SoS Wiki](2. Examples#example-1-update-sidebars-of-sos-wiki)
-- [Example 2: String interpolation](2. Examples#example-2-string-interpolation)
-- [Example 3: Use wildcards to derive output file names](2. Examples#example-3-use-wildcards-to-derive-output-file-names)
-    - [Example 3: Use docker image to process data](2. Examples#example-3-use-docker-image-to-process-data)
-
 **3. Using SoS with iPython**
 - [Setting up ipython](3.-Using-SoS-with-iPython#setting-up-ipython)
 - [SoS ipython magics](3.-Using-SoS-with-iPython#sos-ipython-magics)
@@ -35,6 +28,10 @@
 
 **5. Using Spyder as SoS IDE**
 - [Using SoS with spyder](5.-Using-Spyder-as-SoS-IDE#using-sos-with-spyder)
+
+**6. A Complete Example**
+- [A RNA Seq data processing workflow](6.-A-Complete-Example#a-rna-seq-data-processing-workflow)
+- [Workflow to install required tools](6.-A-Complete-Example#workflow-to-install-required-tools)
 
 **6. SoS Docker Guide**
 - [What is docker and why it is helpful](6.-SoS-Docker-Guide#what-is-docker-and-why-it-is-helpful)
