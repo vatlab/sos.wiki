@@ -1,13 +1,5 @@
 **[Wiki Home](https://github.com/BoPeng/SOS/wiki)**
 
-**1. Quick Start**
-- [Organize your scripts as a SoS script](1. Quick Start#organize-your-scripts-as-a-sos-script)
-- [Make the script work for other input files](1. Quick Start#make-the-script-work-for-other-input-files)
-- [Ignore steps that do not need to be rerun](1. Quick Start#ignore-steps-that-do-not-need-to-be-rerun)
-- [Execute steps in parallel](1. Quick Start#execute-steps-in-parallel)
-- [Writing in Makefile style](1. Quick Start#writing-in-makefile-style)
-- [Generating reports for your analysis](1. Quick Start#generating-reports-for-your-analysis)
-
 **3. Using SoS with iPython**
 - [Setting up ipython](3.-Using-SoS-with-iPython#setting-up-ipython)
 - [SoS ipython magics](3.-Using-SoS-with-iPython#sos-ipython-magics)
