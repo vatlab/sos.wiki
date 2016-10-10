@@ -1,7 +1,8 @@
 **[Wiki Home](https://github.com/BoPeng/SOS/wiki)**
 
 **1. Introduction**
-- [Terminology & Grammar](1.-Introduction#terminology--grammar)
+- [Overview of SoS concepts](1.-Introduction#overview-of-sos-concepts)
+- [Formal definitions of terminology & grammar](1.-Introduction#formal-definitions-of-terminology--grammar)
 
 **2. SoS Syntax**
 - [String interpolation](2.-SoS-Syntax#string-interpolation)
