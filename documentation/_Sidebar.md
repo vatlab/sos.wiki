@@ -52,7 +52,6 @@
     - [`dynamic` output files](6.-SoS-Steps#dynamic-output-files)
 - [Step dependencies](6.-SoS-Steps#step-dependencies)
 - [Step process](6.-SoS-Steps#step-process)
-    - [Step process](6.-SoS-Steps#step-process)
 - [External `task`](6.-SoS-Steps#external-task)
     - [Option `workdir`](6.-SoS-Steps#option-workdir)
     - [Option `concurrent`](6.-SoS-Steps#option-concurrent)
