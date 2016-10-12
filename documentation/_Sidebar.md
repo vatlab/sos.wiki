@@ -53,9 +53,12 @@
 - [Step dependencies](6.-SoS-Steps#step-dependencies)
 - [Step process](6.-SoS-Steps#step-process)
     - [Step process](6.-SoS-Steps#step-process)
-    - [External `task`](6.-SoS-Steps#external-task)
+- [External `task`](6.-SoS-Steps#external-task)
     - [Option `workdir`](6.-SoS-Steps#option-workdir)
     - [Option `concurrent`](6.-SoS-Steps#option-concurrent)
+    - [Option `env`](6.-SoS-Steps#option-env)
+    - [Option `prepend_path`](6.-SoS-Steps#option-prepend_path)
+    - [Option `walltime`](6.-SoS-Steps#option-walltime)
 
 **7. Make Style Rules**
 - [Makefile-style steps](7.-Make-Style-Rules#makefile-style-steps)
