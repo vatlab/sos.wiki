@@ -87,12 +87,10 @@
 
 **9. User Interface**
 - [subcommand `run`](9.-User-Interface#subcommand-run)
-    - [Run modes (option `-i`, `-p`, and `-f`)](9.-User-Interface#run-modes-option-i-p-and-f)
-- [subcommand `inspect` or `dryrun`](9.-User-Interface#subcommand-inspect-or-dryrun)
+- [subcommand `dryrun`](9.-User-Interface#subcommand-dryrun)
 - [subcommand `prepare`](9.-User-Interface#subcommand-prepare)
-- [subcommand `view` or `show`](9.-User-Interface#subcommand-view-or-show)
+- [subcommand `convert`](9.-User-Interface#subcommand-convert)
 - [subcommand `config`](9.-User-Interface#subcommand-config)
-- [subcommand `analyze` (or `summarize`) (Not Implemented)](9.-User-Interface#subcommand-analyze-or-summarize-not-implemented)
-- [TBD Features (Not Implemented)](9.-User-Interface#tbd-features-not-implemented)
+- [Command `sos remove`](9.-User-Interface#command-sos-remove)
 - [Command `sos-runner`](9.-User-Interface#command-sos-runner)
 
