@@ -86,11 +86,12 @@
 - [SoS `logger` object](8.-SoS-Actions#sos-logger-object)
 
 **9. User Interface**
+- [Command `sos`](9.-User-Interface#command-sos)
 - [subcommand `run`](9.-User-Interface#subcommand-run)
 - [subcommand `dryrun`](9.-User-Interface#subcommand-dryrun)
 - [subcommand `prepare`](9.-User-Interface#subcommand-prepare)
 - [subcommand `convert`](9.-User-Interface#subcommand-convert)
 - [subcommand `config`](9.-User-Interface#subcommand-config)
-- [Command `sos remove`](9.-User-Interface#command-sos-remove)
+- [subcommand `remove`](9.-User-Interface#subcommand-remove)
 - [Command `sos-runner`](9.-User-Interface#command-sos-runner)
 
