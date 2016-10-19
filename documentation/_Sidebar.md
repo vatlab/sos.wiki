@@ -31,6 +31,11 @@
 - [Nested workflow](5.-Workflow-Definition#nested-workflow)
 
 **6. SoS Steps**
+- [Targets](6.-SoS-Steps#targets)
+    - [`executable` target](6.-SoS-Steps#executable-target)
+    - [`sos_variable` target](6.-SoS-Steps#sos_variable-target)
+    - [`env_variable` target](6.-SoS-Steps#env_variable-target)
+    - [`dynamic` target](6.-SoS-Steps#dynamic-target)
 - [Step name and alias](6.-SoS-Steps#step-name-and-alias)
 - [Step options](6.-SoS-Steps#step-options)
     - [Option `skip`](6.-SoS-Steps#option-skip)
