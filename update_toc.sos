@@ -19,7 +19,9 @@ python:
     import glob
     import re
     res = {}
-    for mdfile in sorted(glob.glob('*/[!_]*.md')):
+    mdfiles = glob.glob('*/[!_]*.md')
+    mdfiles = sorted(mdfiles, key=lambda x: int(os.path.basename(x).split('.')[0]) if os.path.basename(x)[0].isdigit() else x)
+    for mdfile in mdfiles:
         item = os.path.split(mdfile)
         # item[0] is subdir name
         # item[1] is the MD file name: file.md
