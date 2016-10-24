@@ -2,7 +2,6 @@
 **documentation**
 
 * [[ Introduction|1.-Introduction]]
-* [[ User Interface|10.-User-Interface]]
 * [[ SoS Syntax|2.-SoS-Syntax]]
 * [[ File Structure|3.-File-Structure]]
 * [[ Command line options and configuration file|4.-Command-line-options-and-configuration-file]]
@@ -11,6 +10,7 @@
 * [[ Make Style Rules|7.-Make-Style-Rules]]
 * [[ SoS Actions|8.-SoS-Actions]]
 * [[ Workflow Execution|9.-Workflow-Execution]]
+* [[ User Interface|10.-User-Interface]]
 
 **tutorials**
 
