@@ -2,6 +2,7 @@
 **documentation**
 
 * [[ Introduction|1.-Introduction]]
+* [[ User Interface|10.-User-Interface]]
 * [[ SoS Syntax|2.-SoS-Syntax]]
 * [[ File Structure|3.-File-Structure]]
 * [[ Command line options and configuration file|4.-Command-line-options-and-configuration-file]]
@@ -9,10 +10,11 @@
 * [[ SoS Steps|6.-SoS-Steps]]
 * [[ Make Style Rules|7.-Make-Style-Rules]]
 * [[ SoS Actions|8.-SoS-Actions]]
-* [[ User Interface|9.-User-Interface]]
+* [[ Workflow Execution|9.-Workflow-Execution]]
 
 **tutorials**
 
+* [[ Quick Start|1.-Quick-Start]]
 * [[ Using SoS with iPython|3.-Using-SoS-with-iPython]]
 * [[ SoS Notebook Using Jupyter|4.-SoS-Notebook-Using-Jupyter]]
 * [[ Using Spyder as SoS IDE|5.-Using-Spyder-as-SoS-IDE]]

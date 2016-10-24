@@ -1,19 +1,27 @@
 **[Wiki Home](https://github.com/BoPeng/SOS/wiki)**
 
+**1. Quick Start**
+- [Your first SoS script](1.-Quick-Start#your-first-sos-script)
+- [Separate scripts into steps](1.-Quick-Start#separate-scripts-into-steps)
+- [Make the script work for other input files](1.-Quick-Start#make-the-script-work-for-other-input-files)
+- [Ignore steps that do not need to be rerun](1.-Quick-Start#ignore-steps-that-do-not-need-to-be-rerun)
+- [Use make-rule to define resource-providing steps](1.-Quick-Start#use-make-rule-to-define-resource-providing-steps)
+- [Execute long-running jobs externally](1.-Quick-Start#execute-long-running-jobs-externally)
+- [Execute steps in parallel](1.-Quick-Start#execute-steps-in-parallel)
+
 **3. Using SoS with iPython**
 - [Setting up ipython](3.-Using-SoS-with-iPython#setting-up-ipython)
 - [SoS ipython magics](3.-Using-SoS-with-iPython#sos-ipython-magics)
     - [Magic `sosdict`](3.-Using-SoS-with-iPython#magic-sosdict)
     - [Magic `sos`](3.-Using-SoS-with-iPython#magic-sos)
     - [Magic `sospaste`](3.-Using-SoS-with-iPython#magic-sospaste)
+    - [Magics `sosget` and `sosput`](3.-Using-SoS-with-iPython#magics-sosget-and-sosput)
     - [Magic `sosset`](3.-Using-SoS-with-iPython#magic-sosset)
 - [A complete example](3.-Using-SoS-with-iPython#a-complete-example)
-- [More notes:](3.-Using-SoS-with-iPython#more-notes)
-- [Using SoS with vim and ipython](3.-Using-SoS-with-iPython#using-sos-with-vim-and-ipython)
 
 **4. SoS Notebook Using Jupyter**
 - [Installing the SoS kernel](4.-SoS-Notebook-Using-Jupyter#installing-the-sos-kernel)
-- [Creating a SoS Jupyter notebook](4.-SoS-Notebook-Using-Jupyter#creating-a-sos-jupyter-notebook)
+- [Convert a SoS workflow to Jupyter notebook](4.-SoS-Notebook-Using-Jupyter#convert-a-sos-workflow-to-jupyter-notebook)
 - [Using the SoS kernel](4.-SoS-Notebook-Using-Jupyter#using-the-sos-kernel)
 - [SOS Magics](4.-SoS-Notebook-Using-Jupyter#sos-magics)
 - [Convert `.ipynb` files to `.sos`](4.-SoS-Notebook-Using-Jupyter#convert-ipynb-files-to-sos)
@@ -23,6 +31,9 @@
 
 **6. A Complete Example**
 - [A RNA Seq data processing workflow](6.-A-Complete-Example#a-rna-seq-data-processing-workflow)
+    - [Header](6.-A-Complete-Example#header)
+    - [inclusion of auxiliary steps](6.-A-Complete-Example#inclusion-of-auxiliary-steps)
+    - [Global definitions](6.-A-Complete-Example#global-definitions)
 - [Workflow to install required tools](6.-A-Complete-Example#workflow-to-install-required-tools)
 
 **6. SoS Docker Guide**

@@ -4,6 +4,16 @@
 - [Overview of SoS concepts](1.-Introduction#overview-of-sos-concepts)
 - [Formal definitions of terminology & grammar](1.-Introduction#formal-definitions-of-terminology--grammar)
 
+**10. User Interface**
+- [Command `sos`](10.-User-Interface#command-sos)
+- [subcommand `run`](10.-User-Interface#subcommand-run)
+- [subcommand `dryrun`](10.-User-Interface#subcommand-dryrun)
+- [subcommand `prepare`](10.-User-Interface#subcommand-prepare)
+- [subcommand `convert`](10.-User-Interface#subcommand-convert)
+- [subcommand `config`](10.-User-Interface#subcommand-config)
+- [subcommand `remove`](10.-User-Interface#subcommand-remove)
+- [Command `sos-runner`](10.-User-Interface#command-sos-runner)
+
 **2. SoS Syntax**
 - [String interpolation](2.-SoS-Syntax#string-interpolation)
 - [Section header for workflow steps](2.-SoS-Syntax#section-header-for-workflow-steps)
@@ -90,13 +100,8 @@
 - [Function `expand_pattern`](8.-SoS-Actions#function-expand_pattern)
 - [SoS `logger` object](8.-SoS-Actions#sos-logger-object)
 
-**9. User Interface**
-- [Command `sos`](9.-User-Interface#command-sos)
-- [subcommand `run`](9.-User-Interface#subcommand-run)
-- [subcommand `dryrun`](9.-User-Interface#subcommand-dryrun)
-- [subcommand `prepare`](9.-User-Interface#subcommand-prepare)
-- [subcommand `convert`](9.-User-Interface#subcommand-convert)
-- [subcommand `config`](9.-User-Interface#subcommand-config)
-- [subcommand `remove`](9.-User-Interface#subcommand-remove)
-- [Command `sos-runner`](9.-User-Interface#command-sos-runner)
+**9. Workflow Execution**
+- [`inspect`, `prepare`, and `run` mode](9.-Workflow-Execution#inspect-prepare-and-run-mode)
+- [Configuration file](9.-Workflow-Execution#configuration-file)
+- [Parallel execution](9.-Workflow-Execution#parallel-execution)
 
