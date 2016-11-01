@@ -91,9 +91,14 @@
 - [SoS `logger` object](8.-SoS-Actions#sos-logger-object)
 
 **9. Workflow Execution**
-- [`inspect`, `prepare`, and `run` mode](9.-Workflow-Execution#inspect-prepare-and-run-mode)
+- [Specification of workflow or targets](9.-Workflow-Execution#specification-of-workflow-or-targets)
+- [DAG and Parallel execution](9.-Workflow-Execution#dag-and-parallel-execution)
+- [Runtime signature](9.-Workflow-Execution#runtime-signature)
+- [Removal of intermediate files](9.-Workflow-Execution#removal-of-intermediate-files)
+- [Targets of workflow](9.-Workflow-Execution#targets-of-workflow)
 - [Configuration file](9.-Workflow-Execution#configuration-file)
-- [Parallel execution](9.-Workflow-Execution#parallel-execution)
+- [`inspect` and `prepare` workflows](9.-Workflow-Execution#inspect-and-prepare-workflows)
+- [Alternative search path `$PATH`](9.-Workflow-Execution#alternative-search-path-path)
 
 **10. User Interface**
 - [Command `sos`](10.-User-Interface#command-sos)
@@ -103,5 +108,7 @@
 - [subcommand `convert`](10.-User-Interface#subcommand-convert)
 - [subcommand `config`](10.-User-Interface#subcommand-config)
 - [subcommand `remove`](10.-User-Interface#subcommand-remove)
+- [subcommand `pack`](10.-User-Interface#subcommand-pack)
+- [subcommand `unpack`](10.-User-Interface#subcommand-unpack)
 - [Command `sos-runner`](10.-User-Interface#command-sos-runner)
 
