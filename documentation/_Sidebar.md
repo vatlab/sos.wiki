@@ -6,6 +6,8 @@
 
 **2. SoS Syntax**
 - [String interpolation](2.-SoS-Syntax#string-interpolation)
+    - [Inclusion of sigil in string](2.-SoS-Syntax#inclusion-of-sigil-in-string)
+    - [Alternativer sigil](2.-SoS-Syntax#alternativer-sigil)
 - [Section header for workflow steps](2.-SoS-Syntax#section-header-for-workflow-steps)
 - [SoS directives](2.-SoS-Syntax#sos-directives)
 - [Script style function](2.-SoS-Syntax#script-style-function)
