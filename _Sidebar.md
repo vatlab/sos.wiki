@@ -15,6 +15,7 @@
 **tutorials**
 
 * [[ Quick Start|1.-Quick-Start]]
+* [[ Interactive SoS|2.-Interactive-SoS]]
 * [[ Using SoS with iPython|3.-Using-SoS-with-iPython]]
 * [[ SoS Notebook Using Jupyter|4.-SoS-Notebook-Using-Jupyter]]
 * [[ Using Spyder as SoS IDE|5.-Using-Spyder-as-SoS-IDE]]

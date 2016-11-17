@@ -28,6 +28,9 @@
 
 **5. Using Spyder as SoS IDE**
 - [Using SoS with spyder](5.-Using-Spyder-as-SoS-IDE#using-sos-with-spyder)
+    - [Open and edit files, the `%edit` magic](5.-Using-Spyder-as-SoS-IDE#open-and-edit-files-the-edit-magic)
+    - [Executing by line or by cell](5.-Using-Spyder-as-SoS-IDE#executing-by-line-or-by-cell)
+- [Object inspector and Variable explorer](5.-Using-Spyder-as-SoS-IDE#object-inspector-and-variable-explorer)
 
 **6. A Complete Example**
 - [A RNA Seq data processing workflow](6.-A-Complete-Example#a-rna-seq-data-processing-workflow)
@@ -39,7 +42,7 @@
 **6. SoS Docker Guide**
 - [What is docker and why it is helpful](6.-SoS-Docker-Guide#what-is-docker-and-why-it-is-helpful)
 - [Installing and configuring docker](6.-SoS-Docker-Guide#installing-and-configuring-docker)
-    - [Configuration for Mac](6.-SoS-Docker-Guide#configuration-for-mac)
+    - [Configuration for Mac (older version of Docker running on VirtualBox)](6.-SoS-Docker-Guide#configuration-for-mac-older-version-of-docker-running-on-virtualbox)
 - [Running a workflow with docker](6.-SoS-Docker-Guide#running-a-workflow-with-docker)
 - [Building a docker image](6.-SoS-Docker-Guide#building-a-docker-image)
 - [Writing a workflow with docker support](6.-SoS-Docker-Guide#writing-a-workflow-with-docker-support)
