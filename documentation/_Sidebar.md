@@ -36,6 +36,7 @@
 - [Targets](6.-SoS-Steps#targets)
     - [`executable` target](6.-SoS-Steps#executable-target)
     - [`sos_variable` target](6.-SoS-Steps#sos_variable-target)
+    - [`R_library` target](6.-SoS-Steps#r_library-target)
     - [`env_variable` target](6.-SoS-Steps#env_variable-target)
     - [`dynamic` target](6.-SoS-Steps#dynamic-target)
 - [Step name and alias](6.-SoS-Steps#step-name-and-alias)
