@@ -6,11 +6,12 @@
 * [[ File Structure|3.-File-Structure]]
 * [[ Command line options and configuration file|4.-Command-line-options-and-configuration-file]]
 * [[ Workflow Definition|5.-Workflow-Definition]]
-* [[ SoS Steps|6.-SoS-Steps]]
-* [[ Make Style Rules|7.-Make-Style-Rules]]
-* [[ SoS Actions|8.-SoS-Actions]]
-* [[ Workflow Execution|9.-Workflow-Execution]]
-* [[ User Interface|10.-User-Interface]]
+* [[ Targets|6.-Targets]]
+* [[ SoS Steps|7.-SoS-Steps]]
+* [[ Make Style Rules|8.-Make-Style-Rules]]
+* [[ SoS Actions|9.-SoS-Actions]]
+* [[ Workflow Execution|10.-Workflow-Execution]]
+* [[ User Interface|11.-User-Interface]]
 
 **tutorials**
 
