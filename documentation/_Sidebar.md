@@ -86,7 +86,6 @@
 - [Action `download`](9.-SoS-Actions#action-download)
 - [Action `report`](9.-SoS-Actions#action-report)
 - [Action `pandoc`](9.-SoS-Actions#action-pandoc)
-- [Action `check_command`](9.-SoS-Actions#action-check_command)
 - [Action `fail_if`](9.-SoS-Actions#action-fail_if)
 - [Action `warn_if`](9.-SoS-Actions#action-warn_if)
 - [Action `abort_if`](9.-SoS-Actions#action-abort_if)
@@ -116,4 +115,8 @@
 - [subcommand `pack`](11.-User-Interface#subcommand-pack)
 - [subcommand `unpack`](11.-User-Interface#subcommand-unpack)
 - [Command `sos-runner`](11.-User-Interface#command-sos-runner)
+
+**12. Extending SoS**
+- [entry_points](12.-Extending-SoS#entry_points)
+- [Support for a language.](12.-Extending-SoS#support-for-a-language)
 

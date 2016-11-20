@@ -12,6 +12,7 @@
 * [[ SoS Actions|9.-SoS-Actions]]
 * [[ Workflow Execution|10.-Workflow-Execution]]
 * [[ User Interface|11.-User-Interface]]
+* [[ Extending SoS|12.-Extending-SoS]]
 
 **tutorials**
 
