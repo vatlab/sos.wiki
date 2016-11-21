@@ -118,5 +118,8 @@
 
 **12. Extending SoS**
 - [entry_points](12.-Extending-SoS#entry_points)
+- [Additional actions and targets](12.-Extending-SoS#additional-actions-and-targets)
+- [File format conversion](12.-Extending-SoS#file-format-conversion)
+- [Preview additional formats](12.-Extending-SoS#preview-additional-formats)
 - [Support for a language.](12.-Extending-SoS#support-for-a-language)
 
