@@ -1,1 +1,1 @@
-The SoS documentation has been moved to [[http://bopeng.github.io/SOS/]](the SoS homepage)
+The SoS documentation has been moved to [[the SoS Homepage|http://bopeng.github.io/SOS/]]
