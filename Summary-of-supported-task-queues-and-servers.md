@@ -5,3 +5,66 @@
 | linux-server | RHEL6.5 | | process | | with docker |
 | midway | Scientific Linux 6.7 | Slurm | slurm | | yet another cluster system |
 | clsc4 | RHEL5.5 | | process | | a number of Linux servers accessible via SSH only after logging to a "gate-way" node |
+| shark | RHEL6 | LSF | pbs | | IBM LSF |
+
+## PBS
+
+```
+    nautilus:
+        address: nautilus.mdanderson.edu
+        paths:
+            home: /scratch/bcb/bpeng1
+            ur76: /scratch/bcb/bpeng1/RNASeq
+        queue_type: pbs
+        status_check_interval: 30
+        wait_for_task: false
+        job_template: |
+            #!/bin/bash
+            #PBS -N ${task}
+            #PBS -l nodes=${nodes}:ppn=${ppn}
+            #PBS -l walltime=${walltime}
+            #PBS -l mem=${mem//10**9}GB
+            #PBS -o ${home_dir}/.sos/tasks/${task}.out
+            #PBS -e ${home_dir}/.sos/tasks/${task}.err
+            #PBS -m ae
+            #PBS -M bpeng@mdanderson.org
+            #PBS -v ${cur_dir}
+            cd ${cur_dir}
+            sos execute ${task} -v ${verbosity} -s ${sig_mode} ${'--dryrun' if run_mode == 'dryrun' else ''}
+        max_running_jobs: 100
+        submit_cmd: msub ${job_file}
+        status_cmd: qstat ${job_id}
+        kill_cmd: qdel ${job_id}
+```
+
+## LSF
+```
+    shark:
+        address: shark.mdanderson.edu
+        description: shark cluster with lsf
+        paths:
+            home: /rsrch2/bcb/bpeng1/
+            ur76: /scratch/bcb/bpeng1/RNASeq
+        queue_type: pbs
+        status_check_interval: 30
+        wait_for_task: false
+        job_template: |
+            #!/bin/bash
+            #BSUB -J ${task}
+            #BSUB -q short
+            #BSUB -n 8
+            #BSUB -M 6000
+            #BSUB -W 1:0
+            #BSUB -o ${home_dir}/.sos/tasks/${task}.out
+            #BSUB -e ${home_dir}/.sos/tasks/${task}.err
+            #BSUB -N
+            #BSUB -u bpeng@mdanderson.org
+            cd ${cur_dir}
+            sos execute ${task} -v ${verbosity} -s ${sig_mode} ${'--dryrun' if run_mode == 'dryrun' else ''}
+        max_running_jobs: 100
+        submit_cmd: bsub < ${job_file}
+        submit_cmd_output: 'Job <{job_id}> is submitted to queue <{queue}>'
+        status_cmd: bjobs ${job_id}
+        kill_cmd: bkill ${job_id}
+        
+```
