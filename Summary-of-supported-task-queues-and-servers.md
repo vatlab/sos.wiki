@@ -88,9 +88,9 @@
       #SBATCH --nodes=1
       #SBATCH --ntasks-per-node=${cores}
       #SBATCH --mem-per-cpu=${mem_per_cpu}
-      #SBATCH --job-name=${step_name}_${_index}
-      #SBATCH --output=${cur_dir}/${task}.out
-      #SBATCH --error=${cur_dir}/${task}.err
+      #SBATCH --job-name=${step_name}_${_index}_${task}
+      #SBATCH --output=${cur_dir}/.sos/${step_name}_${_index}_${task}.out
+      #SBATCH --error=${cur_dir}/.sos/${step_name}_${_index}_${task}.err
       cd ${cur_dir}
       sos execute ${task} -v ${verbosity} -s ${sig_mode} \
         ${'--dryrun' if run_mode == 'dryrun' else ''}
