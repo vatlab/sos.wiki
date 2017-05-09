@@ -68,3 +68,36 @@
         kill_cmd: bkill ${job_id}
         
 ```
+
+## Slurm
+```
+  midway2:
+    description: UChicago RCC Midway 2
+    address: gaow@midway2.rcc.uchicago.edu
+    paths:
+      documents: /scratch/midway2/gaow
+    queue_type: pbs
+    status_check_interval: 120
+    max_running_jobs: 10
+    max_cores: 40
+    max_walltime: "36:00:00"
+    max_mem: 64G
+    job_template: |
+      #!/bin/bash
+      #SBATCH --time=${walltime}
+      #SBATCH --nodes=1
+      #SBATCH --ntasks-per-node=${cores}
+      #SBATCH --mem-per-cpu=${mem_per_cpu}
+      #SBATCH --job-name=${step_name}_${_index}
+      #SBATCH --output=${cur_dir}/${task}.out
+      #SBATCH --error=${cur_dir}/${task}.err
+      cd ${cur_dir}
+      sos execute ${task} -v ${verbosity} -s ${sig_mode} \
+        ${'--dryrun' if run_mode == 'dryrun' else ''}
+    walltime: "06:00:00"
+    cores: 20
+    mem_per_cpu: 1000
+    submit_cmd: sbatch ${job_file}
+    status_cmd: squeue ${job_id}
+    kill_cmd: qdel ${job_id}
+```
