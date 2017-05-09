@@ -99,6 +99,6 @@
     mem_per_cpu: 1000
     submit_cmd: sbatch ${job_file}
     submit_cmd_output: "Submitted batch job {job_id}"
-    status_cmd: squeue ${job_id}
-    kill_cmd: qdel ${job_id}
+    status_cmd: squeue --job ${job_id}
+    kill_cmd: scancel ${job_id}
 ```
