@@ -83,7 +83,6 @@
     max_cores: 28 
     max_walltime: "36:00:00"
     max_mem: 256G
-    name: "${step_name}_${_index}"
     job_template: |
       #!/bin/bash
       #SBATCH --time=${walltime}
@@ -92,13 +91,12 @@
       #SBATCH --nodes=1
       #SBATCH --ntasks-per-node=${cores}
       #SBATCH --mem-per-cpu=${mem_per_cpu}
-      #SBATCH --job-name=${job_name}_${task}
-      #SBATCH --output=${cur_dir}/.sos/${job_name}_${task}.out
-      #SBATCH --error=${cur_dir}/.sos/${job_name}_${task}.err
+      #SBATCH --job-name=${job_name}
+      #SBATCH --output=${cur_dir}/.sos/${job_name}.out
+      #SBATCH --error=${cur_dir}/.sos/${job_name}.err
       cd ${cur_dir}
       mkdir -p .sos
-      sos execute ${task} -v ${verbosity} -s ${sig_mode} \
-        ${'--dryrun' if run_mode == 'dryrun' else ''}
+      sos execute ${task} -v ${verbosity} -s ${sig_mode} ${'--dryrun' if run_mode == 'dryrun' else ''}
     walltime: "06:00:00"
     cores: 20
     mem_per_cpu: 1000
