@@ -71,23 +71,22 @@
 
 ## Slurm
 ```
-  mstephens:
-    description: UChicago RCC Midway 2 mstephens partition
+  midway:
+    description: UChicago RCC cluster
     address: gaow@midway.rcc.uchicago.edu
     paths:
       home: /home/gaow
       documents: /scratch/midway2/gaow
     queue_type: pbs
     status_check_interval: 120
-    max_running_jobs: 15
-    max_cores: 28 
+    max_running_jobs: 30
+    max_cores: 40 
     max_walltime: "36:00:00"
-    max_mem: 256G
+    max_mem: 64G
     job_template: |
       #!/bin/bash
       #SBATCH --time=${walltime}
-      #SBATCH --partition=mstephens
-      #SBATCH --account=pi-mstephens
+      #SBATCH --partition=broadwl
       #SBATCH --nodes=1
       #SBATCH --ntasks-per-node=${cores}
       #SBATCH --mem-per-cpu=${mem_per_cpu}
@@ -99,6 +98,7 @@
       sos execute ${task} -v ${verbosity} -s ${sig_mode} ${'--dryrun' if run_mode == 'dryrun' else ''}
     walltime: "06:00:00"
     cores: 20
+    mem: 1G
     mem_per_cpu: 1000
     submit_cmd: sbatch ${job_file}
     submit_cmd_output: "Submitted batch job {job_id}"
