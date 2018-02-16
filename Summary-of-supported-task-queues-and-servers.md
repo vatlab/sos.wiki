@@ -20,21 +20,21 @@
         wait_for_task: false
         job_template: |
             #!/bin/bash
-            #PBS -N ${task}
-            #PBS -l nodes=${nodes}:ppn=${ppn}
-            #PBS -l walltime=${walltime}
-            #PBS -l mem=${mem//10**9}GB
-            #PBS -o ${home_dir}/.sos/tasks/${task}.out
-            #PBS -e ${home_dir}/.sos/tasks/${task}.err
+            #PBS -N {task}
+            #PBS -l nodes=${nodes}:ppn={ppn}
+            #PBS -l walltime={walltime}
+            #PBS -l mem={mem//10**9}GB
+            #PBS -o {home_dir}/.sos/tasks/{task}.out
+            #PBS -e {home_dir}/.sos/tasks/{task}.err
             #PBS -m ae
             #PBS -M bpeng@mdanderson.org
-            #PBS -v ${cur_dir}
-            cd ${cur_dir}
-            sos execute ${task} -v ${verbosity} -s ${sig_mode} ${'--dryrun' if run_mode == 'dryrun' else ''}
+            #PBS -v {cur_dir}
+            cd {cur_dir}
+            sos execute {task} -v {verbosity} -s {sig_mode} {'--dryrun' if run_mode == 'dryrun' else ''}
         max_running_jobs: 100
-        submit_cmd: msub ${job_file}
-        status_cmd: qstat ${job_id}
-        kill_cmd: qdel ${job_id}
+        submit_cmd: msub {job_file}
+        status_cmd: qstat {job_id}
+        kill_cmd: qdel {job_id}
 ```
 
 ## LSF
@@ -50,22 +50,22 @@
         wait_for_task: false
         job_template: |
             #!/bin/bash
-            #BSUB -J ${task}
+            #BSUB -J {task}
             #BSUB -q short
             #BSUB -n 8
             #BSUB -M 6000
             #BSUB -W 1:0
-            #BSUB -o ${home_dir}/.sos/tasks/${task}.out
-            #BSUB -e ${home_dir}/.sos/tasks/${task}.err
+            #BSUB -o {home_dir}/.sos/tasks/{task}.out
+            #BSUB -e {home_dir}/.sos/tasks/{task}.err
             #BSUB -N
             #BSUB -u bpeng@mdanderson.org
-            cd ${cur_dir}
-            sos execute ${task} -v ${verbosity} -s ${sig_mode} ${'--dryrun' if run_mode == 'dryrun' else ''}
+            cd {cur_dir}
+            sos execute {task} -v {verbosity} -s {sig_mode} {'--dryrun' if run_mode == 'dryrun' else ''}
         max_running_jobs: 100
-        submit_cmd: bsub < ${job_file}
+        submit_cmd: bsub < {job_file}
         submit_cmd_output: 'Job <{job_id}> is submitted to queue <{queue}>'
-        status_cmd: bjobs ${job_id}
-        kill_cmd: bkill ${job_id}
+        status_cmd: bjobs {job_id}
+        kill_cmd: bkill {job_id}
         
 ```
 
@@ -85,23 +85,23 @@
     max_mem: 64G
     job_template: |
       #!/bin/bash
-      #SBATCH --time=${walltime}
+      #SBATCH --time={walltime}
       #SBATCH --partition=broadwl
       #SBATCH --nodes=1
-      #SBATCH --ntasks-per-node=${cores}
-      #SBATCH --mem-per-cpu=${mem_per_cpu}
-      #SBATCH --job-name=${job_name}
-      #SBATCH --output=${cur_dir}/.sos/${job_name}.out
-      #SBATCH --error=${cur_dir}/.sos/${job_name}.err
+      #SBATCH --ntasks-per-node={cores}
+      #SBATCH --mem-per-cpu={mem_per_cpu}
+      #SBATCH --job-name={job_name}
+      #SBATCH --output={cur_dir}/.sos/{job_name}.out
+      #SBATCH --error={cur_dir}/.sos/{job_name}.err
       cd ${cur_dir}
       mkdir -p .sos
-      sos execute ${task} -v ${verbosity} -s ${sig_mode} ${'--dryrun' if run_mode == 'dryrun' else ''}
+      sos execute {task} -v {verbosity} -s {sig_mode} {'--dryrun' if run_mode == 'dryrun' else ''}
     walltime: "06:00:00"
     cores: 20
     mem: 1G
     mem_per_cpu: 1000
-    submit_cmd: sbatch ${job_file}
+    submit_cmd: sbatch {job_file}
     submit_cmd_output: "Submitted batch job {job_id}"
-    status_cmd: squeue --job ${job_id}
-    kill_cmd: scancel ${job_id}
+    status_cmd: squeue --job {job_id}
+    kill_cmd: scancel {job_id}
 ```
